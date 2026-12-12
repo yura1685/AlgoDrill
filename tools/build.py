@@ -76,6 +76,22 @@ def info_line(meta):
     return '<p class="info">' + ' / '.join(parts) + '</p>\n'
 
 
+def difficulty_html(diff):
+    """レーティング帯ごとに色付けした難易度表示"""
+    try:
+        r = int(diff)
+    except ValueError:
+        return html.escape(diff)
+    bands = [(400, 'gray'), (800, 'brown'), (1200, 'green'), (1600, 'cyan'),
+             (2000, 'blue'), (2400, 'yellow'), (2800, 'orange')]
+    color = 'red'
+    for limit, name in bands:
+        if r < limit:
+            color = name
+            break
+    return f'<span class="diff diff-{color}">●</span> {r}'
+
+
 def samples_md(d):
     out = []
     for i, inf in enumerate(sorted((d / 'samples').glob('*.in')), 1):
@@ -123,12 +139,14 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md
             body += f'<details><summary>タグ（ネタバレ注意）</summary>{tag_html}</details>\n'
         (pd / 'editorial.html').write_text(page('解説: ' + title, '../', body))
 
-    rows.append(f'<tr><td><a href="{d.name}/index.html">{html.escape(title)}</a></td>'
-                f'<td>{html.escape(meta.get("difficulty", "-"))}</td>'
+    num = d.name.split('-')[0]
+    rows.append(f'<tr><td>{num}</td><td><a href="{d.name}/index.html">{html.escape(title)}</a></td>'
+                f'<td>{difficulty_html(meta.get("difficulty", "-"))}</td>'
                 f'<td><a href="{d.name}/editorial.html">解説</a></td></tr>')
 
-index = (f'<h1>{SITE_TITLE}</h1>\n<p>自作の競技プログラミングの問題集です。</p>\n'
-         '<table><thead><tr><th>問題</th><th>難易度目安</th><th></th></tr></thead><tbody>\n'
+index = (f'<h1>{SITE_TITLE}</h1>\n<p>自作の競技プログラミングの問題集です。'
+         f'全 {len(rows)} 問。難易度はレーティング換算のおおよその目安です。</p>\n'
+         '<table><thead><tr><th>#</th><th>問題</th><th>難易度目安</th><th></th></tr></thead><tbody>\n'
          + '\n'.join(rows) + '\n</tbody></table>\n')
 (out / 'index.html').write_text(page(SITE_TITLE, '', index))
 print(f'{len(rows)} 問を {out} に出力しました')

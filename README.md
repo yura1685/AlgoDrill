@@ -10,6 +10,13 @@
 | 002 | [二乗距離の総和](problems/002-rerooting-squared-distance/problem.md) | 2000 | 全方位木DP |
 | 003 | [XOR の K 番目](problems/003-xor-kth/problem.md) | 2000 | XOR 基底 |
 | 004 | [正負混じりの区間分割](problems/004-li-chao-partition/problem.md) | 2200 | Li Chao Tree |
+| 005 | [ちょうど K 個の区間](problems/005-aliens-k-intervals/problem.md) | 2400 | Alien DP（ラグランジュ緩和） |
+| 006 | [二つの方式](problems/006-min-cut-technology/problem.md) | 2200 | 最小カット（燃やす埋める） |
+| 007 | [部分木の一点もの](problems/007-small-to-large-unique/problem.md) | 2000 | マージテク |
+| 008 | [全色を使う円環](problems/008-inclusion-exclusion-ring/problem.md) | 2100 | 包除原理 |
+| 009 | [共通ビットなし](problems/009-zeta-and-zero/problem.md) | 2000 | 高速ゼータ変換 |
+| 010 | [制限付きの到達範囲](problems/010-kruskal-tree-online/problem.md) | 2300 | クラスカル再構築木 |
+| 011 | [ちょうど K 歩の最短路](problems/011-min-plus-matrix/problem.md) | 2000 | (min, +) 行列累乗 |
 
 難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
 
