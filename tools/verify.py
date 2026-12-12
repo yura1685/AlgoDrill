@@ -7,7 +7,9 @@
 2. gen.py <seed> で作った小さいケースで solution.py と naive.py の出力が一致するか
 """
 import argparse
+import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,15 +44,19 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
             print(f'  OK sample {inf.name}')
     gen, naive = d / 'gen.py', d / 'naive.py'
     if gen.exists() and naive.exists():
-        bad = 0
-        for seed in range(args.n):
+        def check(seed):
             case = subprocess.run(
                 ['python3', str(gen), str(seed)], capture_output=True, text=True, check=True).stdout
             a, b = run(sol, case), run(naive, case)
-            if a.split() != b.split():
-                bad += 1
-                if bad == 1:
-                    print(f'  NG random seed={seed}\n--- input\n{case}--- solution\n{a}--- naive\n{b}')
+            return seed, case, a, b, a.split() == b.split()
+
+        bad = 0
+        with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+            for seed, case, a, b, same in ex.map(check, range(args.n)):
+                if not same:
+                    bad += 1
+                    if bad == 1:
+                        print(f'  NG random seed={seed}\n--- input\n{case}--- solution\n{a}--- naive\n{b}')
         ok &= bad == 0
         print(f'  random: {args.n - bad}/{args.n} OK')
 
