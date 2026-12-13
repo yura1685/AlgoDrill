@@ -17,6 +17,16 @@
 | 009 | [共通ビットなし](problems/009-zeta-and-zero/problem.md) | 2000 | 高速ゼータ変換 |
 | 010 | [制限付きの到達範囲](problems/010-kruskal-tree-online/problem.md) | 2300 | クラスカル再構築木 |
 | 011 | [ちょうど K 歩の最短路](problems/011-min-plus-matrix/problem.md) | 2000 | (min, +) 行列累乗 |
+| 012 | [旅行の予約](problems/012-two-sat-at-most-one/problem.md) | 2300 | 2-SAT（「高々 1 つ」制約） |
+| 013 | [区間の中の予定](problems/013-interval-doubling/problem.md) | 2200 | 区間スケジューリング + ダブリング |
+| 014 | [選ばれた頂点の距離の和](problems/014-virtual-tree-distance/problem.md) | 2300 | 仮想木 |
+| 015 | [最長増加部分列の通り道](problems/015-lis-through-each/problem.md) | 2100 | LIS の数え上げ |
+| 016 | [近い頂点の組](problems/016-centroid-close-pairs/problem.md) | 2300 | 重心分解 |
+| 017 | [同じ底の離散対数](problems/017-bsgs-many-queries/problem.md) | 2100 | Baby-step Giant-step |
+| 018 | [赤い辺の本数ごとの全域木](problems/018-matrix-tree-interpolation/problem.md) | 2400 | 行列木定理 + 多項式補間 |
+| 019 | [縦横に重ならない選び方](problems/019-min-cost-flow-all-k/problem.md) | 2200 | 最小費用流 |
+| 020 | [長方形の和集合](problems/020-rectangle-union/problem.md) | 2200 | 平面走査 + セグメント木 |
+| 021 | [接頭辞の出現回数](problems/021-prefix-occurrences/problem.md) | 2000 | KMP の失敗関数の木 |
 
 難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
 
