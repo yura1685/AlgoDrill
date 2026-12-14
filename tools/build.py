@@ -144,7 +144,7 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md
                 f'<td>{difficulty_html(meta.get("difficulty", "-"))}</td>'
                 f'<td><a href="{d.name}/editorial.html">解説</a></td></tr>')
 
-index = (f'<h1>{SITE_TITLE}</h1>\n<p>自作の競技プログラミングの問題集です。'
+index = (f'<h1>{SITE_TITLE}</h1>\n<p>Claudeに作らせた、アルゴリズム勉強用の問題集です。'
          f'全 {len(rows)} 問。難易度はレーティング換算のおおよその目安です。</p>\n'
          '<table><thead><tr><th>#</th><th>問題</th><th>難易度目安</th><th></th></tr></thead><tbody>\n'
          + '\n'.join(rows) + '\n</tbody></table>\n')
