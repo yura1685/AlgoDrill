@@ -27,6 +27,17 @@
 | 019 | [縦横に重ならない選び方](problems/019-min-cost-flow-all-k/problem.md) | 2200 | 最小費用流 |
 | 020 | [長方形の和集合](problems/020-rectangle-union/problem.md) | 2200 | 平面走査 + セグメント木 |
 | 021 | [接頭辞の出現回数](problems/021-prefix-occurrences/problem.md) | 2000 | KMP の失敗関数の木 |
+| 022 | [開通と通行止め](problems/022-offline-dynamic-connectivity/problem.md) | 2500 | オフライン動的連結性 |
+| 023 | [木の上の酔歩](problems/023-tree-random-walk/problem.md) | 2200 | ランダムウォークの到達時間 |
+| 024 | [欠かせない道](problems/024-essential-edges/problem.md) | 2200 | 最短路 DAG |
+| 025 | [隣どうしの合体](problems/025-knuth-merge/problem.md) | 2300 | Knuth-Yao の高速化 |
+| 026 | [部分木に足してパスで数える](problems/026-subtree-add-path-sum/problem.md) | 2200 | オイラーツアー + BIT |
+| 027 | [隣り合わない配置](problems/027-grid-independent-set/problem.md) | 2100 | König の定理 |
+| 028 | [最大公約数がちょうど K](problems/028-mobius-coprime-pairs/problem.md) | 2200 | メビウス反転 + 商の列挙 |
+| 029 | [最長の共通部分文字列](problems/029-rolling-hash-lcs/problem.md) | 2000 | ローリングハッシュ + 二分探索 |
+| 030 | [最も遠い 2 点](problems/030-convex-hull-diameter/problem.md) | 2100 | 凸包 + 回転キャリパー法 |
+| 031 | [二つの和が三つ目](problems/031-convolution-triples/problem.md) | 2100 | 畳み込み |
+| 032 | [班分けの相性](problems/032-subset-partition/problem.md) | 2000 | O(3^N) の bit DP |
 
 難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
 
