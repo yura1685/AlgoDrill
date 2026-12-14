@@ -38,6 +38,20 @@
 | 030 | [最も遠い 2 点](problems/030-convex-hull-diameter/problem.md) | 2100 | 凸包 + 回転キャリパー法 |
 | 031 | [二つの和が三つ目](problems/031-convolution-triples/problem.md) | 2100 | 畳み込み |
 | 032 | [班分けの相性](problems/032-subset-partition/problem.md) | 2000 | O(3^N) の bit DP |
+| 033 | [区間の同色ペア](problems/033-mo-equal-pairs/problem.md) | 2000 | Mo's algorithm |
+| 034 | [駅の閉鎖](problems/034-articulation-pairs/problem.md) | 2000 | lowlink（関節点） |
+| 035 | [一方通行の宝集め](problems/035-scc-collect/problem.md) | 2000 | 強連結成分分解 + DAG DP |
+| 036 | [となりは違う数字](problems/036-digit-dp-zigzag/problem.md) | 2000 | 桁 DP |
+| 037 | [一枚抜けたら](problems/037-knapsack-undo/problem.md) | 2000 | 戻す DP |
+| 038 | [枝切りゲームの必勝手](problems/038-hackenbush-winning-moves/problem.md) | 2300 | Green Hackenbush（Grundy 数） |
+| 039 | [等差数列の余りの和](problems/039-floor-sum-mod/problem.md) | 2200 | floor sum |
+| 040 | [歯車のそろう時刻](problems/040-linear-congruences/problem.md) | 2100 | 中国剰余定理（法が互いに素でない場合） |
+| 041 | [区間の k 番目](problems/041-persistent-kth/problem.md) | 2200 | 永続セグメント木 |
+| 042 | [括弧の反転と判定](problems/042-bracket-flip/problem.md) | 2100 | 遅延評価セグメント木 |
+| 043 | [山道の最高地点](problems/043-hld-path-max/problem.md) | 2200 | HL 分解 |
+| 044 | [コスパ最強の K 品](problems/044-dinkelbach-ratio/problem.md) | 2200 | 分数計画（Dinkelbach 法） |
+| 045 | [気まずくない班分け](problems/045-divide-conquer-dp/problem.md) | 2400 | 分割統治 DP（Monotone Minima） |
+| 046 | [辞書順 K 番目の部分文字列](problems/046-suffix-array-kth/problem.md) | 2300 | 接尾辞配列 + LCP 配列 |
 
 難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
 
