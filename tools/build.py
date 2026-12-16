@@ -38,10 +38,9 @@ HEAD = '''<!DOCTYPE html>
 </head>
 <body>
 <header class="site-header"><div class="inner">
-<a class="brand" href="{root}index.html"><span class="logo">∑</span>{site}</a>
+<a class="brand" href="{root}index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 6 17.5M12 5.5l6 12" /><circle cx="12" cy="5" r="2.6" /><circle cx="6" cy="18" r="2.6" /><circle cx="18" cy="18" r="2.6" /></svg>{site}</a>
 <nav>
 <a href="{root}index.html">問題一覧</a>
-<a href="{repo}" rel="noopener">GitHub</a>
 <button type="button" id="theme-toggle" aria-label="ダークモード切り替え" title="ダークモード切り替え"><span class="sun">☀</span><span class="moon">☾</span></button>
 </nav>
 </div></header>
@@ -60,8 +59,6 @@ MD_SCRIPTS = '''<script src="https://cdn.jsdelivr.net/npm/marked@14.1.3/marked.m
 <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/highlight.min.js"></script>
 <script src="{root}render.js"></script>
 '''
-
-REPO_URL = 'https://github.com/yura1685/sakumon'
 
 # (上限, 色名, 表示名)
 BANDS = [(400, 'gray', '灰'), (800, 'brown', '茶'), (1200, 'green', '緑'), (1600, 'cyan', '水'),
@@ -109,7 +106,7 @@ def md_block(src):
 def page(title, root, body, main_class='doc', scripts=None):
     if scripts is None:
         scripts = MD_SCRIPTS.format(root=root)
-    return (HEAD.format(title=html.escape(title), root=root, site=SITE_TITLE, repo=REPO_URL, main_class=main_class)
+    return (HEAD.format(title=html.escape(title), root=root, site=SITE_TITLE, main_class=main_class)
             + '<script>window.MD_QUEUE = [];</script>\n' + body + FOOT.format(root=root, scripts=scripts))
 
 

@@ -30,7 +30,9 @@ pre code.hljs { background: transparent; padding: 0; }
 .site-header { background: var(--header); color: var(--header-text); position: sticky; top: 0; z-index: 10; }
 .site-header .inner { max-width: 960px; margin: 0 auto; padding: .55em 1.2em; display: flex; align-items: center; gap: 1em; }
 .brand { color: inherit; text-decoration: none; font-weight: 700; font-size: 1.1em; letter-spacing: .02em; display: flex; align-items: center; gap: .45em; }
-.logo { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 6px; background: #4f6ef7; color: #fff; font-size: .95em; }
+.logo { width: 1.3em; height: 1.3em; flex: none; }
+.logo path { fill: none; stroke: #8fa6ff; stroke-width: 2; stroke-linecap: round; }
+.logo circle { fill: #8fa6ff; }
 .site-header nav { margin-left: auto; display: flex; align-items: center; gap: 1.1em; font-size: .92em; }
 .site-header nav a { color: inherit; opacity: .85; text-decoration: none; }
 .site-header nav a:hover { opacity: 1; text-decoration: underline; }
@@ -126,12 +128,20 @@ button.tag:hover { border-color: var(--border); }
 
 .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: .55em; }
 .card { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 1em; align-items: center; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 10px; padding: .75em 1em; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
-.card:hover { border-color: var(--accent); }
+  border: 1px solid var(--border); border-radius: 10px; padding: .75em 1em; box-shadow: var(--shadow); transition: border-color .15s, background .15s;
+  position: relative; cursor: pointer; }
+.card:hover { border-color: var(--accent); background: var(--accent-soft); }
 .card[hidden] { display: none; }
 .card .num { font-family: "SFMono-Regular", Consolas, monospace; color: var(--muted); font-size: 1.05em; text-align: center; }
-.card .title { font-weight: 600; font-size: 1.05em; text-decoration: none; color: var(--text); }
-.card .title:hover { color: var(--accent); text-decoration: underline; }
+.card .title { font-weight: 600; font-size: 1.05em; text-decoration: none; color: var(--text); outline: none; }
+/* タイトルのリンクをカード全体に広げる（カードのどこを押しても問題ページへ） */
+.card .title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card .title:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card:hover .title { color: var(--accent); }
+/* カード内のボタン類はリンクより手前に出して個別に押せるようにする */
+.card .actions, .card .tags { position: relative; z-index: 1; }
+.card .tags, .card .actions { pointer-events: none; }
+.card .tags .tag, .card .actions > * { pointer-events: auto; }
 .card .sub { display: flex; gap: 1em; align-items: center; font-size: .85em; margin-top: .1em; }
 .card .limits { color: var(--muted); }
 .card .tags { display: none; margin-top: .3em; }
