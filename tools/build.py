@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEMS = ROOT / 'problems'
 ASSETS = Path(__file__).resolve().parent / 'assets'
-SITE_TITLE = 'sakumon'
+SITE_TITLE = 'AlgoDrill'
 
 HEAD = '''<!DOCTYPE html>
 <html lang="ja">
@@ -37,18 +37,17 @@ HEAD = '''<!DOCTYPE html>
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<header class="site-header"><div class="inner">
-<a class="brand" href="{root}index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 6 17.5M12 5.5l6 12" /><circle cx="12" cy="5" r="2.6" /><circle cx="6" cy="18" r="2.6" /><circle cx="18" cy="18" r="2.6" /></svg>{site}</a>
-<nav>
-<a href="{root}index.html">問題一覧</a>
+<div class="paper">
+<header class="topbar">
+<nav class="crumbs">{crumbs}</nav>
 <button type="button" id="theme-toggle" aria-label="ダークモード切り替え" title="ダークモード切り替え"><span class="sun">☀</span><span class="moon">☾</span></button>
-</nav>
-</div></header>
+</header>
 <main class="{main_class}">
 '''
 
 FOOT = '''</main>
-<footer class="site-footer">sakumon — Claude と作ったアルゴリズム問題集</footer>
+<footer class="site-footer">AlgoDrill</footer>
+</div>
 <script src="{root}theme.js"></script>
 {scripts}</body>
 </html>
@@ -103,10 +102,16 @@ def md_block(src):
     return f'<div class="md"></div><script>MD_QUEUE.push({data});</script>\n'
 
 
-def page(title, root, body, main_class='doc', scripts=None):
+def page(title, root, body, main_class='doc', scripts=None, crumbs=()):
+    """crumbs: (表示名, リンク先 or None) の列。先頭にサイト名が付く"""
     if scripts is None:
         scripts = MD_SCRIPTS.format(root=root)
-    return (HEAD.format(title=html.escape(title), root=root, site=SITE_TITLE, main_class=main_class)
+    items = [(SITE_TITLE, f'{root}index.html')] + list(crumbs) if crumbs else []
+    crumb_html = '<span class="sep">/</span>'.join(
+        (f'<a class="home" href="{href}">{html.escape(label)}</a>' if k == 0 else f'<a href="{href}">{html.escape(label)}</a>')
+        if href else f'<span>{html.escape(label)}</span>'
+        for k, (label, href) in enumerate(items))
+    return (HEAD.format(title=html.escape(title), root=root, site=SITE_TITLE, main_class=main_class, crumbs=crumb_html)
             + '<script>window.MD_QUEUE = [];</script>\n' + body + FOOT.format(root=root, scripts=scripts))
 
 
@@ -183,7 +188,7 @@ def pager(i, page_name):
             cells.append(f'<a class="{cls}" href="../{q["id"]}/{page_name}">{label}</a>')
         else:
             cells.append(f'<span class="{cls}"></span>')
-    return f'<nav class="pager">{cells[0]}<a class="up" href="../index.html">一覧</a>{cells[1]}</nav>\n'
+    return f'<nav class="pager">{cells[0]}<a class="up" href="../index.html">問題一覧</a>{cells[1]}</nav>\n'
 
 
 for i, pr in enumerate(problems):
@@ -191,20 +196,20 @@ for i, pr in enumerate(problems):
     pd = out / pr['id']
     pd.mkdir()
 
-    head = (f'<div class="problem-head"><span class="num">{pr["num"]}</span>'
-            f'<h1>{html.escape(title)}</h1>{solved_button(pr["id"])}</div>\n')
-    body = head + info_line(meta)
-    if pr['has_editorial']:
-        body += '<p class="nav"><a href="editorial.html">解説を見る</a></p>\n'
+    links = '<a href="editorial.html">解説</a>' if pr['has_editorial'] else ''
+    body = (f'<header class="problem-head"><p class="num">Problem {pr["num"]}</p>'
+            f'<h1>{html.escape(title)}</h1>{info_line(meta)}'
+            f'<p class="links">{links}{solved_button(pr["id"])}</p></header>\n')
     body += md_block(pr['statement'] + '\n\n## 入出力例\n\n' + samples_md(d))
     body += pager(i, 'index.html')
-    (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body))
+    (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
+                                        crumbs=[(f'{pr["num"]} {title}', None)]))
 
     if pr['has_editorial']:
         _, editorial = parse_front_matter((d / 'editorial.md').read_text())
-        body = (f'<div class="problem-head"><span class="num">{pr["num"]}</span>'
-                f'<h1>解説: {html.escape(title)}</h1>{solved_button(pr["id"])}</div>\n'
-                '<p class="nav"><a href="index.html">問題文に戻る</a></p>\n')
+        body = (f'<header class="problem-head"><p class="num">Editorial {pr["num"]}</p>'
+                f'<h1>{html.escape(title)}</h1>'
+                f'<p class="links"><a href="index.html">問題文</a>{solved_button(pr["id"])}</p></header>\n')
         body += md_block(editorial)
         if (d / 'solution.py').exists():
             code = html.escape((d / 'solution.py').read_text())
@@ -213,7 +218,8 @@ for i, pr in enumerate(problems):
             tag_html = ''.join(f'<span class="tag">{html.escape(t)}</span>' for t in tags)
             body += f'<details class="spoiler"><summary>タグ（ネタバレ注意）</summary>{tag_html}</details>\n'
         body += pager(i, 'editorial.html')
-        (pd / 'editorial.html').write_text(page(f'解説: {pr["num"]} {title} - {SITE_TITLE}', '../', body))
+        (pd / 'editorial.html').write_text(page(f'解説: {pr["num"]} {title} - {SITE_TITLE}', '../', body,
+                                                crumbs=[(f'{pr["num"]} {title}', 'index.html'), ('解説', None)]))
 
 
 # ---------- トップページ ----------
@@ -232,67 +238,53 @@ for pr in problems:
         band_count[band] += 1
         diffs.append(int(diff))
     tag_html = ''.join(f'<button type="button" class="tag" data-tag="{esc(t)}">{esc(t)}</button>' for t in pr['tags'])
-    limits = ' / '.join(meta[k] for k in ('time_limit', 'memory_limit') if k in meta)
-    editorial = (f'<a class="btn-ghost" href="{pr["id"]}/editorial.html">解説</a>' if pr['has_editorial'] else '')
+    editorial = (f'<a class="ed" href="{pr["id"]}/editorial.html">解説</a>' if pr['has_editorial'] else '')
     cards.append(
         f'<li class="card" data-id="{esc(pr["id"])}" data-num="{esc(pr["num"])}" data-diff="{esc(diff)}" '
         f'data-band="{band or ""}" data-title="{esc(pr["title"])}" data-tags="{esc(json.dumps(pr["tags"], ensure_ascii=False))}">'
         f'<span class="num">{pr["num"]}</span>'
-        f'<div class="main"><a class="title" href="{pr["id"]}/index.html">{esc(pr["title"])}</a>'
-        f'<div class="sub">{difficulty_html(diff)}<span class="limits">{esc(limits)}</span></div>'
-        f'<div class="tags">{tag_html}</div></div>'
-        f'<div class="actions">{editorial}{solved_button(pr["id"])}</div></li>')
+        f'<a class="title" href="{pr["id"]}/index.html">{esc(pr["title"])}</a>'
+        f'<span class="leader" aria-hidden="true"></span>{difficulty_html(diff)}'
+        f'<span class="actions">{editorial}{solved_button(pr["id"])}</span>'
+        f'<div class="tags">{tag_html}</div></li>')
 
 total = len(problems)
-dist = ''.join(
-    f'<span class="seg diff-bg-{name}" style="flex:{c}" title="{label} ({lo}–): {c} 問"></span>'
-    for (lo, (_, name, label)) in zip([0] + [b[0] for b in BANDS], BANDS) if (c := band_count[name]))
 legend = ''.join(
     f'<button type="button" class="band-chip" data-band="{name}"><span class="diff diff-{name}"><span class="dot"></span></span>'
-    f'{lo}–{hi - 1 if hi < 10 ** 8 else ""}<span class="count">{band_count[name]}</span></button>'
+    f'{lo}–{hi - 1 if hi < 10 ** 8 else ""}<span class="count">({band_count[name]})</span></button>'
     for (lo, (hi, name, label)) in zip([0] + [b[0] for b in BANDS], BANDS) if band_count[name])
-avg = round(sum(diffs) / len(diffs)) if diffs else '-'
 lo_hi = f'{min(diffs)}–{max(diffs)}' if diffs else '-'
 
-index = f"""<section class="hero">
-<div class="hero-text">
-<h1>{SITE_TITLE}</h1>
-<p class="lead">Claude と作った、アルゴリズムを学ぶための競技プログラミング問題集。<br>
-一問ごとに「これを学ぶ」という典型テーマがあり、解説と Python の解答例が付いています。</p>
-</div>
-<dl class="stats">
-<div><dt>問題数</dt><dd>{total}</dd></div>
-<div><dt>難易度</dt><dd>{lo_hi}</dd></div>
-<div><dt>平均</dt><dd>{avg}</dd></div>
-<div><dt>解いた</dt><dd><span id="solved-count">0</span><small> / {total}</small></dd></div>
-</dl>
-<div class="bars">
-<span class="bar-label">進捗</span><div class="progress" aria-hidden="true"><span id="solved-bar"></span></div>
-<span class="bar-label">難易度分布</span><div class="dist">{dist}</div>
-</div>
-</section>
+index = f"""<h1 class="site-title">{SITE_TITLE}</h1>
+<p class="subtitle">Problems for learning algorithms</p>
+<p class="abstract"><span class="label">Abstract.</span>
+Claudeに作らせたアルゴリズム学習用の問題集です。各問題ごとにテーマが決まっています。<br>難易度および解説は誤っている可能性があります。</p>
+<p class="stats">全 {total} 問　難易度 {lo_hi}　解いた <span id="solved-count">0</span> / {total}</p>
 
+<h2 class="contents-head">Contents</h2>
 <section class="toolbar" aria-label="絞り込み">
+<div class="row">
 <input type="search" id="q" placeholder="番号・タイトルで検索" autocomplete="off">
 <select id="sort" aria-label="並べ替え">
 <option value="num">番号順</option>
 <option value="diff-asc">難易度が低い順</option>
 <option value="diff-desc">難易度が高い順</option>
 </select>
-<div class="chips">{legend}</div>
-<div class="switches">
+</div>
+<div class="row">
+<span class="chips">{legend}</span>
 <label><input type="checkbox" id="unsolved"> 未解決のみ</label>
-<label title="タグは解法のヒントになります"><input type="checkbox" id="show-tags"> タグを表示（ネタバレ）</label>
+<label title="タグは解法のヒントになります"><input type="checkbox" id="show-tags"> タグを表示</label>
+<button type="button" id="reset" hidden>クリア</button>
 </div>
 <div class="tag-filter" id="tag-filter" hidden></div>
 </section>
 
-<p class="result-line"><span id="shown">{total}</span> 問を表示 <button type="button" id="reset" hidden>条件をクリア</button></p>
 <ol class="cards" id="cards">
 {chr(10).join(cards)}
 </ol>
 <p class="empty" id="empty" hidden>条件に合う問題がありません。</p>
-<p class="note">難易度はレーティング換算のおおよその目安です。「解いた」の記録はこのブラウザにだけ保存されます。</p>
+<p class="note"><span id="shown">{total}</span> 問を表示中。難易度はレーティング換算のおおよその目安です。「解いた」の記録はこのブラウザにだけ保存されます。</p>
 """
 (out / 'index.html').write_text(page(SITE_TITLE, '', index, main_class='home',
                                      scripts='<script src="index.js"></script>\n'))
