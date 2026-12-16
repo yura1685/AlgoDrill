@@ -9,6 +9,7 @@ marked.js と KaTeX によって描画する。
 import argparse
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -32,8 +33,6 @@ HEAD = '''<!DOCTYPE html>
 }})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" id="hl-light" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github.min.css">
-<link rel="stylesheet" id="hl-dark" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -94,6 +93,23 @@ def parse_front_matter(text):
                     v = split_list(v[1:-1])
                 meta[k.strip()] = v
     return meta, text
+
+
+def mark_input_format(statement):
+    """「## 入力」節のコードブロックを ```format にして、ブラウザ側で数式として描画させる"""
+    parts = re.split(r'(?m)^(?=## )', statement)
+    for k, sec in enumerate(parts):
+        if sec.startswith('## 入力') and not sec.startswith('## 入力例'):
+            # 言語指定のないフェンスだけを対象に、開きフェンスにだけ format を付ける
+            out, opening = [], True
+            for line in sec.split('\n'):
+                if line.strip() == '```':
+                    out.append('```format' if opening else '```')
+                    opening = not opening
+                else:
+                    out.append(line)
+            parts[k] = '\n'.join(out)
+    return ''.join(parts)
 
 
 def md_block(src):
@@ -200,7 +216,7 @@ for i, pr in enumerate(problems):
     body = (f'<header class="problem-head"><p class="num">Problem {pr["num"]}</p>'
             f'<h1>{html.escape(title)}</h1>{info_line(meta)}'
             f'<p class="links">{links}{solved_button(pr["id"])}</p></header>\n')
-    body += md_block(pr['statement'] + '\n\n## 入出力例\n\n' + samples_md(d))
+    body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples_md(d))
     body += pager(i, 'index.html')
     (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
                                         crumbs=[(f'{pr["num"]} {title}', None)]))
@@ -258,7 +274,7 @@ lo_hi = f'{min(diffs)}–{max(diffs)}' if diffs else '-'
 index = f"""<h1 class="site-title">{SITE_TITLE}</h1>
 <p class="subtitle">Problems for learning algorithms</p>
 <p class="abstract"><span class="label">Abstract.</span>
-Claudeに作らせたアルゴリズム学習用の問題集です。各問題ごとにテーマが決まっています。<br>難易度および解説は誤っている可能性があります。</p>
+Claudeに作成させた、アルゴリズム学習用の問題集です。各問題には、学習のテーマが一つずつ設定されています。<br>問題文や解説には誤りが含まれている可能性があります。</p>
 <p class="stats">全 {total} 問　難易度 {lo_hi}　解いた <span id="solved-count">0</span> / {total}</p>
 
 <h2 class="contents-head">Contents</h2>
