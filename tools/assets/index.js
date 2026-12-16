@@ -76,7 +76,7 @@
     reset.hidden = !(words.length || bandOn || (st && tagOn) || unsolved.checked);
     var n = window.SakumonSolved.count ? cards.filter(function (c) { return window.SakumonSolved.has(c.dataset.id); }).length : 0;
     $('solved-count').textContent = n;
-    $('solved-bar').style.width = (cards.length ? 100 * n / cards.length : 0) + '%';
+    if ($('solved-bar')) $('solved-bar').style.width = (cards.length ? 100 * n / cards.length : 0) + '%';
   }
 
   q.addEventListener('input', update);
