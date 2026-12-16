@@ -4,7 +4,7 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 
 問題文と解説はこちらのサイトで読めます。
 
-**https://yura1685.github.io/sakumon/**
+**https://yura1685.github.io/AlgoDrill/**
 
 ## 問題一覧
 
@@ -91,10 +91,10 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 2. このリポジトリをクローンする
 
    ```sh
-   git clone https://github.com/yura1685/sakumon.git
+   git clone https://github.com/yura1685/AlgoDrill.git
    ```
 
-   VS Code なら `Ctrl+Shift+P` →「Git: Clone」からでもクローンできます（フォルダ名は `sakumon` になります）。
+   VS Code なら `Ctrl+Shift+P` →「Git: Clone」からでもクローンできます。
 3. クローンしたフォルダを VS Code で開く
 
 ### ジャッジの仕方（VS Code）
