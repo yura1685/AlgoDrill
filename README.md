@@ -52,6 +52,26 @@
 | 044 | [コスパ最強の K 品](problems/044-dinkelbach-ratio/problem.md) | 2200 | 分数計画（Dinkelbach 法） |
 | 045 | [気まずくない班分け](problems/045-divide-conquer-dp/problem.md) | 2400 | 分割統治 DP（Monotone Minima） |
 | 046 | [辞書順 K 番目の部分文字列](problems/046-suffix-array-kth/problem.md) | 2300 | 接尾辞配列 + LCP 配列 |
+| 047 | [回転した文字列との比較](problems/047-z-rotations/problem.md) | 1800 | Z アルゴリズム |
+| 048 | [回文判定クエリ](problems/048-manacher-queries/problem.md) | 1800 | Manacher のアルゴリズム |
+| 049 | [キーワードの出現回数](problems/049-aho-corasick-count/problem.md) | 2100 | Aho-Corasick 法 |
+| 050 | [収穫の目標達成日](problems/050-parallel-binary-search/problem.md) | 2300 | 並列二分探索 |
+| 051 | [ビーズの腕輪](problems/051-burnside-bracelets/problem.md) | 2000 | Burnside の補題 |
+| 052 | [交わらない二つの道](problems/052-lgv-two-paths/problem.md) | 2300 | LGV 公式 |
+| 053 | [一本だけ道を増やす](problems/053-bridge-tree-diameter/problem.md) | 2000 | 橋木の直径 |
+| 054 | [三つの指標で劣る商品](problems/054-cdq-dominance/problem.md) | 2300 | CDQ 分割統治 |
+| 055 | [ふりだしに戻るすごろく](problems/055-sugoroku-expectation/problem.md) | 2000 | 期待値 DP（一次式で持つ） |
+| 056 | [二つずつ足して XOR](problems/056-xor-of-pair-sums/problem.md) | 2000 | ビットごとの数え上げ |
+| 057 | [重すぎるナップサック](problems/057-meet-in-the-middle/problem.md) | 1800 | 半分全列挙 |
+| 058 | [街灯の点灯計画](problems/058-sliding-window-dp/problem.md) | 1800 | スライド最小値 |
+| 059 | [三人組の友人](problems/059-triangle-counting/problem.md) | 2000 | 三角形の列挙（次数による向き付け） |
+| 060 | [標高差の記録](problems/060-weighted-union-find/problem.md) | 1800 | 重み付き Union-Find |
+| 061 | [背番号の割り当て](problems/061-reverse-topological-labeling/problem.md) | 2200 | 逆向きのトポロジカルソート |
+| 062 | [半額クーポンの旅](problems/062-dijkstra-coupons/problem.md) | 1800 | 拡張グラフ上のダイクストラ法 |
+| 063 | [札をつなげて一列に](problems/063-euler-dominoes/problem.md) | 2200 | オイラー路（Hierholzer） |
+| 064 | [仲の悪い二人は別のチームに](problems/064-bipartite-team-sizes/problem.md) | 1900 | 二部グラフ + 部分和（二進分解） |
+| 065 | [この道を必ず使う送電網](problems/065-mst-with-edge/problem.md) | 2100 | 最小全域木 + ダブリング |
+| 066 | [いちばん遠い村](problems/066-farthest-via-diameter/problem.md) | 1800 | 木の直径 |
 
 難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
 
