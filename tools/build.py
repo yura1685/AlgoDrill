@@ -274,13 +274,14 @@ lo_hi = f'{min(diffs)}–{max(diffs)}' if diffs else '-'
 index = f"""<h1 class="site-title">{SITE_TITLE}</h1>
 <p class="subtitle">Problems for learning algorithms</p>
 <p class="abstract"><span class="label">Abstract.</span>
-Claudeに作成させた、アルゴリズム学習用の問題集です。各問題には、学習のテーマが一つずつ設定されています。<br>問題文や解説には誤りが含まれている可能性があります。</p>
-<p class="stats">全 {total} 問　難易度 {lo_hi}　解いた <span id="solved-count">0</span> / {total}</p>
+Claudeに作成させたアルゴリズム学習用の問題集です。各問題には学習のテーマが一つずつ設定されています。問題文や解説には誤りが含まれている可能性があります。</p>
+<p class="stats">{total} problems<span class="dot-sep">·</span>Difficulty {lo_hi}<span class="dot-sep">·</span>Solved <span id="solved-count">0</span> / {total}</p>
 
 <h2 class="contents-head">Contents</h2>
 <section class="toolbar" aria-label="絞り込み">
 <div class="row">
-<input type="search" id="q" placeholder="番号・タイトルで検索" autocomplete="off">
+<label><input type="checkbox" id="unsolved"> 未解決のみ</label>
+<label title="タグは解法のヒントになります"><input type="checkbox" id="show-tags"> タグを表示</label>
 <select id="sort" aria-label="並べ替え">
 <option value="num">番号順</option>
 <option value="diff-asc">難易度が低い順</option>
@@ -289,9 +290,6 @@ Claudeに作成させた、アルゴリズム学習用の問題集です。各�
 </div>
 <div class="row">
 <span class="chips">{legend}</span>
-<label><input type="checkbox" id="unsolved"> 未解決のみ</label>
-<label title="タグは解法のヒントになります"><input type="checkbox" id="show-tags"> タグを表示</label>
-<button type="button" id="reset" hidden>クリア</button>
 </div>
 <div class="tag-filter" id="tag-filter" hidden></div>
 </section>
@@ -300,7 +298,7 @@ Claudeに作成させた、アルゴリズム学習用の問題集です。各�
 {chr(10).join(cards)}
 </ol>
 <p class="empty" id="empty" hidden>条件に合う問題がありません。</p>
-<p class="note"><span id="shown">{total}</span> 問を表示中。難易度はレーティング換算のおおよその目安です。「解いた」の記録はこのブラウザにだけ保存されます。</p>
+<p class="note"><span id="shown">{total}</span> 問を表示中。難易度はレーティング換算のおおよその目安です。</p>
 """
 (out / 'index.html').write_text(page(SITE_TITLE, '', index, main_class='home',
                                      scripts='<script src="index.js"></script>\n'))
