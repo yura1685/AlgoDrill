@@ -1,8 +1,14 @@
 # AlgoDrill
 
-Claudeに作らせた競技プログラミングの問題集です。
+Claudeに作らせた競技プログラミングの問題集です。各問題にはアルゴリズムやデータ構造の学習テーマが一つずつ設定されています。問題文・解説・難易度には誤りが含まれている可能性があります。
+
+問題文と解説はこちらのサイトで読めます。
+
+**https://yura1685.github.io/sakumon/**
 
 ## 問題一覧
+
+難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。「テーマ」の列は解法のネタバレになるので、解く前に見たくない場合は注意してください。
 
 | # | 問題 | 難易度目安 | テーマ |
 |---|------|-----------|--------|
@@ -73,57 +79,28 @@ Claudeに作らせた競技プログラミングの問題集です。
 | 065 | [この道を必ず使う送電網](problems/065-mst-with-edge/problem.md) | 2100 | 最小全域木 + ダブリング |
 | 066 | [いちばん遠い村](problems/066-farthest-via-diameter/problem.md) | 1800 | 木の直径 |
 
-難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。テーマは解説のネタバレになるので、解く前に見たくない場合は注意してください。
+各問題の想定解（Python）は、入出力例との一致と、愚直解とのランダム比較で検証しています。
 
-## ディレクトリ構成
+## 解答を手元でジャッジする
 
-```
-problems/
-  001-weighted-monotone/
-    problem.md      問題文（先頭に title / difficulty / tags / time_limit / memory_limit）
-    editorial.md    解説
-    solution.py     解答例（想定解）
-    naive.py        愚直解（検証用）
-    gen.py          ランダムケース生成器（`python gen.py <seed>`）
-    samples/
-      01.in 01.out  入出力例（HTML では自動で問題文の後ろに並ぶ）
-      01.md         入出力例の補足説明（任意）
-tools/
-  verify.py         解答の検証（作問用）
-  judge.py          自分の解答のジャッジ
-mine/               自分の解答を置く場所（GitHub には上がらない）
-.vscode/tasks.json  Ctrl+Shift+B でジャッジするための VS Code の設定
-  build.py          HTML の生成
-  assets/           CSS と描画用 JS
-```
+リポジトリをクローンすると、自分で書いた解答を手元でジャッジできます。入出力例に加えて、ランダムに作った入力で愚直解と答えを比べるので、入出力例だけでは見つからない間違いにも気づけます。解答は PyPy で実行されます。
 
-## 使い方
+### 準備
 
-```sh
-# サンプル一致 + 愚直解とのランダム比較
-python tools/verify.py
-python tools/verify.py 003 -n 1000   # 問題を絞って件数を指定
+1. [PyPy](https://pypy.org/download.html)（Python 3 版）をインストールし、ターミナルで `pypy3 --version` か `pypy --version` が動くようにする（PyPy が見つからない場合は、警告を出したうえで通常の Python で実行します）
+2. このリポジトリをクローンする
 
-# site/ に HTML を生成（標準ライブラリのみで動作）
-python tools/build.py
-```
+   ```sh
+   git clone https://github.com/yura1685/sakumon.git
+   ```
 
-生成された `site/index.html` をブラウザで開くと確認できます。Markdown と数式（`$...$`, `$$...$$`）はブラウザ側で marked.js と KaTeX によって描画されます。
+   VS Code なら `Ctrl+Shift+P` →「Git: Clone」からでもクローンできます（フォルダ名は `sakumon` になります）。
+3. クローンしたフォルダを VS Code で開く
 
-## 自分の解答をジャッジする（VS Code + PyPy）
-
-解いた問題を手元でジャッジできます。入出力例に加えて、`gen.py` で作ったランダムな入力で愚直解 `naive.py` と答えを比べるので、入出力例だけでは見つからない間違いにも気づけます。解答は PyPy で実行されます。
-
-### 初期設定
-
-1. VS Code で `Ctrl+Shift+P` を押し、「Git: Clone」を選んでこのリポジトリをクローンする（すでにある場合は「ソース管理」から最新に同期する）
-2. クローンしたフォルダを VS Code で開く
-3. ターミナル（`Ctrl+@`）で `pypy3 --version` か `pypy --version` を実行し、PyPy のバージョンが表示されることを確認する
-
-### ジャッジの仕方
+### ジャッジの仕方（VS Code）
 
 1. `mine/` フォルダに、問題番号から始まる名前で解答を作る（例: `mine/001.py`。別解は `mine/001-2.py` など）
-2. そのファイルを開いたまま **`Ctrl+Shift+B`** を押す
+2. そのファイルを開いたまま **`Ctrl+Shift+B`**（Mac は `Cmd+Shift+B`）を押す
 3. 下のターミナルに結果が出る
 
 ```
@@ -139,16 +116,55 @@ Random    AC   100/100
 Result: AC
 ```
 
-- `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（手元のパソコンでの目安）
+- `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（実行時間は手元のパソコンでの目安です）
 - 入出力例で落ちた場合は、最初に落ちたケースの入力・正解・自分の出力を表示し、ランダムテストは省略します
-- ランダムテストで落ちた場合は、その入力を `mine/001-failed-input.txt` に保存します
+- ランダムテストで落ちた場合は、その入力を `mine/001-failed-input.txt` のように保存します
 - 入出力例だけ試したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 入出力例だけジャッジ」
-- `mine/` の中身は GitHub に上がりません（`.gitignore` で除外）
+- `mine/` の中身（`mine/README.md` 以外）は `.gitignore` で Git の管理対象から外してあります
 
-ターミナルから直接実行することもできます。
+### ジャッジの仕方（ターミナル）
+
+VS Code を使わない場合は、リポジトリのフォルダで次のように実行します。
 
 ```sh
 pypy3 tools/judge.py mine/001.py          # ファイル名の先頭 3 桁から問題を判断
 pypy3 tools/judge.py mine/001.py -n 300   # ランダムテストの件数を変える（既定 100）
 pypy3 tools/judge.py mine/a.py -p 001     # 問題番号を指定
+pypy3 tools/judge.py mine/001.py --samples-only   # 入出力例だけ
 ```
+
+## ディレクトリ構成
+
+```
+problems/
+  001-weighted-monotone/
+    problem.md        問題文（先頭に title / difficulty / tags / time_limit / memory_limit）
+    editorial.md      解説
+    solution.py       解答例（想定解）
+    naive.py          愚直解（ランダムテストの答え合わせ用）
+    gen.py            ランダムケース生成器（`python gen.py <seed>`）
+    samples/
+      01.in 01.out    入出力例
+      01.md           入出力例の補足説明（任意）
+mine/                 解答を置くフォルダ（Git の管理対象外）
+tools/
+  judge.py            解答のジャッジ
+  judge.cmd           Windows でジャッジを起動するためのスクリプト
+  verify.py           想定解の検証（入出力例と、愚直解とのランダム比較）
+  build.py            サイトの HTML を生成
+  assets/             サイトの CSS・JavaScript・favicon
+.vscode/tasks.json    Ctrl+Shift+B でジャッジするための VS Code の設定
+```
+
+## サイトのビルドと検証
+
+```sh
+# 想定解の検証（入出力例との一致 + 愚直解とのランダム比較）
+python tools/verify.py
+python tools/verify.py 003 -n 1000   # 問題を絞って件数を指定
+
+# site/ に HTML を生成（標準ライブラリのみで動作）
+python tools/build.py
+```
+
+生成された `site/index.html` をブラウザで開くと確認できます。Markdown と数式はブラウザ側で marked.js と KaTeX によって描画されます。
