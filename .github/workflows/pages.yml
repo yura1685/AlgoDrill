@@ -30,8 +30,13 @@ jobs:
           python-version: '3.12'
       - run: python tools/build.py
       - uses: actions/configure-pages@v5
+      # 再実行（Re-run）すると前回のアーティファクトが残っていて deploy-pages が
+      # 「同名のアーティファクトが複数ある」と失敗するので、試行ごとに名前を変える
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
