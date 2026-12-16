@@ -1,16 +1,14 @@
-// トップページの検索・絞り込み・並べ替え
+// トップページの絞り込み・並べ替え
 (function () {
   var list = document.getElementById('cards');
   var cards = Array.prototype.slice.call(list.children);
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('q'), sort = $('sort'), unsolved = $('unsolved'), showTags = $('show-tags');
-  var tagBox = $('tag-filter'), reset = $('reset');
+  var sort = $('sort'), unsolved = $('unsolved'), showTags = $('show-tags');
+  var tagBox = $('tag-filter');
   var bands = {}, tags = {};
 
   cards.forEach(function (c) {
     c._tags = JSON.parse(c.dataset.tags || '[]');
-    c._text = (c.dataset.num + ' ' + c.dataset.title).toLowerCase();
-    c._tagText = c._tags.join(' ').toLowerCase();
   });
 
   function pref(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -45,16 +43,13 @@
   }
 
   function update() {
-    var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var bandOn = Object.keys(bands).length > 0, tagOn = Object.keys(tags).length > 0;
     var st = showTags.checked;
     document.body.classList.toggle('show-tags', st);
     tagBox.hidden = !st;
     var shown = 0;
     cards.forEach(function (c) {
-      var text = st ? c._text + ' ' + c._tagText : c._text;
-      var ok = words.every(function (w) { return text.indexOf(w) >= 0; })
-        && (!bandOn || bands[c.dataset.band])
+      var ok = (!bandOn || bands[c.dataset.band])
         && (!st || !tagOn || Object.keys(tags).every(function (t) { return c._tags.indexOf(t) >= 0; }))
         && (!unsolved.checked || !window.SakumonSolved.has(c.dataset.id));
       c.hidden = !ok;
@@ -73,13 +68,11 @@
     tagBox.querySelectorAll('.tag.minor').forEach(function (b) { b.style.display = tags[b.dataset.tag] ? 'inline-flex' : ''; });
     $('shown').textContent = shown;
     $('empty').hidden = shown > 0;
-    reset.hidden = !(words.length || bandOn || (st && tagOn) || unsolved.checked);
     var n = window.SakumonSolved.count ? cards.filter(function (c) { return window.SakumonSolved.has(c.dataset.id); }).length : 0;
     $('solved-count').textContent = n;
     if ($('solved-bar')) $('solved-bar').style.width = (cards.length ? 100 * n / cards.length : 0) + '%';
   }
 
-  q.addEventListener('input', update);
   sort.addEventListener('change', function () { pref('sakumon-sort', sort.value); update(); });
   unsolved.addEventListener('change', update);
   showTags.addEventListener('change', function () { pref('sakumon-show-tags', showTags.checked ? '1' : '0'); update(); });
@@ -88,14 +81,6 @@
     if (b) { if (bands[b.dataset.band]) delete bands[b.dataset.band]; else bands[b.dataset.band] = 1; update(); return; }
     var t = e.target.closest('.tag[data-tag]');
     if (t) { if (tags[t.dataset.tag]) delete tags[t.dataset.tag]; else tags[t.dataset.tag] = 1; update(); }
-  });
-  reset.addEventListener('click', function () {
-    q.value = ''; bands = {}; tags = {}; unsolved.checked = false; update();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
-      e.preventDefault(); q.focus();
-    }
   });
   window.SakumonSolved.onChange = update;
   update();

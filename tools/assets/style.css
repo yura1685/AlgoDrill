@@ -126,20 +126,19 @@ details.spoiler summary { cursor: pointer; color: var(--muted); }
 .abstract { margin: 2em 4.5em 1.2em; font-size: .94em; line-height: 1.75; }
 .abstract .label { font-variant: small-caps; letter-spacing: .03em; margin-right: .5em; }
 .stats { text-align: center; color: var(--muted); font-size: .86em; margin: 0; font-variant-numeric: tabular-nums; }
+.stats .dot-sep { margin: 0 .7em; }
 .contents-head { margin-top: 2.6em; }
 
 .toolbar { font-size: .86em; color: var(--muted); display: grid; gap: .5em; margin-bottom: 1.4em; }
 .toolbar .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4em 1.2em; }
 .toolbar label { cursor: pointer; display: inline-flex; align-items: center; gap: .3em; }
 .toolbar input[type="checkbox"] { accent-color: var(--link); margin: 0; }
-#q, #sort { border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: .25em .2em; outline: none; color: var(--text); }
-#q { width: 17em; }
-#q:focus, #sort:focus { border-bottom-color: var(--link); }
+#sort { border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: .25em .2em; outline: none; color: var(--text); }
+#sort:focus { border-bottom-color: var(--link); }
 .chips { display: inline-flex; flex-wrap: wrap; gap: .2em .9em; }
 .band-chip { border: 0; background: none; padding: 0; cursor: pointer; color: var(--muted); display: inline-flex; align-items: center; gap: .3em; font-variant-numeric: tabular-nums; }
 .band-chip .count { margin-left: .15em; }
 .band-chip.on { color: var(--text); text-decoration: underline; text-underline-offset: .25em; }
-#reset { border: 0; background: none; color: var(--link); cursor: pointer; padding: 0; }
 .tag-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em; }
 .tag-filter[hidden] { display: none; }
 .tag-more { border: 0; background: none; color: var(--link); cursor: pointer; font-size: .95em; }
@@ -185,7 +184,6 @@ button.tag:hover, .tag.on { border-color: var(--link); color: var(--link); }
   body { font-size: 16px; }
   .paper { padding: 1em 1.1em 2em; }
   .abstract { margin: 1.6em .3em 1em; }
-  #q { width: 100%; }
   .subtitle { font-size: .8em; letter-spacing: .04em; }
   .abstract br { display: none; }
   .card { grid-template-columns: 2.2em 1fr auto auto; column-gap: .5em; padding: .3em .2em; }
