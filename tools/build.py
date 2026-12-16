@@ -107,9 +107,10 @@ def page(title, root, body, main_class='doc', scripts=None, crumbs=()):
     if scripts is None:
         scripts = MD_SCRIPTS.format(root=root)
     items = [(SITE_TITLE, f'{root}index.html')] + list(crumbs) if crumbs else []
-    crumb_html = '<span class="sep">&gt;</span>'.join(
-        f'<a href="{href}">{html.escape(label)}</a>' if href else f'<span>{html.escape(label)}</span>'
-        for label, href in items)
+    crumb_html = '<span class="sep">/</span>'.join(
+        (f'<a class="home" href="{href}">{html.escape(label)}</a>' if k == 0 else f'<a href="{href}">{html.escape(label)}</a>')
+        if href else f'<span>{html.escape(label)}</span>'
+        for k, (label, href) in enumerate(items))
     return (HEAD.format(title=html.escape(title), root=root, site=SITE_TITLE, main_class=main_class, crumbs=crumb_html)
             + '<script>window.MD_QUEUE = [];</script>\n' + body + FOOT.format(root=root, scripts=scripts))
 

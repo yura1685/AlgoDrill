@@ -15,15 +15,15 @@
   --serif: "Latin Modern", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
   --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --outer: #e0e0e0; --paper: #fcfcfc; --text: #333; --muted: #7a7a7a; --rule: #dcdcdc;
-  --link: #0c9296; --hover: #f1f4f4; --code-bg: #f4f4f4; --ok: #2e8b57;
+  --outer: #fff; --paper: #fff; --text: #333; --muted: #7a7a7a; --rule: #dcdcdc;
+  --link: #2b4f8f; --hover: #f4f5f7; --code-bg: #f4f4f4; --ok: #2e8b57;
   --gray: #808080; --brown: #804000; --green: #008000; --cyan: #00a8a8; --blue: #2244ee;
   --yellow: #b8a400; --orange: #ff8000; --red: #e00000;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --outer: #111; --paper: #1b1b1b; --text: #d8d8d8; --muted: #8c8c8c; --rule: #333;
-  --link: #4cc2c5; --hover: #232828; --code-bg: #242424; --ok: #5cc18a;
+  --outer: #1a1a1a; --paper: #1a1a1a; --text: #d8d8d8; --muted: #8c8c8c; --rule: #333;
+  --link: #8db0e6; --hover: #23252a; --code-bg: #242424; --ok: #5cc18a;
   --gray: #a0a0a0; --brown: #c0884f; --green: #3fb950; --cyan: #39c5cf; --blue: #6b8cff;
   --yellow: #d9c400; --orange: #ff9a3c; --red: #ff5c5c;
   color-scheme: dark;
@@ -36,14 +36,18 @@ body { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.8; 
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button, input, select { font: inherit; color: inherit; }
-::selection { background: rgba(12, 146, 150, .2); }
+::selection { background: rgba(43, 79, 143, .18); }
 
 .paper { max-width: 880px; min-height: 100vh; margin: 0 auto; background: var(--paper); padding: 1.6em 5.5em 2em; }
 
-.topbar { display: flex; align-items: center; gap: 1em; min-height: 2em; font-size: .88em; margin-bottom: 2.4em; }
-.crumbs { flex: 1; }
-.crumbs .sep { margin: 0 .55em; color: var(--muted); }
-.crumbs span:not(.sep) { color: var(--muted); }
+.topbar { display: flex; align-items: center; gap: 1em; min-height: 2.4em; font-size: .88em; margin-bottom: 2.4em;
+  padding-bottom: .5em; border-bottom: 1px solid var(--rule); }
+.crumbs { flex: 1; color: var(--muted); }
+.topbar:has(.crumbs:empty) { border-bottom: 0; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--text); text-decoration: none; }
+.crumbs a.home { color: var(--text); font-weight: bold; letter-spacing: .04em; }
+.crumbs .sep { margin: 0 .6em; opacity: .6; }
 #theme-toggle { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.05em; padding: .2em .4em; line-height: 1; }
 #theme-toggle:hover { color: var(--text); }
 #theme-toggle .moon, [data-theme="dark"] #theme-toggle .sun { display: none; }
@@ -136,7 +140,8 @@ button.tag:hover, .tag.on { border-color: var(--link); color: var(--link); }
 .card[hidden] { display: none; }
 .card:hover { background: var(--hover); }
 .card .num { color: var(--muted); font-variant-numeric: tabular-nums; }
-.card .title { color: var(--link); }
+.card .title { color: var(--text); }
+.card:hover .title { color: var(--link); }
 /* タイトルのリンクをカード全体に広げる（行のどこを押しても問題ページへ） */
 .card .title::after { content: ""; position: absolute; inset: 0; }
 .card .title:focus-visible { outline: none; }
