@@ -1,6 +1,6 @@
 ---
 title: 近い頂点の組
-difficulty: 2300
+difficulty: 2200
 tags: [重心分解, 木, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

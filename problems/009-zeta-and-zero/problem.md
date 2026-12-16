@@ -1,6 +1,6 @@
 ---
 title: 共通ビットなし
-difficulty: 2000
+difficulty: 1900
 tags: [高速ゼータ変換, bit DP, 部分集合和]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: ちょうど K 歩の最短路
-difficulty: 2000
+difficulty: 1900
 tags: [行列累乗, (min,+) 半環, ダブリング]
 time_limit: 2 sec
 memory_limit: 1024 MiB

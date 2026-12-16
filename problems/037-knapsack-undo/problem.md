@@ -1,6 +1,6 @@
 ---
 title: 一枚抜けたら
-difficulty: 2000
+difficulty: 1800
 tags: [ナップサック DP, 戻す DP, 母関数, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

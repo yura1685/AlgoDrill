@@ -1,6 +1,6 @@
 ---
 title: 二つずつ足して XOR
-difficulty: 2000
+difficulty: 2200
 tags: [ビットごとに考える, 二分探索, XOR, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

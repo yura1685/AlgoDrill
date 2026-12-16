@@ -1,6 +1,6 @@
 ---
 title: 最長の共通部分文字列
-difficulty: 2000
+difficulty: 1800
 tags: [ローリングハッシュ, 二分探索, 文字列]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 欠かせない道
-difficulty: 2200
+difficulty: 2100
 tags: [Dijkstra 法, 最短路 DAG, 区間の重なり]
 time_limit: 3 sec
 memory_limit: 1024 MiB
