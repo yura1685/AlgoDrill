@@ -1,6 +1,6 @@
-# sakumon
+# AlgoDrill
 
-自作の競技プログラミングの問題集です。Markdown で書いた問題文・解説から静的 HTML を生成して公開できます。
+Claudeに作らせた競技プログラミングの問題集です。
 
 ## 問題一覧
 
@@ -114,13 +114,13 @@ python tools/build.py
 
 解いた問題を手元でジャッジできます。入出力例に加えて、`gen.py` で作ったランダムな入力で愚直解 `naive.py` と答えを比べるので、入出力例だけでは見つからない間違いにも気づけます。解答は PyPy で実行されます。
 
-### 最初に 1 回だけ
+### 初期設定
 
 1. VS Code で `Ctrl+Shift+P` を押し、「Git: Clone」を選んでこのリポジトリをクローンする（すでにある場合は「ソース管理」から最新に同期する）
 2. クローンしたフォルダを VS Code で開く
 3. ターミナル（`Ctrl+@`）で `pypy3 --version` か `pypy --version` を実行し、PyPy のバージョンが表示されることを確認する
 
-### 毎回の使い方
+### ジャッジの仕方
 
 1. `mine/` フォルダに、問題番号から始まる名前で解答を作る（例: `mine/001.py`。別解は `mine/001-2.py` など）
 2. そのファイルを開いたまま **`Ctrl+Shift+B`** を押す
@@ -152,13 +152,3 @@ pypy3 tools/judge.py mine/001.py          # ファイル名の先頭 3 桁から
 pypy3 tools/judge.py mine/001.py -n 300   # ランダムテストの件数を変える（既定 100）
 pypy3 tools/judge.py mine/a.py -p 001     # 問題番号を指定
 ```
-
-## 問題の追加
-
-1. `problems/NNN-名前/` を作り、上の構成に沿ってファイルを置く
-2. `python tools/verify.py NNN` で検証する
-3. README の問題一覧に追記する
-
-## 公開（GitHub Pages）
-
-`.github/workflows/pages.yml` が main への push ごとに `site/` をビルドして Pages にデプロイします。リポジトリの Settings > Pages > Source を「GitHub Actions」にすると有効になります（private リポジトリのままで Pages を使うには有料プランが必要です。public にすれば無料で使えます）。
