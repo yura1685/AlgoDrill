@@ -1,0 +1,36 @@
+{
+  // Ctrl+Shift+B（Mac は Cmd+Shift+B）で、開いている解答ファイルをジャッジする。
+  // ファイル名の先頭 3 桁（例: mine/001.py）から問題を判断する。
+  // Windows では tools/judge.cmd が pypy3 / pypy / py / python を順に探して実行する。
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AlgoDrill: ジャッジ",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/judge.py", "${file}"],
+      "windows": {
+        "command": "cmd.exe",
+        "args": ["/d", "/c", "tools\\judge.cmd", "${file}"]
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "AlgoDrill: 入出力例だけジャッジ",
+      "type": "process",
+      "command": "python3",
+      "args": ["tools/judge.py", "${file}", "--samples-only"],
+      "windows": {
+        "command": "cmd.exe",
+        "args": ["/d", "/c", "tools\\judge.cmd", "${file}", "--samples-only"]
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "focus": false },
+      "problemMatcher": []
+    }
+  ]
+}

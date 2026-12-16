@@ -1,2 +1,6 @@
 site/
 __pycache__/
+
+# 自分の解答（GitHub に上げない）
+mine/*
+!mine/README.md

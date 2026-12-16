@@ -69,7 +69,10 @@ problems/
       01.in 01.out  入出力例（HTML では自動で問題文の後ろに並ぶ）
       01.md         入出力例の補足説明（任意）
 tools/
-  verify.py         解答の検証
+  verify.py         解答の検証（作問用）
+  judge.py          自分の解答のジャッジ
+mine/               自分の解答を置く場所（GitHub には上がらない）
+.vscode/tasks.json  Ctrl+Shift+B でジャッジするための VS Code の設定
   build.py          HTML の生成
   assets/           CSS と描画用 JS
 ```
@@ -86,6 +89,49 @@ python tools/build.py
 ```
 
 生成された `site/index.html` をブラウザで開くと確認できます。Markdown と数式（`$...$`, `$$...$$`）はブラウザ側で marked.js と KaTeX によって描画されます。
+
+## 自分の解答をジャッジする（VS Code + PyPy）
+
+解いた問題を手元でジャッジできます。入出力例に加えて、`gen.py` で作ったランダムな入力で愚直解 `naive.py` と答えを比べるので、入出力例だけでは見つからない間違いにも気づけます。解答は PyPy で実行されます。
+
+### 最初に 1 回だけ
+
+1. VS Code で `Ctrl+Shift+P` を押し、「Git: Clone」を選んでこのリポジトリをクローンする（すでにある場合は「ソース管理」から最新に同期する）
+2. クローンしたフォルダを VS Code で開く
+3. ターミナル（`Ctrl+@`）で `pypy3 --version` か `pypy --version` を実行し、PyPy のバージョンが表示されることを確認する
+
+### 毎回の使い方
+
+1. `mine/` フォルダに、問題番号から始まる名前で解答を作る（例: `mine/001.py`。別解は `mine/001-2.py` など）
+2. そのファイルを開いたまま **`Ctrl+Shift+B`** を押す
+3. 下のターミナルに結果が出る
+
+```
+Sample 1   AC    0.05s
+Sample 2   WA    0.04s
+--- input ---
+...
+--- expected ---
+...
+--- your output ---
+...
+Random    AC   100/100
+Result: AC
+```
+
+- `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（手元のパソコンでの目安）
+- 入出力例で落ちた場合は、最初に落ちたケースの入力・正解・自分の出力を表示し、ランダムテストは省略します
+- ランダムテストで落ちた場合は、その入力を `mine/001-failed-input.txt` に保存します
+- 入出力例だけ試したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 入出力例だけジャッジ」
+- `mine/` の中身は GitHub に上がりません（`.gitignore` で除外）
+
+ターミナルから直接実行することもできます。
+
+```sh
+pypy3 tools/judge.py mine/001.py          # ファイル名の先頭 3 桁から問題を判断
+pypy3 tools/judge.py mine/001.py -n 300   # ランダムテストの件数を変える（既定 100）
+pypy3 tools/judge.py mine/a.py -p 001     # 問題番号を指定
+```
 
 ## 問題の追加
 
