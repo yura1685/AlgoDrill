@@ -1,6 +1,6 @@
 ---
 title: 最も遠い 2 点
-difficulty: 2100
+difficulty: 2000
 tags: [凸包, 回転キャリパー法, 計算幾何]
 time_limit: 3 sec
 memory_limit: 1024 MiB

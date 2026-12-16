@@ -1,6 +1,6 @@
 ---
 title: 歯車のそろう時刻
-difficulty: 2100
+difficulty: 2000
 tags: [中国剰余定理, 拡張ユークリッドの互除法, 一次合同式, 整数論]
 time_limit: 2 sec
 memory_limit: 1024 MiB

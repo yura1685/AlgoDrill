@@ -1,6 +1,6 @@
 ---
 title: 隣り合わない配置
-difficulty: 2100
+difficulty: 2000
 tags: [二部マッチング, König の定理, 最大独立集合, Hopcroft-Karp 法]
 time_limit: 3 sec
 memory_limit: 1024 MiB
