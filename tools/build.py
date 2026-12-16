@@ -24,6 +24,7 @@ HEAD = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <script>
 (function () {{
   var t = null;
@@ -133,7 +134,7 @@ def page(title, root, body, main_class='doc', scripts=None, crumbs=()):
 
 def info_line(meta):
     parts = []
-    for key, label in [('time_limit', '実行時間制限'), ('memory_limit', 'メモリ制限'), ('difficulty', '難易度目安')]:
+    for key, label in [('time_limit', 'Time Limit'), ('memory_limit', 'Memory Limit'), ('difficulty', 'Difficulty')]:
         if key in meta:
             parts.append(f'{label}: {html.escape(meta[key])}')
     return '<p class="info">' + ' / '.join(parts) + '</p>\n'
