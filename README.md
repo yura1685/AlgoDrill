@@ -78,6 +78,22 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 | 064 | [仲の悪い二人は別のチームに](problems/064-bipartite-team-sizes/problem.md) | 1900 | 二部グラフ + 部分和（二進分解） |
 | 065 | [この道を必ず使う送電網](problems/065-mst-with-edge/problem.md) | 2100 | 最小全域木 + ダブリング |
 | 066 | [いちばん遠い村](problems/066-farthest-via-diameter/problem.md) | 1800 | 木の直径 |
+| 067 | [停留所のグループ分け](problems/067-convex-hull-trick/problem.md) | 2100 | Convex Hull Trick（単調な deque） |
+| 068 | [区間の中の値の範囲](problems/068-wavelet-matrix/problem.md) | 2200 | ウェーブレット行列 |
+| 069 | [スタンプラリー](problems/069-bitdp-tsp-grid/problem.md) | 1900 | bit DP（巡回セールスマン） |
+| 070 | [よく通る交差点](problems/070-tree-imos/problem.md) | 1900 | 木上のいもす法 + LCA |
+| 071 | [書きかけの括弧列](problems/071-ballot-reflection/problem.md) | 2000 | 鏡像原理 |
+| 072 | [巨大な二項係数を小さな素数で](problems/072-lucas-binomial/problem.md) | 1900 | Lucas の定理 |
+| 073 | [すべての電球をつける](problems/073-gf2-elimination/problem.md) | 2000 | mod 2 のガウスの消去法 |
+| 074 | [どの色も偶数個](problems/074-xor-hashing-even/problem.md) | 1900 | XOR ハッシュ |
+| 075 | [新しい道路ができるたびに](problems/075-floyd-incremental/problem.md) | 1900 | ワーシャル–フロイド法の差分更新 |
+| 076 | [約数に置き換えるゲーム](problems/076-divisor-game-grundy/problem.md) | 2100 | Grundy 数の規則性 |
+| 077 | [つながった町の選び方](problems/077-tree-knapsack/problem.md) | 2100 | 二乗の木 DP |
+| 078 | [となり同士の入れ替えで並べ直す](problems/078-adjacent-swaps/problem.md) | 1900 | 転倒数（重複あり） |
+| 079 | [ちょうど K 回の移動](problems/079-matrix-power-walks/problem.md) | 1900 | 行列累乗 |
+| 080 | [リンドン分解と最小回転](problems/080-lyndon-min-rotation/problem.md) | 2000 | Lyndon 分解（Duval） |
+| 081 | [囲まれた格子点](problems/081-pick-theorem/problem.md) | 1900 | ピックの定理 |
+| 082 | [すべての区間の値幅](problems/082-monotone-stack-sum/problem.md) | 1800 | 単調スタックで寄与を数える |
 
 各問題の想定解（Python）は、入出力例との一致と、愚直解とのランダム比較で検証しています。
 
