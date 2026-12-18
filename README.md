@@ -94,6 +94,26 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 | 080 | [リンドン分解と最小回転](problems/080-lyndon-min-rotation/problem.md) | 2000 | Lyndon 分解（Duval） |
 | 081 | [囲まれた格子点](problems/081-pick-theorem/problem.md) | 1900 | ピックの定理 |
 | 082 | [すべての区間の値幅](problems/082-monotone-stack-sum/problem.md) | 1800 | 単調スタックで寄与を数える |
+| 083 | [はるか先の項](problems/083-bostan-mori/problem.md) | 2100 | 線形漸化式（Bostan–Mori 法） |
+| 084 | [この駅が止まったら](problems/084-dominator-tree/problem.md) | 2400 | 支配木（Lengauer–Tarjan 法） |
+| 085 | [同じ形の木](problems/085-tree-isomorphism/problem.md) | 2000 | 木の同型性判定（中心 + AHU） |
+| 086 | [区間の中の種類数](problems/086-offline-distinct/problem.md) | 1800 | オフラインクエリ + BIT |
+| 087 | [仕事の順番](problems/087-forest-linear-extensions/problem.md) | 1800 | 木のフック長公式 |
+| 088 | [森をつないで一本の木に](problems/088-cayley-forest/problem.md) | 2100 | Prüfer 列（Cayley の公式の一般化） |
+| 089 | [上限つきの配り方](problems/089-bounded-stars-and-bars/problem.md) | 1800 | 包除原理 + 重複組合せ |
+| 090 | [色の違う道路で森を作る](problems/090-matroid-intersection/problem.md) | 2600 | マトロイド交差 |
+| 091 | [杭の位置の制約](problems/091-difference-constraints/problem.md) | 1900 | 牛ゲー（差分制約系） |
+| 092 | [ドミノを敷き詰める](problems/092-domino-profile-dp/problem.md) | 1900 | 輪郭線 DP |
+| 093 | [全種類そろうまで](problems/093-min-max-inclusion-exclusion/problem.md) | 2300 | min-max 包除 |
+| 094 | [余りの総和](problems/094-sum-of-remainders/problem.md) | 1900 | 商の列挙 |
+| 095 | [区間から選んで最大の XOR](problems/095-range-xor-basis/problem.md) | 2300 | 位置つき XOR 基底 |
+| 096 | [大きな数の約数の個数](problems/096-pollard-rho/problem.md) | 2000 | Pollard の rho 法 + Miller–Rabin 素数判定 |
+| 097 | [平方根を mod で](problems/097-tonelli-shanks/problem.md) | 2000 | Tonelli–Shanks 法 |
+| 098 | [動けなくなったら負け](problems/098-retrograde-analysis/problem.md) | 2000 | 後退解析 |
+| 099 | [増えていく文字列の部分文字列](problems/099-suffix-automaton/problem.md) | 2100 | 接尾辞オートマトン |
+| 100 | [回文の種類数](problems/100-palindromic-tree/problem.md) | 2200 | 回文木（Eertree） |
+| 101 | [仕事の割り当て](problems/101-hungarian/problem.md) | 2200 | ハンガリアン法 |
+| 102 | [右と上にしか進めないロボット](problems/102-dilworth-chains/problem.md) | 1900 | Dilworth の定理 + LIS |
 
 各問題の想定解（Python）は、入出力例との一致と、愚直解とのランダム比較で検証しています。
 
