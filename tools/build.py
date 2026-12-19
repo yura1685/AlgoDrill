@@ -192,12 +192,12 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md
 
 def solved_button(pid):
     return (f'<button type="button" class="solved-toggle" data-id="{html.escape(pid)}" aria-pressed="false">'
-            '<span class="check">✓</span><span class="label">解いた</span></button>')
+            '<span class="check">✓</span><span class="label">Solved</span></button>')
 
 
 def copy_button():
-    return ('<button type="button" class="copy-problem" title="問題文・制約・入出力形式・入出力例をまとめてコピーします">'
-            '<span class="label">AI質問用にコピー</span></button>')
+    return ('<button type="button" class="copy-problem" title="問題文・制約・入出力形式・入出力例をまとめてコピー">'
+            '<span class="label">Copy</span></button>')
 
 
 def copy_text(pr, samples):
@@ -227,7 +227,7 @@ for i, pr in enumerate(problems):
     pd = out / pr['id']
     pd.mkdir()
 
-    links = '<a href="editorial.html">解説</a>' if pr['has_editorial'] else ''
+    links = '<a href="editorial.html">Editorial</a>' if pr['has_editorial'] else ''
     samples = samples_md(d)
     copy_data = json.dumps(copy_text(pr, samples), ensure_ascii=False).replace('</', '<\\/')
     body = (f'<header class="problem-head"><p class="num">Problem {pr["num"]}</p>'
@@ -244,7 +244,7 @@ for i, pr in enumerate(problems):
         _, editorial = parse_front_matter((d / 'editorial.md').read_text())
         body = (f'<header class="problem-head"><p class="num">Editorial {pr["num"]}</p>'
                 f'<h1>{html.escape(title)}</h1>'
-                f'<p class="links"><a href="index.html">問題文</a>{solved_button(pr["id"])}</p></header>\n')
+                f'<p class="links"><a href="index.html">Problem</a>{solved_button(pr["id"])}</p></header>\n')
         body += md_block(editorial)
         if (d / 'solution.py').exists():
             code = html.escape((d / 'solution.py').read_text())

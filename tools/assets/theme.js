@@ -1,4 +1,4 @@
-// ダークモードの切り替えと「解いた」記録（localStorage）。全ページ共通。
+// ダークモードの切り替えと「Solved」記録（localStorage）。全ページ共通。
 (function () {
   var root = document.documentElement;
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }

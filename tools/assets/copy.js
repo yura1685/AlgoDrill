@@ -1,4 +1,4 @@
-// 問題ページの「AI質問用にコピー」ボタン。
+// 問題ページの「Copy」ボタン（AI に質問するときに貼り付ける用）。
 // 問題文・制約・入出力形式・入出力例を Markdown（数式は TeX のまま）でクリップボードに入れる。
 (function () {
   var btn = document.querySelector('.copy-problem');
@@ -22,7 +22,7 @@
   }
 
   function show(ok) {
-    label.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+    label.textContent = ok ? 'Copied' : 'Failed';
     btn.classList.toggle('done', ok);
     clearTimeout(timer);
     timer = setTimeout(function () { label.textContent = original; btn.classList.remove('done'); }, 2000);
