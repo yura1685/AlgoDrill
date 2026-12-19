@@ -1,0 +1,27 @@
+import random
+import sys
+
+seed = int(sys.argv[1])
+random.seed(seed)
+CASES = ['random', 'A increasing', 'A decreasing', 'zigzag', 'W=1']
+if seed >= len(CASES):
+    sys.exit()
+kind = CASES[seed]
+N = 200000
+X = 10**9
+if kind == 'random':
+    A = [random.randint(-X, X) for _ in range(N)]
+elif kind == 'A increasing':
+    A = sorted(random.randint(-X, X) for _ in range(N))
+elif kind == 'A decreasing':
+    A = sorted((random.randint(-X, X) for _ in range(N)), reverse=True)
+else:
+    A = [(X - i * 5000) * (1 if i % 2 else -1) for i in range(N)]
+if kind == 'W=1':
+    W = [1] * N
+else:
+    W = [random.randint(1, X) for _ in range(N)]
+print(N)
+print(*A)
+print(*W)
+print(f'N={N}, {kind}', file=sys.stderr)
