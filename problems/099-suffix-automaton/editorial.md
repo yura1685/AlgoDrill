@@ -24,7 +24,7 @@ $$
 
 1. 文字列全体を表す新しい状態 $\mathit{cur}$ を作り、$\mathrm{len}(\mathit{cur}) = k$ とする。
 2. 直前の文字列全体の状態 $\mathit{last}$ から接尾辞リンクをたどりながら、遷移 $c$ を持たない状態に $c \to \mathit{cur}$ の遷移を追加していく。
-3. 根の手前まで $c$ の遷移がなければ、$\mathrm{link}(\mathit{cur})$ は初期状態（空文字列）。
+3. 根（初期状態）までたどっても遷移 $c$ を持つ状態がなければ、$\mathrm{link}(\mathit{cur})$ は初期状態（空文字列）。
 4. 遷移 $c$ を持つ状態 $p$ が見つかったら $q = \mathrm{next}(p, c)$ とする。
    - $\mathrm{len}(p) + 1 = \mathrm{len}(q)$ なら $\mathrm{link}(\mathit{cur}) = q$。
    - そうでなければ $q$ を複製した状態 $\mathit{clone}$（$\mathrm{len} = \mathrm{len}(p) + 1$）を作って $q$ を分割し、$p$ から先の $c \to q$ の遷移を $c \to \mathit{clone}$ に付け替え、$\mathrm{link}(q) = \mathrm{link}(\mathit{cur}) = \mathit{clone}$ とする。

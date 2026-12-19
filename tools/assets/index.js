@@ -70,7 +70,6 @@
     $('empty').hidden = shown > 0;
     var n = window.SakumonSolved.count ? cards.filter(function (c) { return window.SakumonSolved.has(c.dataset.id); }).length : 0;
     $('solved-count').textContent = n;
-    if ($('solved-bar')) $('solved-bar').style.width = (cards.length ? 100 * n / cards.length : 0) + '%';
   }
 
   sort.addEventListener('change', function () { pref('sakumon-sort', sort.value); update(); });
