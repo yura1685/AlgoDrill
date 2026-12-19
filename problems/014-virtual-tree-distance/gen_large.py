@@ -5,8 +5,6 @@ seed = int(sys.argv[1])
 random.seed(seed)
 CASES = [('path', 'k=N'), ('random', 'k=2'), ('star', 'random k'),
          ('random', 'random k'), ('binary', 'k=10')]
-if seed >= 10:
-    sys.exit()
 shape, qkind = CASES[seed % len(CASES)]
 N = 200000
 lab = list(range(1, N + 1))

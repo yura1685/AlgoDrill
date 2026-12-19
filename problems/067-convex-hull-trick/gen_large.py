@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random, C random', 'C=0', 'C=10^12', 'consecutive X', 'X with big gaps']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 200000
 if kind == 'consecutive X':

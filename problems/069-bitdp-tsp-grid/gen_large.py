@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['open grid, 14 o', 'random walls, 14 o', 'maze, 14 o', 'unreachable o', 'no o']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 H = W = 200
 if kind == 'random walls, 14 o':

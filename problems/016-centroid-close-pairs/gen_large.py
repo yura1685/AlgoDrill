@@ -5,8 +5,6 @@ seed = int(sys.argv[1])
 random.seed(seed)
 CASES = [('random', 'random K'), ('path', 'K=N/2'), ('star', 'K=1'), ('caterpillar', 'random K'),
          ('binary', 'K=N'), ('path', 'K=3')]
-if seed >= 10:
-    sys.exit()
 shape, kk = CASES[seed % len(CASES)]
 N = 100000
 K = {'K=N/2': N // 2, 'K=1': 1, 'K=N': N, 'K=3': 3}.get(kk) or random.randint(1, N)

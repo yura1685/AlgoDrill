@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'K=1', 'K=N', 'alternating', 'small values']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 200000
 X = 10**9

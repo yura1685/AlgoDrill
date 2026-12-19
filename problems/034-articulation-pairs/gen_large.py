@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random tree + extra edges', 'path', 'cycle', 'chain of cycles', 'doubled path']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 200000
 E = []

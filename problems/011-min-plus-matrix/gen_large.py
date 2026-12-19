@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random weights', 'positive weights', 'negative weights']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N, M, Q = 30, 1000, 300
 X = 10**9

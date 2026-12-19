@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random 50%', 'all 1', 'sparse', 'K=1']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 80
 K = 1 if kind == 'K=1' else random.choice([10**18, random.randint(1, 10**18)])

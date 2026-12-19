@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['solvable, random M', 'solvable, distinct primes', 'unsolvable', 'same M']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 1000
 X = 10**9

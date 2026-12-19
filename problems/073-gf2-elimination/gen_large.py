@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['solvable, k=100', 'random S, k=100', 'few long rows', 'single cells']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = M = 2000
 if kind == 'few long rows':

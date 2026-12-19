@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random 26 letters', 'all a', 'random ab', 'periodic', 'K too large']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = 100000
 if kind == 'random 26 letters':

@@ -5,8 +5,6 @@ seed = int(sys.argv[1])
 random.seed(seed)
 CASES = [(200000, 10**6, 0, 10), (200000, 10**6, 0, 10**9), (200000, 10**6, 3, 7), (1, 10**6, 0, 10**9),
          (200000, 10**6, 5, 5), (200000, 0, 0, 0)]
-if seed >= 10:
-    sys.exit()
 if seed < len(CASES):
     N, S, L, R = CASES[seed]
 else:  # 残りはランダム

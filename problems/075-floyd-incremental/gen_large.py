@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['complete graph', 'path only', 'small weights', 'useless updates']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N, Q = 200, 200
 X = 5 if kind == 'small weights' else 10**9

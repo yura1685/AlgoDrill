@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'balanced string', 'all (', 'long ranges']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N = Q = 50000
 if kind == 'balanced string':

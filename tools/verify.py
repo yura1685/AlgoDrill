@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEMS = ROOT / 'problems'
+LARGE_CASES = 10  # judge.py と同じ。gen_large.py を seed 0〜9 で呼ぶ
 
 
 def run(script, inp):
@@ -47,13 +48,11 @@ def check_large(d):
     m = re.search(r'^time_limit:\s*([\d.]+)', (d / 'problem.md').read_text(encoding='utf-8'), re.M)
     tl = float(m.group(1)) if m else 2.0
     good = True
-    for seed in range(20):
+    for seed in range(LARGE_CASES):
         g = subprocess.run(['python3', str(gen), str(seed)], capture_output=True, text=True)
-        if g.returncode != 0:
-            print(f'  NG large {seed}: gen_large.py が異常終了しました\n{g.stderr}')
+        if g.returncode != 0 or not g.stdout.strip():
+            print(f'  NG large {seed}: gen_large.py が異常終了したか、何も出力しませんでした\n{g.stderr}')
             return False
-        if not g.stdout.strip():
-            break
         label = (g.stderr.strip().split('\n') or [''])[-1]
         t = time.perf_counter()
         try:

@@ -5,8 +5,6 @@ seed = int(sys.argv[1])
 random.seed(seed)
 MOD = 998244353
 CASES = ['random', 'N=10^18', 'c all MOD-1', 'N=1', 'a all zero']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 K = 200
 N = {'N=10^18': 10**18, 'N=1': 1}.get(kind) or random.randint(1, 10**18)

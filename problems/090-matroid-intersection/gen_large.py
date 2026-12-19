@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random colors', 'all colors distinct', 'few colors', 'all same color', 'dense on 20 towns']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N, M = 100, 500
 out = [f'{N} {M}']

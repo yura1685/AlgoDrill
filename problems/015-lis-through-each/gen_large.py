@@ -5,8 +5,6 @@ seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'permutation', 'increasing', 'decreasing', 'few values']
 EXTRA = [0, 1, 4]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 N = 200000
 if kind == 'random':

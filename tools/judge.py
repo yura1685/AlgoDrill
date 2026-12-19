@@ -11,8 +11,8 @@ VS Code では、解答ファイルを開いた状態で Ctrl+Shift+B を押す�
 
 1. Sample: 入出力例（samples/*.in）で実行し、出力と実行時間を確認する
 2. Small: gen.py で作ったランダムな小さい入力で、naive.py（愚直解）と出力を比べる
-3. Large: gen_large.py <seed> で作った制約いっぱいの入力で、solution.py（想定解）と出力を比べ、
-   実行時間を測る。gen_large.py は標準エラー出力にケースの説明を出し、ケースがない seed では何も出力しない。
+3. Large: gen_large.py <seed> で作った制約いっぱいの入力（seed 0〜LARGE_CASES-1）で、solution.py（想定解）と
+   出力を比べ、実行時間を測る。gen_large.py はどの seed でもケースを作り、標準エラー出力にケースの説明を出す。
 4. 途中で落ちても止めずに全部実行し、最後に件数を集計する。落ちたケースの詳細は、判定の種類
    （WA / RE / TLE）ごとに最初の 1 件だけ表示する。
 5. Small で落ちたケースを表示するときは、seed を変えて gen.py の入力をたくさん作り、同じ判定で落ちる入力のうち
@@ -126,6 +126,7 @@ m = re.search(r'^time_limit:\s*([\d.]+)', head, re.M)
 if m:
     tl = float(m.group(1))
 KILL = tl + 1  # 解答をこの秒数で強制終了する
+LARGE_CASES = 10  # Large の件数（gen_large.py を seed 0, 1, ..., LARGE_CASES-1 で呼ぶ）
 
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
 
@@ -412,8 +413,8 @@ else:
         case, label, gcode, _ = run([sys.executable, str(glarge), str(seed)], '', 120)
         if gcode != 0:
             return None, None, None, f'error in gen_large.py (seed {seed})\n' + label
-        if not case.strip():  # これ以上ケースがない
-            return '', None, None, None
+        if not case.strip():
+            return None, None, None, f'gen_large.py printed nothing (seed {seed})\n' + label
         label = (label.strip().split('\n') or [''])[-1]
         expf = cache / f'{prob.name}-large{seed}-{key}.out'
         if expf.exists():
@@ -428,23 +429,14 @@ else:
     # 入力と想定解の出力は並列に用意し、自分の解答は時間を正しく測るため 1 ケースずつ実行する
     cases = []
     with ThreadPoolExecutor(workers) as ex:
-        q = deque(ex.submit(prepare, seed) for seed in range(min(workers, 20)))
-        nxt = len(q)
-        while q:
-            case, label, exp, perr = q.popleft().result()
-            if perr is not None or not case:
-                for f in q:
-                    f.cancel()
-                if perr is not None:
-                    broken = True
-                    head, _, rest = perr.partition('\n')
-                    say(paint(f'Large      {head}', '31'))
-                    show('error', rest)
+        for case, label, exp, perr in ex.map(prepare, range(LARGE_CASES)):
+            if perr is not None:
+                broken = True
+                head, _, rest = perr.partition('\n')
+                say(paint(f'Large      {head}', '31'))
+                show('error', rest)
                 break
             cases.append((case, label, exp))
-            if nxt < 20:
-                q.append(ex.submit(prepare, nxt))
-                nxt += 1
     for seed, (case, label, exp) in enumerate(cases):
         out, err, code, sec = run([py, str(src)], case, KILL)
         v = decide(out, code, sec, exp)

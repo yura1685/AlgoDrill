@@ -4,8 +4,6 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'path-like', 'small weights', 'no edges']
-if seed >= 10:
-    sys.exit()
 kind = CASES[seed % len(CASES)]
 N, M, Q = 100000, 200000, 100000
 W = 10 if kind == 'small weights' else 10**9
