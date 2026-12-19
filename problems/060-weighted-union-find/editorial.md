@@ -11,7 +11,7 @@
 Union-Find の各頂点 $v$ に、**親との標高差** $\mathrm{diff}(v) = h_v - h_{\mathrm{parent}(v)}$ を持たせます。すると、根 $r$ との差（ポテンシャル）は
 
 $$
-\mathrm{pot}(v) = h_v - h_r = \sum_{\text{$v$ から根までの道}} \mathrm{diff}
+\mathrm{pot}(v) = h_v - h_r = \sum_{{v} \text{ から根までの道}} \mathrm{diff}
 $$
 
 で求まります。

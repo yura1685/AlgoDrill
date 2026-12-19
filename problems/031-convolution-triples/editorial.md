@@ -3,7 +3,7 @@
 $A_i \geq 1$ なので、$A_i + A_j = A_k$ なら $A_k > A_i$ かつ $A_k > A_j$ です。つまり $k$ は自動的に $i, j$ と異なります。したがって
 
 $$
-\text{答え} = \sum_{k=1}^{N} (\text{$i < j$ で } A_i + A_j = A_k \text{ となる組の数})
+\text{答え} = \sum_{k=1}^{N} ({i < j} \text{ で } A_i + A_j = A_k \text{ となる組の数})
 $$
 
 です。値 $v$ の出現回数を $c_v$ とし、$P(s)$ を「$i < j$ かつ $A_i + A_j = s$ となる組の数」とすると、答えは $\sum_v c_v P(v)$ です。
