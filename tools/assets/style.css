@@ -119,6 +119,10 @@ details.spoiler summary { cursor: pointer; color: var(--muted); }
 .solved-toggle:hover { border-color: var(--ok); }
 .solved-toggle[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); }
 .solved-toggle[aria-pressed="true"] .check { opacity: 1; }
+.copy-problem { border: 1px solid var(--rule); background: none; color: var(--muted); border-radius: 999px;
+  padding: 0 .75em; font-size: .85em; line-height: 1.8; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.copy-problem:hover { border-color: var(--link); color: var(--link); }
+.copy-problem.done { border-color: var(--ok); color: var(--ok); }
 
 /* ---------- トップページ ---------- */
 .site-title { text-align: center; font-size: 1.55em; font-weight: bold; text-transform: uppercase; letter-spacing: .06em; margin: .8em 0 .2em; }

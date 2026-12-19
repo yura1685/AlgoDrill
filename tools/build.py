@@ -195,6 +195,20 @@ def solved_button(pid):
             '<span class="check">✓</span><span class="label">解いた</span></button>')
 
 
+def copy_button():
+    return ('<button type="button" class="copy-problem" title="問題文・制約・入出力形式・入出力例をまとめてコピーします">'
+            '<span class="label">AI質問用にコピー</span></button>')
+
+
+def copy_text(pr, samples):
+    """AI に質問するとき貼り付ける用のテキスト（難易度・タグはネタバレになるので含めない）"""
+    meta = pr['meta']
+    limits = ' / '.join(f'{label}: {meta[key]}' for key, label in
+                        [('time_limit', '実行時間制限'), ('memory_limit', 'メモリ制限')] if key in meta)
+    head = f'# {pr["title"]}\n\n' + (limits + '\n\n' if limits else '')
+    return head + pr['statement'].strip() + '\n\n## 入出力例\n\n' + samples.strip() + '\n'
+
+
 def pager(i, page_name):
     """前後の問題へのリンク"""
     cells = []
@@ -214,12 +228,16 @@ for i, pr in enumerate(problems):
     pd.mkdir()
 
     links = '<a href="editorial.html">解説</a>' if pr['has_editorial'] else ''
+    samples = samples_md(d)
+    copy_data = json.dumps(copy_text(pr, samples), ensure_ascii=False).replace('</', '<\\/')
     body = (f'<header class="problem-head"><p class="num">Problem {pr["num"]}</p>'
             f'<h1>{html.escape(title)}</h1>{info_line(meta)}'
-            f'<p class="links">{links}{solved_button(pr["id"])}</p></header>\n')
-    body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples_md(d))
+            f'<p class="links">{links}{solved_button(pr["id"])}{copy_button()}</p></header>\n'
+            f'<script>window.PROBLEM_TEXT = {copy_data};</script>\n')
+    body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples)
     body += pager(i, 'index.html')
     (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
+                                        scripts=MD_SCRIPTS.format(root='../') + '<script src="../copy.js"></script>\n',
                                         crumbs=[(f'{pr["num"]} {title}', None)]))
 
     if pr['has_editorial']:
