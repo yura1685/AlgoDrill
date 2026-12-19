@@ -2,13 +2,19 @@
 
   python tools/verify.py            # 全問題
   python tools/verify.py 001 -n 300 # 番号（またはディレクトリ名の先頭）で絞り込み、ランダムテスト 300 件
+  python tools/verify.py --large    # 制約いっぱいのケースで solution.py の実行時間を測る（CI では実行しない）
 
 1. samples/*.in に対して solution.py の出力が samples/*.out と一致するか
 2. gen.py <seed> で作った小さいケースで solution.py と naive.py の出力が一致するか
+3. （--large のときだけ）gen_large.py <seed> で作った最大ケースで solution.py が制限時間内に終わるか。
+   PyPy（pypy3 / pypy）があれば PyPy で実行する
 """
 import argparse
 import os
+import re
+import shutil
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,7 +32,48 @@ def run(script, inp):
 parser = argparse.ArgumentParser()
 parser.add_argument('names', nargs='*')
 parser.add_argument('-n', type=int, default=100, help='ランダムテストの件数')
+parser.add_argument('--large', action='store_true', help='最大ケースでの実行時間だけを測る')
+parser.add_argument('--python', help='--large で solution.py を実行するインタプリタ（既定: pypy3 / pypy / python3）')
 args = parser.parse_args()
+
+
+def check_large(d):
+    """gen_large.py の各ケースで solution.py の実行時間を測る。制限時間内なら True"""
+    gen = d / 'gen_large.py'
+    if not gen.exists():
+        print('  large: no gen_large.py')
+        return True
+    py = args.python or shutil.which('pypy3') or shutil.which('pypy') or 'python3'
+    m = re.search(r'^time_limit:\s*([\d.]+)', (d / 'problem.md').read_text(encoding='utf-8'), re.M)
+    tl = float(m.group(1)) if m else 2.0
+    good = True
+    for seed in range(20):
+        g = subprocess.run(['python3', str(gen), str(seed)], capture_output=True, text=True)
+        if g.returncode != 0:
+            print(f'  NG large {seed}: gen_large.py が異常終了しました\n{g.stderr}')
+            return False
+        if not g.stdout.strip():
+            break
+        label = (g.stderr.strip().split('\n') or [''])[-1]
+        t = time.perf_counter()
+        try:
+            r = subprocess.run([py, str(d / 'solution.py')], input=g.stdout, capture_output=True, text=True,
+                               timeout=tl * 5 + 5)
+            sec = time.perf_counter() - t
+        except subprocess.TimeoutExpired:
+            print(f'  NG large {seed}: stopped after {tl * 5 + 5:g}s  ({label})')
+            good = False
+            continue
+        if r.returncode != 0:
+            print(f'  NG large {seed}: solution.py が異常終了しました  ({label})\n{r.stderr[-2000:]}')
+            good = False
+        elif sec > tl:
+            print(f'  NG large {seed}: {sec:.2f}s > {tl:g}s  ({label})')
+            good = False
+        else:
+            print(f'  OK large {seed}: {sec:.2f}s / {tl:g}s  ({label})')
+    return good
+
 
 ok = True
 for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
@@ -34,6 +81,9 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
         continue
     sol = d / 'solution.py'
     print(f'== {d.name}')
+    if args.large:
+        ok &= check_large(d)
+        continue
     for inf in sorted((d / 'samples').glob('*.in')):
         exp = inf.with_suffix('.out').read_text()
         got = run(sol, inf.read_text())
