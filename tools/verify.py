@@ -14,17 +14,25 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+try:
+    sys.stdout.reconfigure(errors='replace')  # 表示できない文字があっても止まらないように
+except AttributeError:
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEMS = ROOT / 'problems'
 LARGE_CASES = 10  # judge.py と同じ。gen_large.py を seed 0〜9 で呼ぶ
+PY = sys.executable  # このスクリプトを動かしている Python で各スクリプトを実行する（Windows には python3 がないことが多い）
+TEXT = {'encoding': 'utf-8', 'errors': 'replace'}  # 子プロセスとのやりとりは UTF-8（Windows の既定の文字コードに左右されないように）
 
 
 def run(script, inp):
-    r = subprocess.run(['python3', str(script)], input=inp, capture_output=True, text=True, timeout=60)
+    r = subprocess.run([PY, str(script)], input=inp, capture_output=True, timeout=60, **TEXT)
     if r.returncode != 0:
         raise RuntimeError(f'{script.name} が異常終了しました:\n{r.stderr}')
     return r.stdout
@@ -34,7 +42,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('names', nargs='*')
 parser.add_argument('-n', type=int, default=100, help='ランダムテストの件数')
 parser.add_argument('--large', action='store_true', help='最大ケースでの実行時間だけを測る')
-parser.add_argument('--python', help='--large で solution.py を実行するインタプリタ（既定: pypy3 / pypy / python3）')
+parser.add_argument('--python', help='--large で solution.py を実行するインタプリタ（既定: pypy3 / pypy / このスクリプトを動かしている Python）')
 args = parser.parse_args()
 
 
@@ -44,20 +52,20 @@ def check_large(d):
     if not gen.exists():
         print('  large: no gen_large.py')
         return True
-    py = args.python or shutil.which('pypy3') or shutil.which('pypy') or 'python3'
+    py = args.python or shutil.which('pypy3') or shutil.which('pypy') or PY
     m = re.search(r'^time_limit:\s*([\d.]+)', (d / 'problem.md').read_text(encoding='utf-8'), re.M)
     tl = float(m.group(1)) if m else 2.0
     good = True
     for seed in range(LARGE_CASES):
-        g = subprocess.run(['python3', str(gen), str(seed)], capture_output=True, text=True)
+        g = subprocess.run([PY, str(gen), str(seed)], capture_output=True, **TEXT)
         if g.returncode != 0 or not g.stdout.strip():
             print(f'  NG large {seed}: gen_large.py が異常終了したか、何も出力しませんでした\n{g.stderr}')
             return False
         label = (g.stderr.strip().split('\n') or [''])[-1]
         t = time.perf_counter()
         try:
-            r = subprocess.run([py, str(d / 'solution.py')], input=g.stdout, capture_output=True, text=True,
-                               timeout=tl * 5 + 5)
+            r = subprocess.run([py, str(d / 'solution.py')], input=g.stdout, capture_output=True,
+                               timeout=tl * 5 + 5, **TEXT)
             sec = time.perf_counter() - t
         except subprocess.TimeoutExpired:
             print(f'  NG large {seed}: stopped after {tl * 5 + 5:g}s  ({label})')
@@ -84,8 +92,8 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
         ok &= check_large(d)
         continue
     for inf in sorted((d / 'samples').glob('*.in')):
-        exp = inf.with_suffix('.out').read_text()
-        got = run(sol, inf.read_text())
+        exp = inf.with_suffix('.out').read_text(encoding='utf-8')
+        got = run(sol, inf.read_text(encoding='utf-8'))
         if got.split() != exp.split():
             ok = False
             print(f'  NG sample {inf.name}\n  expected: {exp.split()}\n  got:      {got.split()}')
@@ -95,7 +103,7 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir()):
     if gen.exists() and naive.exists():
         def check(seed):
             case = subprocess.run(
-                ['python3', str(gen), str(seed)], capture_output=True, text=True, check=True).stdout
+                [PY, str(gen), str(seed)], capture_output=True, check=True, **TEXT).stdout
             a, b = run(sol, case), run(naive, case)
             return seed, case, a, b, a.split() == b.split()
 
