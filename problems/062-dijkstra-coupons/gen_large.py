@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random, K=10', 'long path, K=10', 'dense on 250 vertices, K=10', 'random, K=0', 'small costs, K=10']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = M = 30000
 K = 0 if 'K=0' in kind else 10
 C = 10 if kind.startswith('small') else 10**9 // 2

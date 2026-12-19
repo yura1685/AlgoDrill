@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random DAG', 'long chain', 'star', 'with a cycle', 'few edges']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = M = 200000
 order = list(range(1, N + 1))
 random.shuffle(order)

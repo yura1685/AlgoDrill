@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['short P', 'one long P', 'random', 'N=10^6 everywhere']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 
 
 def nonneg(L):

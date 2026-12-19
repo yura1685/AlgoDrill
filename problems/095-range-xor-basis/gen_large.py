@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'small values', 'all zero', 'powers of two', 'whole range queries']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = Q = 200000
 if kind == 'small values':
     A = [random.randrange(16) for _ in range(N)]

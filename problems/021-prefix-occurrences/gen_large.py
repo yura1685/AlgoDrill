@@ -4,9 +4,10 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['all a', 'random ab', 'random 26 letters', 'periodic', 'Fibonacci string']
-if seed >= len(CASES):
+EXTRA = [1, 2]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 n = m = 200000
 if kind == 'all a':
     S, T = 'a' * n, 'a' * m

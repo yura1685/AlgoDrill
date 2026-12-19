@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'one big cycle', 'long chain (DAG)', 'chain of small cycles', 'self loops']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = M = 200000
 if kind == 'random':
     E = [(random.randint(1, N), random.randint(1, N)) for _ in range(M)]

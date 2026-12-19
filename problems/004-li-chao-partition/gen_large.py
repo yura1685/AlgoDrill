@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random, C random', 'random, C=0', 'random, C=10^12', 'all positive', 'alternating']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = 200000
 X = 10**4
 if kind == 'all positive':

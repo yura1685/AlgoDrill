@@ -140,58 +140,44 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 3. 下のターミナルに結果が出る
 
 ```
-Sample 1   AC    0.05s
-Sample 2   WA    0.04s
---- input ---
+Sample 1   AC    0.04s / 2s
+Sample 2   AC    0.03s / 2s
+Sample 3   AC    0.04s / 2s
+Small      ..........W.........W.........  28/30   (. AC  W WA  R RE  T TLE)
+Large 1    AC    0.64s / 2s   N=200000, random tree
+Large 2    TLE     >3s / 2s   N=200000, path
+Large 3    AC    0.52s / 2s   N=200000, star
 ...
---- expected ---
-...
---- your output ---
-...
-```
+Large 10   AC    0.63s / 2s   N=200000, binary tree
 
-入出力例をすべて通ると、Small（小さいランダムテスト）と Large（制約いっぱいのテスト）に進みます。
-
-```
-Sample 1   AC    0.05s
-Sample 2   AC    0.04s
-
-Small tests: 100 random cases, compared with naive.py ...
-Small     AC   100/100
-
-Large tests: max-size cases, compared with solution.py ...
-Large 1    AC    0.62s   N=200000, random tree
-Large 2    TLE   2.41s   N=200000, path
-  2.41 sec > time limit 2 sec
-  (input saved to mine/002-large-input.txt)
-
-Result: NG
-```
-
-Small で落ちた場合は、落ちる入力をもっと小さくできないか自動で探してから（最大 10 秒）、見つかった一番小さい入力を表示します（反例の縮小）。
-
-```
-Small     WA   failed on case #37 (seed 36)
+==== WA  Small (seed 10) ====
 Shrinking the failing case (up to 10 sec) ...
-Shrunk    WA   13 tokens (25 chars) -> 9 tokens (11 chars)   (seed 179, tried 1051 seeds)
+Shrunk: 13 tokens (25 chars) -> 9 tokens (11 chars)   (gen.py seed 179, tried 1051 seeds)
 --- input ---
-4
-3 -3 -3 1
-4 1 1 3
+...
 --- expected (naive.py) ---
-16
+...
 --- your output ---
-14
+...
+(input saved to mine/002-failed-input.txt)
+
+==== TLE  Large 2  N=200000, path ====
+stopped after 3 sec
+(to get this input: pypy3 problems/002-rerooting-squared-distance/gen_large.py 1 > large.txt)
+
+Result: NG  (40/43 AC, WA 2, TLE 1)
 ```
 
-- `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（実行時間は手元のパソコンでの目安です）
-- 入出力例で落ちた場合は、最初に落ちたケースの入力・正解・自分の出力を表示し、Small と Large は省略します
-- Small は `gen.py` で作った小さい入力（N が 10 前後）で、愚直解 `naive.py` と答えを比べます。落ちた場合は、その入力（縮小したもの）を `mine/001-failed-input.txt` のように保存し、Large は省略します
-- Large は `gen_large.py` で作った制約いっぱいの入力（ランダムなものと、木ならパスやスターのような重くなりやすい形）で、想定解 `solution.py` と答えを比べ、実行時間を測ります。入力が大きいので、落ちた場合は最初に答えが食い違った場所だけを表示し、入力を `mine/001-large-input.txt` のように保存します
-- 想定解の出力は `mine/.cache/` に保存して使い回します。Large を飛ばしたいときは `--no-large` を付けます（下の「ターミナル」を参照）
-- Small の反例の縮小は、seed を変えながら `gen.py` で入力をたくさん作り、落ちる入力のうち一番小さいもの（数などの個数 → 文字数の順に比べる）を探すしくみです。入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たします。探す順番は実行のたびに少し変わるため、表示される入力が毎回同じとは限りません
-- もっと時間をかけて反例を探したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 反例をじっくり探して縮小」（入出力例を飛ばし、最大 60 秒かけて落ちる入力を探してから、最大 60 秒かけて縮小します。100 件の Small では見つからなかった間違いが見つかることもあります。Large は実行しません）
-- 入出力例だけ試したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 入出力例だけジャッジ」
+- `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（実行時間は手元のパソコンでの目安です）。解答は「制限時間 + 1 秒」で強制終了し、そのときは時間を `>3s` のように表示します
+- 1 問あたり、入出力例（Sample）・Small 30 件・Large 10 件の計 40 件ほどを、途中で落ちても止めずに全部実行し、最後に件数を集計します
+- **Small** は `gen.py` で作った小さい入力（N が 10 前後）で、愚直解 `naive.py` と答えを比べます。入力が小さく時間はほぼかからないので、1 ケースを 1 文字（`.` AC / `W` WA / `R` RE / `T` TLE）で表して 1 行にまとめます
+- **Large** は `gen_large.py` で作った制約いっぱいの入力（ランダムなものと、木ならパスやスターのような重くなりやすい形）で、想定解 `solution.py` と答えを比べ、実行時間を測ります。1 ケースずつ判定と時間を表示します。想定解の出力は `mine/.cache/` に保存して使い回します
+- 落ちたケースの詳細は、判定の種類（WA / RE / TLE）ごとに最初の 1 件だけ、一覧のあとに表示します
+  - Sample と Small は、入力・正解・自分の出力（RE ならエラー）を表示します。Small の入力は `mine/001-failed-input.txt` のように保存します
+  - Large は入力が大きいので、最初に答えが食い違った場所だけを表示します。入力は保存せず、作り直すコマンドを表示します
+- Small で落ちた場合は、同じ判定で落ちる入力をもっと小さくできないか自動で探してから（最大 10 秒）、見つかった一番小さい入力を表示します（反例の縮小）。seed を変えながら `gen.py` で入力をたくさん作り、落ちる入力のうち一番小さいもの（数などの個数 → 文字数の順に比べる）を探すしくみです。入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たします。探す順番は実行のたびに少し変わるため、表示される入力が毎回同じとは限りません
+- もっと時間をかけて反例を探したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 反例をじっくり探して縮小」（入出力例を飛ばし、最大 60 秒かけて落ちる入力を探してから、最大 60 秒かけて縮小します。30 件の Small では見つからなかった間違いが見つかることもあります。Large は実行しません）
+- 入出力例だけ試したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 入出力例だけジャッジ」。Large を飛ばしたいときは `--no-large` を付けます（下の「ターミナル」を参照）
 - `mine/` の中身（`mine/README.md` 以外）は `.gitignore` で Git の管理対象から外してあります
 
 ### ジャッジの仕方（ターミナル）
@@ -200,7 +186,7 @@ VS Code を使わない場合は、リポジトリのフォルダで次のよう
 
 ```sh
 pypy3 tools/judge.py mine/001.py          # ファイル名の先頭 3 桁から問題を判断
-pypy3 tools/judge.py mine/001.py -n 300   # Small の件数を変える（既定 100）
+pypy3 tools/judge.py mine/001.py -n 100   # Small の件数を変える（既定 30）
 pypy3 tools/judge.py mine/a.py -p 001     # 問題番号を指定
 pypy3 tools/judge.py mine/001.py --samples-only   # 入出力例だけ
 pypy3 tools/judge.py mine/001.py --no-large       # Large を飛ばす
@@ -218,7 +204,7 @@ problems/
     solution.py       解答例（想定解）
     naive.py          愚直解（ランダムテストの答え合わせ用）
     gen.py            小さいランダムケースの生成器（`python gen.py <seed>`）
-    gen_large.py      制約いっぱいのケースの生成器（`python gen_large.py <seed>`、ケースの説明を標準エラー出力に出す）
+    gen_large.py      制約いっぱいのケースの生成器（`python gen_large.py <seed>`、seed 0〜9 の 10 ケース。ケースの説明を標準エラー出力に出す）
     samples/
       01.in 01.out    入出力例
       01.md           入出力例の補足説明（任意）

@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['one pair, isomorphic', 'one pair, one leaf moved', 'paths', 'stars', 'N=10 each']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 
 
 def rand_tree(n):

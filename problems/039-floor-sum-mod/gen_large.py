@@ -4,9 +4,10 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'all max', 'small M', 'Fibonacci-like']
-if seed >= len(CASES):
+EXTRA = [0, 2, 3]  # 5 件目以降は、乱数で中身が変わる種類を繰り返す
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 T = 100000
 X = 10**9
 out = [str(T)]

@@ -4,9 +4,10 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['full range, M=10^4', 'random', 'M=1', 'L=R', 'M=9999']
-if seed >= len(CASES):
+EXTRA = [1]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 X = 10**18
 if kind == 'full range, M=10^4':
     L, R, M = 1, X, 10**4

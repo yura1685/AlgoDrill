@@ -4,9 +4,9 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'all equal weights', 'path + extras', 'small weights', 'tree only']
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = M = 100000
 X = {'all equal weights': 1, 'small weights': 3}.get(kind, 10**9)
 E = []

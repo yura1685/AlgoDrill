@@ -7,9 +7,9 @@ random.seed(seed)
 CASES = [('P-1 has many 2s', [998244353, 469762049, 167772161, 754974721, 7340033]),
          ('P = 999999937', [999999937]), ('mixed primes', [2, 3, 5, 65537, 999999893, 999999929, 469762049]),
          ('A = 0 or 1', [998244353])]
-if seed >= len(CASES):
+if seed >= 10:
     sys.exit()
-kind, primes = CASES[seed]
+kind, primes = CASES[seed % len(CASES)]
 T = 50000
 out = [str(T)]
 for _ in range(T):
