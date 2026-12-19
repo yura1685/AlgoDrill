@@ -3,18 +3,10 @@
   var root = document.documentElement;
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  function applyHL() {
-    var dark = root.dataset.theme === 'dark';
-    var l = document.getElementById('hl-light'), d = document.getElementById('hl-dark');
-    if (l) l.disabled = dark;
-    if (d) d.disabled = !dark;
-  }
-  applyHL();
   var btn = document.getElementById('theme-toggle');
   if (btn) btn.addEventListener('click', function () {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     store('sakumon-theme', root.dataset.theme);
-    applyHL();
   });
 
   var KEY = 'sakumon-solved';
