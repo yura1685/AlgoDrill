@@ -4,23 +4,32 @@
   python tools/judge.py mine/a.py -p 001     # 問題番号を指定
   python tools/judge.py mine/001.py -n 300   # ランダムテストの件数（既定 100）
   python tools/judge.py mine/001.py --samples-only
+  python tools/judge.py mine/001.py --shrink        # 反例を時間をかけて探し、小さくする
 
 VS Code では、解答ファイルを開いた状態で Ctrl+Shift+B を押すと実行される（.vscode/tasks.json）。
 
 1. 入出力例（samples/*.in）で実行し、出力と実行時間を確認する
 2. gen.py で作ったランダムな小さい入力で、naive.py（愚直解）と出力を比べる
+3. ランダムテストで落ちたら、seed を変えて gen.py の入力をたくさん作り、落ちる入力のうち
+   一番小さいもの（数などの個数 → 文字数の順で比べる）を探して表示する（反例の縮小）。
+   入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たす。
 
 解答は PyPy（pypy3 / pypy コマンド）で実行する。見つからない場合はこのスクリプトと同じ Python で実行する。
 出力は文字化けを避けるため英語（ASCII）のみ。
 """
 import argparse
+import contextlib
+import io
+import itertools
 import os
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +41,16 @@ parser.add_argument('-p', '--problem', help='problem number (default: first 3 di
 parser.add_argument('-n', type=int, default=100, help='number of random tests (default 100)')
 parser.add_argument('--samples-only', action='store_true', help='run only the sample cases')
 parser.add_argument('--python', help='interpreter for your solution (default: pypy3 / pypy)')
+parser.add_argument('--shrink', action='store_true',
+                    help='skip the samples, search for a failing case for up to 60 sec, then shrink it for up to 60 sec')
+parser.add_argument('--shrink-time', type=float,
+                    help='seconds spent shrinking a failing case (default 10, or 60 with --shrink; 0 = off)')
 args = parser.parse_args()
+if args.shrink_time is None:
+    args.shrink_time = 60.0 if args.shrink else 10.0
+if args.shrink:
+    args.samples_only = False
+SEARCH_TIME = 60.0  # --shrink で最初の反例を探す時間の上限（秒）
 
 try:
     sys.stdout.reconfigure(errors='replace')  # 表示できない文字があっても止まらないように
@@ -111,7 +129,7 @@ ok = True
 fail_dir = src.parent
 
 # ---------- 1. 入出力例 ----------
-for i, inf in enumerate(sorted((prob / 'samples').glob('*.in')), 1):
+for i, inf in enumerate([] if args.shrink else sorted((prob / 'samples').glob('*.in')), 1):
     inp = inf.read_text(encoding='utf-8')
     exp = inf.with_suffix('.out').read_text(encoding='utf-8')
     out, err, code, sec = run([py, str(src)], inp, tl * 2 + 2)
@@ -145,38 +163,175 @@ for i, inf in enumerate(sorted((prob / 'samples').glob('*.in')), 1):
 
 # ---------- 2. ランダムテスト ----------
 gen, naive = prob / 'gen.py', prob / 'naive.py'
+workers = max(1, (os.cpu_count() or 2) - 1)
+gen_lock = threading.Lock()
+gen_code = None  # gen.py をこのプロセスの中で実行する（毎回 Python を起動するより速い）
+
+
+def gen_sub(seed):
+    """gen.py を別プロセスで実行する。(入力, エラー) を返す"""
+    case, gerr, gcode, _ = run([sys.executable, str(gen), str(seed)], '', 60)
+    return (case, None) if gcode == 0 else (None, gerr)
+
+
+def gen_inproc(seed):
+    buf = io.StringIO()
+    with gen_lock:  # sys.argv と標準出力を一時的に差し替えるので、同時には 1 つだけ
+        saved = sys.argv
+        sys.argv = [str(gen), str(seed)]
+        try:
+            with contextlib.redirect_stdout(buf):
+                exec(gen_code, {'__name__': '__main__', '__file__': str(gen)})
+        finally:
+            sys.argv = saved
+    return buf.getvalue()
+
+
+def make_case(seed):
+    """(入力, gen.py のエラー) を返す。うまくいかなければ別プロセスで実行し直す"""
+    if gen_code is not None:
+        try:
+            return gen_inproc(seed), None
+        except (Exception, SystemExit):
+            pass
+    return gen_sub(seed)
+
+
+def judge_case(case, limit=None, tle_at=30):
+    """(判定, a, b) を返す。WA なら a=naive.py の出力, b=自分の出力。RE / NAIVE なら a=エラー。
+    解答が tle_at 秒で終わらなければ TLE。
+    limit（秒）を付けたときは、その時間で終わらなければ判定 None（分からない）"""
+    t = tle_at if limit is None else min(tle_at, limit)
+    out, err, code, _ = run([py, str(src)], case, t)
+    if code is None:
+        return ('TLE' if t >= tle_at else None), '', ''
+    if code != 0:
+        return 'RE', err, ''
+    t = 120 if limit is None else min(120, limit)
+    exp, nerr, ncode, _ = run([sys.executable, str(naive)], case, t)
+    if ncode is None and limit is not None:
+        return None, '', ''
+    if ncode != 0:
+        return 'NAIVE', nerr, ''
+    return ('AC' if out.split() == exp.split() else 'WA'), exp, out
+
+
+def check(seed):
+    case, gerr = make_case(seed)
+    if case is None:
+        return seed, '', 'GEN', gerr, ''
+    return (seed, case) + judge_case(case)
+
+
+def search(seeds, stop_at):
+    """seeds を順に試し、最初に落ちたケースを返す。(落ちたケース or None, 通った件数)"""
+    passed = 0
+    it = iter(seeds)
+    q = deque()
+    with ThreadPoolExecutor(workers) as ex:
+        def fill():
+            while len(q) < workers * 2 and time.perf_counter() < stop_at:
+                seed = next(it, None)
+                if seed is None:
+                    return
+                q.append(ex.submit(check, seed))
+
+        fill()
+        while q:
+            r = q.popleft().result()
+            if r[2] != 'AC':
+                for f in q:
+                    f.cancel()
+                return r, passed
+            passed += 1
+            fill()
+    return None, passed
+
+
+def size(case):
+    """入力の大きさ。(数などの個数, その文字数の合計) で比べる"""
+    t = case.split()
+    return len(t), sum(map(len, t))
+
+
+IDLE_LIMIT = 20000  # これだけ続けて小さい入力が出なければ、もう縮まないとみなす
+
+
+def shrink(failed, first_seed, budget):
+    """seed を変えて入力をたくさん作り、今の反例より小さい入力だけを試す。
+    ((大きさ, seed, 入力, 判定, a, b), 試した seed の数) を返す"""
+    seed0, case0, v0, a0, b0 = failed
+    best = (size(case0), seed0, case0, v0, a0, b0)
+    deadline = time.perf_counter() + budget
+    tle_at = tl * 2 + 2 if v0 == 'TLE' else 30  # TLE の反例を縮めるときは短めに打ち切る
+    seen = {case0}
+    seen_lock = threading.Lock()
+
+    def trial(seed):
+        # None: 小さい入力ではなかった / 'pass': 試したが通った / タプル: 落ちた
+        case, _ = make_case(seed)
+        if case is None:
+            return None
+        k = size(case)
+        with seen_lock:
+            if k >= best[0] or case in seen:
+                return None
+            seen.add(case)
+        left = deadline - time.perf_counter()
+        if left <= 0:
+            return None
+        v, a, b = judge_case(case, left + 1, tle_at)
+        if v in (None, 'AC', 'NAIVE'):
+            return 'pass'
+        return k, seed, case, v, a, b
+
+    tried = idle = 0
+    seed = first_seed
+    pending = set()
+    with ThreadPoolExecutor(workers) as ex:
+        while True:
+            while len(pending) < workers * 2 and idle < IDLE_LIMIT and time.perf_counter() < deadline:
+                pending.add(ex.submit(trial, seed))
+                seed += 1
+            if not pending:
+                break
+            done, pending = wait(pending, return_when=FIRST_COMPLETED)
+            for f in done:
+                tried += 1
+                r = f.result()
+                if r is None:
+                    idle += 1
+                    continue
+                idle = 0
+                if r != 'pass' and r[0] < best[0]:
+                    best = r
+    return best, tried
+
+
 if not ok and not args.samples_only:
     print()
     print(paint('Random tests skipped (fix the samples first).', '2'))
 elif not args.samples_only and args.n > 0 and gen.exists() and naive.exists():
-    print()
-    print(f'Random tests: {args.n} small cases, compared with naive.py ...')
+    try:
+        gen_code = compile(gen.read_text(encoding='utf-8'), str(gen), 'exec')
+        if gen_inproc(0) != gen_sub(0)[0]:  # 別プロセスで実行したときと同じ入力になるか確かめる
+            gen_code = None
+    except (Exception, SystemExit):
+        gen_code = None
 
-    def check(seed):
-        case, gerr, gcode, _ = run([sys.executable, str(gen), str(seed)], '', 60)
-        if gcode != 0:
-            return seed, case, 'GEN', gerr, ''
-        out, err, code, _ = run([py, str(src)], case, 30)
-        if code is None:
-            return seed, case, 'TLE', '', ''
-        if code != 0:
-            return seed, case, 'RE', err, ''
-        exp, nerr, ncode, _ = run([sys.executable, str(naive)], case, 120)
-        if ncode != 0:
-            return seed, case, 'NAIVE', nerr, ''
-        return seed, case, 'AC' if out.split() == exp.split() else 'WA', exp, out
-
-    passed = 0
-    failed = None
-    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
-        for seed, case, v, a, b in ex.map(check, range(args.n)):
-            if v != 'AC':
-                failed = (seed, case, v, a, b)
-                ex.shutdown(wait=False, cancel_futures=True)
-                break
-            passed += 1
+    if not args.shrink:
+        print()
+    if args.shrink:
+        print(f'Searching for a failing case (up to {SEARCH_TIME:g} sec), compared with naive.py ...')
+        failed, passed = search(itertools.count(), time.perf_counter() + SEARCH_TIME)
+    else:
+        print(f'Random tests: {args.n} small cases, compared with naive.py ...')
+        failed, passed = search(range(args.n), float('inf'))
     if failed is None:
-        print(f'Random    {verdict("AC")}   {passed}/{args.n}')
+        if args.shrink:
+            print(f'Random    {verdict("AC")}   no failing case in {passed} cases')
+        else:
+            print(f'Random    {verdict("AC")}   {passed}/{args.n}')
     else:
         ok = False
         seed, case, v, a, b = failed
@@ -185,6 +340,15 @@ elif not args.samples_only and args.n > 0 and gen.exists() and naive.exists():
             show('error', a)
         else:
             print(f'Random    {verdict(v)}   failed on case #{passed + 1} (seed {seed})')
+            if args.shrink_time > 0:
+                print(paint(f'Shrinking the failing case (up to {args.shrink_time:g} sec) ...', '2'), flush=True)
+                (k1, seed, case, v, a, b), tried = shrink(failed, seed + 1, args.shrink_time)
+                k0 = size(failed[1])
+                if seed != failed[0]:
+                    print(f'Shrunk    {verdict(v)}   {k0[0]} tokens ({k0[1]} chars) -> '
+                          f'{k1[0]} tokens ({k1[1]} chars)   (seed {seed}, tried {tried} seeds)')
+                else:
+                    print(paint(f'No smaller failing case found (tried {tried} seeds).', '2'))
             show('input', case)
             if v == 'WA':
                 show('expected (naive.py)', a)

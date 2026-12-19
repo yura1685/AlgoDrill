@@ -152,9 +152,27 @@ Random    AC   100/100
 Result: AC
 ```
 
+ランダムテストで落ちた場合は、落ちる入力をもっと小さくできないか自動で探してから（最大 10 秒）、見つかった一番小さい入力を表示します（反例の縮小）。
+
+```
+Random    WA   failed on case #37 (seed 36)
+Shrinking the failing case (up to 10 sec) ...
+Shrunk    WA   13 tokens (25 chars) -> 9 tokens (11 chars)   (seed 179, tried 1051 seeds)
+--- input ---
+4
+3 -3 -3 1
+4 1 1 3
+--- expected (naive.py) ---
+16
+--- your output ---
+14
+```
+
 - `AC` 正解 / `WA` 不正解 / `RE` 実行時エラー / `TLE` 実行時間制限超過（実行時間は手元のパソコンでの目安です）
 - 入出力例で落ちた場合は、最初に落ちたケースの入力・正解・自分の出力を表示し、ランダムテストは省略します
-- ランダムテストで落ちた場合は、その入力を `mine/001-failed-input.txt` のように保存します
+- ランダムテストで落ちた場合は、その入力（縮小したもの）を `mine/001-failed-input.txt` のように保存します
+- 反例の縮小は、seed を変えながら `gen.py` で入力をたくさん作り、落ちる入力のうち一番小さいもの（数などの個数 → 文字数の順に比べる）を探すしくみです。入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たします。探す順番は実行のたびに少し変わるため、表示される入力が毎回同じとは限りません
+- もっと時間をかけて反例を探したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 反例をじっくり探して縮小」（入出力例を飛ばし、最大 60 秒かけて落ちる入力を探してから、最大 60 秒かけて縮小します。100 件のランダムテストでは見つからなかった間違いが見つかることもあります）
 - 入出力例だけ試したいときは、`Ctrl+Shift+P` →「タスク: タスクの実行」→「AlgoDrill: 入出力例だけジャッジ」
 - `mine/` の中身（`mine/README.md` 以外）は `.gitignore` で Git の管理対象から外してあります
 
@@ -167,6 +185,8 @@ pypy3 tools/judge.py mine/001.py          # ファイル名の先頭 3 桁から
 pypy3 tools/judge.py mine/001.py -n 300   # ランダムテストの件数を変える（既定 100）
 pypy3 tools/judge.py mine/a.py -p 001     # 問題番号を指定
 pypy3 tools/judge.py mine/001.py --samples-only   # 入出力例だけ
+pypy3 tools/judge.py mine/001.py --shrink         # 反例をじっくり探して縮小
+pypy3 tools/judge.py mine/001.py --shrink-time 30 # 反例の縮小にかける時間（秒、0 で縮小しない）
 ```
 
 ## ディレクトリ構成
