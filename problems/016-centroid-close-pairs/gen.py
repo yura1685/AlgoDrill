@@ -3,7 +3,7 @@ import sys
 
 random.seed(int(sys.argv[1]))
 N = random.randint(1, 30)
-K = random.randint(1, random.choice([3, N + 2]))
+K = random.randint(1, min(N, random.choice([3, N])))  # 1 ≤ K ≤ N
 shape = random.choice(['random', 'path', 'star', 'caterpillar'])
 lab = list(range(1, N + 1))
 random.shuffle(lab)

@@ -3,7 +3,7 @@
 無向グラフの全域木の個数は **行列木定理**（Kirchhoff の定理）で求められます。ラプラシアン行列 $\mathcal{L}$ を
 
 $$
-\mathcal{L}_{uv} = \begin{cases} (\text{頂点 } u \text{ の次数}) & (u = v) \\ -(\text{$u$ と $v$ を結ぶ辺の本数}) & (u \neq v) \end{cases}
+\mathcal{L}_{uv} = \begin{cases} (\text{頂点 } u \text{ の次数}) & (u = v) \\ -({u} \text{ と } {v} \text{ を結ぶ辺の本数}) & (u \neq v) \end{cases}
 $$
 
 と定めると、$\mathcal{L}$ から任意の $1$ 行とそれに対応する $1$ 列を取り除いた $(N - 1) \times (N - 1)$ 行列の行列式が、全域木の個数に一致します。

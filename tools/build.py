@@ -11,7 +11,13 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(errors='replace')  # 表示できない文字があっても止まらないように
+except AttributeError:
+    pass
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEMS = ROOT / 'problems'
@@ -158,14 +164,27 @@ def difficulty_html(diff):
     return f'<span class="diff diff-{band}"><span class="dot"></span>{int(diff)}</span>'
 
 
-def samples_md(d):
+def sample_block(f, raw_html):
+    """入力例・出力例のファイルを、末尾の空行も含めてそのままコードブロックにする。
+    raw_html=True ならページ用の HTML にする（marked はフェンスの中の末尾の空行を消してしまうため）"""
+    text = f.read_text(encoding='utf-8')
+    if not text.endswith('\n'):
+        text += '\n'
+    if raw_html:
+        # $ と ` は render.js が数式・コードの目印に使うので文字参照にしておく
+        code = html.escape(text).replace('$', '&#36;').replace('`', '&#96;')
+        return f'<pre><code>{code}</code></pre>'
+    return f'```\n{text}```'
+
+
+def samples_md(d, raw_html=False):
     out = []
     for i, inf in enumerate(sorted((d / 'samples').glob('*.in')), 1):
         outf, note = inf.with_suffix('.out'), inf.with_suffix('.md')
-        out.append(f'### 入力例 {i}\n\n```\n{inf.read_text().rstrip()}\n```\n\n'
-                   f'### 出力例 {i}\n\n```\n{outf.read_text().rstrip()}\n```\n')
+        out.append(f'### 入力例 {i}\n\n{sample_block(inf, raw_html)}\n\n'
+                   f'### 出力例 {i}\n\n{sample_block(outf, raw_html)}\n')
         if note.exists():
-            out.append(note.read_text().strip() + '\n')
+            out.append(note.read_text(encoding='utf-8').strip() + '\n')
     return '\n'.join(out)
 
 
@@ -181,7 +200,7 @@ for f in ASSETS.iterdir():
 
 problems = []
 for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md').exists()):
-    meta, statement = parse_front_matter((d / 'problem.md').read_text())
+    meta, statement = parse_front_matter((d / 'problem.md').read_text(encoding='utf-8'))
     tags = meta.get('tags', [])
     if isinstance(tags, str):
         tags = [tags] if tags else []
@@ -228,33 +247,33 @@ for i, pr in enumerate(problems):
     pd.mkdir()
 
     links = '<a href="editorial.html">Editorial</a>' if pr['has_editorial'] else ''
-    samples = samples_md(d)
-    copy_data = json.dumps(copy_text(pr, samples), ensure_ascii=False).replace('</', '<\\/')
+    copy_data = json.dumps(copy_text(pr, samples_md(d)), ensure_ascii=False).replace('</', '<\\/')
     body = (f'<header class="problem-head"><p class="num">Problem {pr["num"]}</p>'
             f'<h1>{html.escape(title)}</h1>{info_line(meta)}'
             f'<p class="links">{links}{solved_button(pr["id"])}{copy_button()}</p></header>\n'
             f'<script>window.PROBLEM_TEXT = {copy_data};</script>\n')
-    body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples)
+    body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples_md(d, raw_html=True))
     body += pager(i, 'index.html')
     (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
                                         scripts=MD_SCRIPTS.format(root='../') + '<script src="../copy.js"></script>\n',
-                                        crumbs=[(f'{pr["num"]} {title}', None)]))
+                                        crumbs=[(f'{pr["num"]} {title}', None)]), encoding='utf-8')
 
     if pr['has_editorial']:
-        _, editorial = parse_front_matter((d / 'editorial.md').read_text())
+        _, editorial = parse_front_matter((d / 'editorial.md').read_text(encoding='utf-8'))
         body = (f'<header class="problem-head"><p class="num">Editorial {pr["num"]}</p>'
                 f'<h1>{html.escape(title)}</h1>'
                 f'<p class="links"><a href="index.html">Problem</a>{solved_button(pr["id"])}</p></header>\n')
         body += md_block(editorial)
         if (d / 'solution.py').exists():
-            code = html.escape((d / 'solution.py').read_text())
+            code = html.escape((d / 'solution.py').read_text(encoding='utf-8'))
             body += f'<h2>解答例（Python）</h2>\n<pre><code class="language-python">{code}</code></pre>\n'
         if tags:
             tag_html = ''.join(f'<span class="tag">{html.escape(t)}</span>' for t in tags)
             body += f'<details class="spoiler"><summary>タグ（ネタバレ注意）</summary>{tag_html}</details>\n'
         body += pager(i, 'editorial.html')
         (pd / 'editorial.html').write_text(page(f'解説: {pr["num"]} {title} - {SITE_TITLE}', '../', body,
-                                                crumbs=[(f'{pr["num"]} {title}', 'index.html'), ('解説', None)]))
+                                                crumbs=[(f'{pr["num"]} {title}', 'index.html'), ('解説', None)]),
+                                       encoding='utf-8')
 
 
 # ---------- トップページ ----------
@@ -320,5 +339,5 @@ Claudeに作成させたアルゴリズム学習用の問題集です。各問�
 <p class="note"><span id="shown">{total}</span> 問を表示中。難易度はレーティング換算のおおよその目安です。</p>
 """
 (out / 'index.html').write_text(page(SITE_TITLE, '', index, main_class='home',
-                                     scripts='<script src="index.js"></script>\n'))
+                                     scripts='<script src="index.js"></script>\n'), encoding='utf-8')
 print(f'{total} 問を {out} に出力しました')

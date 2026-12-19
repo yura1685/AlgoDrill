@@ -8,6 +8,7 @@ kind = CASES[seed % len(CASES)]
 N = 200000
 E = []
 if kind == 'random tree + extra edges':
+    N = 199001  # 木の辺 N - 1 本と追加の 1000 本で、M がちょうど 2 * 10^5 になる
     for v in range(1, N):
         E.append((random.randrange(v), v))
     for _ in range(1000):

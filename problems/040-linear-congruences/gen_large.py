@@ -3,7 +3,10 @@ import sys
 
 seed = int(sys.argv[1])
 random.seed(seed)
-CASES = ['solvable, random M', 'solvable, distinct primes', 'unsolvable', 'same M']
+# 'huge answer' は最小の x が数千桁になるケース（答えを 998244353 で割った余りを出力する）
+CASES = ['solvable, random M', 'solvable, distinct primes', 'unsolvable', 'same M',
+         'huge answer, random M', 'huge answer, distinct primes', 'solvable, random M',
+         'huge answer, random M', 'huge answer, distinct primes', 'unsolvable']
 kind = CASES[seed % len(CASES)]
 N = 1000
 X = 10**9
@@ -32,7 +35,7 @@ def is_prime(n):  # Miller-Rabin（n < 3.4 * 10^14 で正確）
     return True
 
 
-if kind == 'solvable, distinct primes':
+if kind.endswith('distinct primes'):
     Ms = []
     p = X
     while len(Ms) < N:
@@ -43,7 +46,10 @@ elif kind == 'same M':
     Ms = [X] * N
 else:
     Ms = [random.randint(1, X) for _ in range(N)]
-x = random.randint(0, 10**18)
+if kind.startswith('huge'):
+    x = random.getrandbits(40000)  # 約 12000 桁。答えは x を法の lcm で割った余りになる
+else:
+    x = random.randint(0, 10**18)
 out = [str(N)]
 for i, M in enumerate(Ms):
     A = random.randrange(M)

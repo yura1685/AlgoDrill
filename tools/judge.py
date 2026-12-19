@@ -14,12 +14,14 @@ VS Code では、解答ファイルを開いた状態で Ctrl+Shift+B を押す�
 3. Large: gen_large.py <seed> で作った制約いっぱいの入力（seed 0〜LARGE_CASES-1）で、solution.py（想定解）と
    出力を比べ、実行時間を測る。gen_large.py はどの seed でもケースを作り、標準エラー出力にケースの説明を出す。
 4. 途中で落ちても止めずに全部実行し、最後に件数を集計する。落ちたケースの詳細は、判定の種類
-   （WA / RE / TLE）ごとに最初の 1 件だけ表示する。
+   （WA / RE / TLE / MLE）ごとに最初の 1 件だけ表示する。
 5. Small で落ちたケースを表示するときは、seed を変えて gen.py の入力をたくさん作り、同じ判定で落ちる入力のうち
    一番小さいもの（数などの個数 → 文字数の順で比べる）を探して表示する（反例の縮小）。
    入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たす。
 
 解答は「制限時間 + 1 秒」で強制終了する。制限時間を超えたら TLE。
+解答のメモリ使用量の最大値も測り（problem.md の memory_limit と比べる）、超えたらその時点で強制終了して MLE。
+測るのは物理メモリ上の大きさ（Windows は最大ワーキングセット、Linux / Mac は max RSS）。
 
 解答は PyPy（pypy3 / pypy コマンド）で実行する。見つからない場合はこのスクリプトと同じ Python で実行する。
 出力は文字化けを避けるため英語（ASCII）のみ。
@@ -32,6 +34,7 @@ import itertools
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -82,7 +85,7 @@ def paint(s, code):
     return f'\033[{code}m{s}\033[0m' if color else s
 
 
-COLOR = {'AC': '32;1', 'WA': '31;1', 'RE': '31;1', 'TLE': '33;1'}
+COLOR = {'AC': '32;1', 'WA': '31;1', 'RE': '31;1', 'TLE': '33;1', 'MLE': '33;1'}
 
 
 def verdict(v, width=3):
@@ -126,6 +129,12 @@ m = re.search(r'^time_limit:\s*([\d.]+)', head, re.M)
 if m:
     tl = float(m.group(1))
 KILL = tl + 1  # 解答をこの秒数で強制終了する
+# メモリ制限（problem.md の memory_limit: 1024 MiB）
+ml_mib = 1024.0
+m = re.search(r'^memory_limit:\s*([\d.]+)\s*([KMG]?)i?B', head, re.M)
+if m:
+    ml_mib = float(m.group(1)) * {'': 1 / 2**20, 'K': 1 / 1024, 'M': 1, 'G': 1024}[m.group(2)]
+ML = ml_mib * 2**20  # バイト
 LARGE_CASES = 10  # Large の件数（gen_large.py を seed 0, 1, ..., LARGE_CASES-1 で呼ぶ）
 
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
@@ -140,6 +149,132 @@ def run(cmd, inp, timeout):
         return '', '', None, time.perf_counter() - t
     dec = lambda b: b.decode('utf-8', errors='replace').replace('\r\n', '\n')
     return dec(r.stdout), dec(r.stderr), r.returncode, time.perf_counter() - t
+
+
+# ---------- 解答の実行（時間とメモリを測る） ----------
+MEM_POLL = 0.01  # 実行中のメモリ使用量を調べる間隔（秒）
+
+if os.name == 'nt':
+    import ctypes
+    from ctypes import wintypes
+
+    class MemCounters(ctypes.Structure):  # Windows の PROCESS_MEMORY_COUNTERS
+        _fields_ = [('cb', wintypes.DWORD), ('PageFaultCount', wintypes.DWORD),
+                    ('PeakWorkingSetSize', ctypes.c_size_t), ('WorkingSetSize', ctypes.c_size_t),
+                    ('QuotaPeakPagedPoolUsage', ctypes.c_size_t), ('QuotaPagedPoolUsage', ctypes.c_size_t),
+                    ('QuotaPeakNonPagedPoolUsage', ctypes.c_size_t), ('QuotaNonPagedPoolUsage', ctypes.c_size_t),
+                    ('PagefileUsage', ctypes.c_size_t), ('PeakPagefileUsage', ctypes.c_size_t)]
+
+    try:
+        get_memory_info = ctypes.WinDLL('psapi').GetProcessMemoryInfo
+        get_memory_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(MemCounters), wintypes.DWORD]
+        get_memory_info.restype = wintypes.BOOL
+    except (OSError, AttributeError):
+        get_memory_info = None
+
+    def peak_memory(p):
+        """プロセスの最大ワーキングセット（バイト）。分からなければ None"""
+        if get_memory_info is None:
+            return None
+        c = MemCounters()
+        c.cb = ctypes.sizeof(c)
+        try:
+            if get_memory_info(int(p._handle), ctypes.byref(c), c.cb):
+                return c.PeakWorkingSetSize or None
+        except Exception:
+            pass
+        return None
+else:
+    def proc_peak(pid):
+        """プロセスの物理メモリ使用量の最大値（バイト。Linux の /proc/<pid>/status の VmHWM）。分からなければ None"""
+        try:
+            with open(f'/proc/{pid}/status', encoding='ascii', errors='replace') as f:
+                for line in f:
+                    if line.startswith('VmHWM:'):
+                        return int(line.split()[1]) * 1024
+        except (OSError, ValueError, IndexError):
+            pass
+        return None
+
+    def peak_memory(p):
+        return proc_peak(p.pid)
+
+
+def run_solution(cmd, inp, timeout):
+    """解答を実行する。(stdout, stderr, returncode, 秒, メモリ使用量の最大値) を返す。
+    時間切れなら returncode=None。メモリ使用量はバイト（分からなければ None）で、制限を超えたらその時点で強制終了する"""
+    # Linux / Mac では、子プロセスの ru_maxrss に起動したとき（exec まで）のジャッジ自身の使用量が混ざる。
+    # ジャッジ自身の最大値 base より十分大きいときだけ ru_maxrss を使い、それ以外は実行中に調べた値を使う
+    base = 0 if os.name == 'nt' else (proc_peak('self') or 0)
+    t = time.perf_counter()
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    got, done = {}, {}
+
+    def write():
+        try:
+            p.stdin.write(inp.encode('utf-8'))
+            p.stdin.close()
+        except OSError:  # 解答が入力を最後まで読まずに終わった
+            pass
+
+    def read(name, f):
+        got[name] = f.read()
+        f.close()
+
+    def wait_exit():
+        if os.name == 'nt':
+            done['code'] = p.wait()
+        else:
+            # os.wait4 なら、終了したプロセスのメモリ使用量の最大値（ru_maxrss）が正確に分かる
+            _, status, usage = os.wait4(p.pid, 0)
+            done['code'] = p.returncode = os.waitstatus_to_exitcode(status)
+            done['rss'] = usage.ru_maxrss * (1 if sys.platform == 'darwin' else 1024)  # Linux はキロバイト単位
+        done['sec'] = time.perf_counter() - t
+
+    threads = [threading.Thread(target=write, daemon=True),
+               threading.Thread(target=read, args=('out', p.stdout), daemon=True),
+               threading.Thread(target=read, args=('err', p.stderr), daemon=True)]
+    waiter = threading.Thread(target=wait_exit, daemon=True)
+    for th in threads + [waiter]:
+        th.start()
+    peak, killed = 0, None
+    while True:
+        waiter.join(MEM_POLL)
+        if not waiter.is_alive():
+            break
+        peak = max(peak, peak_memory(p) or 0)
+        if peak > ML:
+            killed = 'memory'
+        elif time.perf_counter() - t > timeout:
+            killed = 'time'
+        if killed:
+            try:
+                if os.name == 'nt':
+                    p.kill()
+                elif waiter.is_alive():  # p.kill() は中で終了を確かめるので、wait4 と取り合わないように直接送る
+                    os.kill(p.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            waiter.join()
+            break
+    for th in threads:
+        th.join(5)
+    if os.name == 'nt':
+        # 終了後もハンドルが開いていれば最大値を読める。読めなければ実行中に調べた値を使う
+        peak = max(peak, peak_memory(p) or 0)
+    elif done.get('rss', 0) > base + 16 * 2**20 or not peak:
+        peak = max(peak, done.get('rss', 0))
+    dec = lambda b: b.decode('utf-8', errors='replace').replace('\r\n', '\n')
+    code = None if killed == 'time' else done.get('code')
+    return dec(got.get('out', b'')), dec(got.get('err', b'')), code, done.get('sec', time.perf_counter() - t), peak or None
+
+
+def mem_col(mem):
+    return f'{"-" if mem is None else f"{mem / 2**20:.0f}":>5} MiB'
+
+
+def mle_reason(mem):
+    return f'{mem / 2**20:.0f} MiB > memory limit {ml_mib:g} MiB'
 
 
 # ---------- Small / Large の準備 ----------
@@ -183,7 +318,9 @@ def judge_case(case, limit=None):
     """(判定, a, b) を返す。WA なら a=naive.py の出力, b=自分の出力。RE / NAIVE なら a=エラー。
     TLE なら a=説明。limit（秒）を付けたときは、その時間で終わらなければ判定 None（分からない）"""
     t = KILL if limit is None else min(KILL, limit)
-    out, err, code, sec = run([py, str(src)], case, t)
+    out, err, code, sec, mem = run_solution([py, str(src)], case, t)
+    if mem is not None and mem > ML:
+        return 'MLE', mle_reason(mem), ''
     if code is None:
         return ('TLE' if t >= KILL else None), f'stopped after {KILL:g} sec', ''
     if code != 0:
@@ -298,7 +435,7 @@ def setup_gen():
         gen_code = None
 
 
-MARK = {'AC': '.', 'WA': 'W', 'RE': 'R', 'TLE': 'T'}
+MARK = {'AC': '.', 'WA': 'W', 'RE': 'R', 'TLE': 'T', 'MLE': 'M'}
 results = []     # 各ケースの判定
 first_fail = {}  # 判定の種類 -> 最初に落ちたケースの詳細
 broken = False   # gen.py / naive.py / gen_large.py / solution.py のエラー（問題側の不具合）
@@ -310,7 +447,9 @@ def record(v, detail):
         first_fail[v] = detail
 
 
-def decide(out, code, sec, exp):
+def decide(out, code, sec, exp, mem):
+    if mem is not None and mem > ML:
+        return 'MLE'
     if code is None:
         return 'TLE'
     if code != 0:
@@ -339,7 +478,7 @@ def save_input(name, case):
     say(paint(f'(input saved to {saved})', '2'))
 
 
-say(f'Problem {prob.name}  (time limit {tl:g} sec)')
+say(f'Problem {prob.name}  (time limit {tl:g} sec, memory limit {ml_mib:g} MiB)')
 say(paint(f'Solution: {src.name}  /  Interpreter: {py}', '2'))
 say()
 fail_dir = src.parent
@@ -348,10 +487,10 @@ fail_dir = src.parent
 for i, inf in enumerate([] if args.shrink else sorted((prob / 'samples').glob('*.in')), 1):
     inp = inf.read_text(encoding='utf-8')
     exp = inf.with_suffix('.out').read_text(encoding='utf-8')
-    out, err, code, sec = run([py, str(src)], inp, KILL)
-    v = decide(out, code, sec, exp)
-    say(f'{"Sample " + str(i):<11}{verdict(v)}  {time_col(code, sec)}')
-    record(v, ('sample', i, inp, exp, out, err, code, sec))
+    out, err, code, sec, mem = run_solution([py, str(src)], inp, KILL)
+    v = decide(out, code, sec, exp, mem)
+    say(f'{"Sample " + str(i):<11}{verdict(v)}  {time_col(code, sec)}  {mem_col(mem)}')
+    record(v, ('sample', i, inp, exp, out, err, code, sec, mem))
 
 # ---------- 2. Small（小さいランダムテスト。naive.py と比べる） ----------
 has_small = gen.exists() and naive.exists()
@@ -392,7 +531,7 @@ elif not args.samples_only and args.n > 0 and has_small:
         small.append(v)
         done += 1
     else:
-        legend = '' if all(v == 'AC' for v in small) else paint('   (. AC  W WA  R RE  T TLE)', '2')
+        legend = '' if all(v == 'AC' for v in small) else paint('   (. AC  W WA  R RE  T TLE  M MLE)', '2')
         say(f'  {small.count("AC")}/{done}{legend}')
 
 # ---------- 3. Large（制約いっぱいの入力。solution.py と比べ、時間を測る） ----------
@@ -438,10 +577,10 @@ else:
                 break
             cases.append((case, label, exp))
     for seed, (case, label, exp) in enumerate(cases):
-        out, err, code, sec = run([py, str(src)], case, KILL)
-        v = decide(out, code, sec, exp)
-        say(f'{"Large " + str(seed + 1):<11}{verdict(v)}  {time_col(code, sec)}   {paint(label, "2")}')
-        record(v, ('large', seed, label, case, exp, out, err, code, sec))
+        out, err, code, sec, mem = run_solution([py, str(src)], case, KILL)
+        v = decide(out, code, sec, exp, mem)
+        say(f'{"Large " + str(seed + 1):<11}{verdict(v)}  {time_col(code, sec)}  {mem_col(mem)}   {paint(label, "2")}')
+        record(v, ('large', seed, label, case, exp, out, err, code, sec, mem))
 
 # ---------- 4. 落ちたケースの詳細（判定の種類ごとに最初の 1 件） ----------
 saved_small = False
@@ -450,9 +589,11 @@ for v, d in first_fail.items():
     where = {'sample': f'Sample {d[1]}', 'small': f'Small (seed {d[1]})', 'large': f'Large {d[1] + 1}  {d[2]}'}[d[0]]
     say(paint('==== ', '2') + verdict(v, 0) + f'  {where}' + paint(' ====', '2'))
     if d[0] == 'sample':
-        _, i, inp, exp, out, err, code, sec = d
+        _, i, inp, exp, out, err, code, sec, mem = d
         if v == 'TLE':
             say(paint(tle_reason(code, sec), '2'))
+        elif v == 'MLE':
+            say(paint(mle_reason(mem), '2'))
         show('input', inp)
         if v == 'WA':
             show('expected', exp)
@@ -470,7 +611,7 @@ for v, d in first_fail.items():
                     + paint(f'   (gen.py seed {seed1}, tried {tried} seeds)', '2'))
             else:
                 say(paint(f'No smaller failing case found (tried {tried} seeds).', '2'))
-        if v == 'TLE':
+        if v in ('TLE', 'MLE'):
             say(paint(a, '2'))
         show('input', case)
         if v == 'WA':
@@ -482,9 +623,11 @@ for v, d in first_fail.items():
             saved_small = True
             save_input(f'{num}-failed-input.txt', case)
     else:
-        _, seed, label, case, exp, out, err, code, sec = d
+        _, seed, label, case, exp, out, err, code, sec, mem = d
         if v == 'TLE':
             say(tle_reason(code, sec))
+        elif v == 'MLE':
+            say(mle_reason(mem))
         elif v == 'RE':
             show('error', '\n'.join(err.rstrip().split('\n')[-15:]))
         else:  # 入力が大きいので、最初に食い違った場所だけ表示する
@@ -502,9 +645,9 @@ for v, d in first_fail.items():
 # ---------- 5. 集計 ----------
 ac = results.count('AC')
 ok = not broken and ac == len(results)
-fails = ', '.join(f'{v} {results.count(v)}' for v in ('WA', 'RE', 'TLE') if v in results)
+fails = ', '.join(f'{v} {results.count(v)}' for v in ('WA', 'RE', 'TLE', 'MLE') if v in results)
 say()
 say('Result: ' + verdict('AC' if ok else 'NG', 0) + f'  ({ac}/{len(results)} AC' + (f', {fails})' if fails else ')'))
-if ok or 'TLE' in results:
-    say(paint('Times are measured on this PC, so treat TLE as a rough guide.', '2'))
+if ok or 'TLE' in results or 'MLE' in results:
+    say(paint('Time and memory are measured on this PC, so treat TLE and MLE as a rough guide.', '2'))
 sys.exit(0 if ok else 1)

@@ -1,5 +1,6 @@
 from math import gcd
 
+MOD = 998244353
 N = int(input())
 r, m = 0, 1  # x ≡ r (mod m)
 ok = True
@@ -25,4 +26,4 @@ for _ in range(N):
     r += m * t
     m = m // g * M2
     r %= m
-print(r if ok else -1)
+print(r % MOD if ok else -1)  # r は約 9000 桁になることもあるので、余りをとってから出力する

@@ -11,7 +11,7 @@
 各色 $c$ に、ランダムな $64$ ビットの整数 $h(c)$ を割り当てます。そして偶奇の組 $P_i$ を
 
 $$
-H_i = \bigoplus_{\text{$P_i$ で奇数個の色 } c} h(c) = h(A_1) \oplus h(A_2) \oplus \cdots \oplus h(A_i)
+H_i = \bigoplus_{{P_i} \text{ で奇数個の色 } c} h(c) = h(A_1) \oplus h(A_2) \oplus \cdots \oplus h(A_i)
 $$
 
 という $1$ つの整数で代表させます（同じ色を $2$ 回 XOR すると打ち消し合うので、奇数個の色だけが残ります）。$H_i$ は累積 XOR で $O(N)$ で求まります。
