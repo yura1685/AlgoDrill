@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random tree', 'path', 'star', 'binary tree', 'caterpillar']
-if seed >= len(CASES):
-    sys.exit()
-shape = CASES[seed]
+shape = CASES[seed % len(CASES)]
 N = Q = 100000
 lab = list(range(1, N + 1))
 random.shuffle(lab)

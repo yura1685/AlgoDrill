@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'W small', 'W huge', 'equal weights', 'small values']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = 36
 X = 10**15
 if kind == 'equal weights':

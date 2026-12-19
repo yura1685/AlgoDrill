@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'all c=1', 'all c=2', 'disconnected']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N, M = 70, 3000
 out = [f'{N} {M}']
 for _ in range(M):

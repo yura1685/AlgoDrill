@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random weights', 'positive weights', 'negative weights']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N, M, Q = 30, 1000, 300
 X = 10**9
 lo, hi = {'random weights': (-X, X), 'positive weights': (1, X), 'negative weights': (-X, -1)}[kind]

@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'never reached', 'reached early', 'one owner']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = M = K = 30000
 O = [1] * M if kind == 'one owner' else [random.randint(1, N) for _ in range(M)]
 if kind == 'never reached':

@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'chain', 'small values']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N, M, K = 300, 3000, 3000
 X = 10 if kind == 'small values' else 10**9
 

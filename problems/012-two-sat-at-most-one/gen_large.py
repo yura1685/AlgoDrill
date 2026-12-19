@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = [('D=200000', 200000), ('D=N', 100000), ('D=1000', 1000), ('D=2', 2)]
-if seed >= len(CASES):
-    sys.exit()
-kind, D = CASES[seed]
+kind, D = CASES[seed % len(CASES)]
 N, M = 100000, 100000
 out = [f'{N} {D} {M}']
 for _ in range(N):

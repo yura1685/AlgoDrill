@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random, C random', 'C=0', 'C=10^12', 'consecutive X', 'X with big gaps']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = 200000
 if kind == 'consecutive X':
     X = list(range(500000, 500000 + N))

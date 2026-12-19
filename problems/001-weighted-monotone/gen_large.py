@@ -4,9 +4,8 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'A increasing', 'A decreasing', 'zigzag', 'W=1']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+EXTRA = [0, 1, 2, 3]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 N = 200000
 X = 10**9
 if kind == 'random':

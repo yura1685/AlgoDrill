@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = [(99991, 'random'), (2, 'random'), (99991, 'K > N sometimes'), (3, 'N = K')]
-if seed >= len(CASES):
-    sys.exit()
-p, kind = CASES[seed]
+p, kind = CASES[seed % len(CASES)]
 T = 100000
 X = 10**18
 out = [f'{p} {T}']

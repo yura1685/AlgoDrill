@@ -4,9 +4,8 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random ab', 'all a, many short patterns', 'all a, a^k patterns', 'random 26 letters', 'one long pattern']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+EXTRA = [0, 3]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 L = 200000
 if kind == 'random ab':
     T = ''.join(random.choice('ab') for _ in range(L))

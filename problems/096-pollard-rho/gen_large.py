@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['products of two primes near 10^9', 'primes near 10^18', 'squares of primes', 'random', 'smooth numbers']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 
 
 def is_prime(n):  # Miller-Rabin（64 ビットの範囲で正確）

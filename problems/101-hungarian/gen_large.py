@@ -4,9 +4,8 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'small values', 'all equal', 'C = i * j', 'C = (i - j)^2']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+EXTRA = [0, 1]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 N = 200
 print(N)
 for i in range(N):

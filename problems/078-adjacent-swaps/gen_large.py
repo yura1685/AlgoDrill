@@ -4,9 +4,8 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['distinct, shuffled', 'distinct, reversed', 'few values', 'all same', 'impossible']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+EXTRA = [0, 1, 2, 4]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 N = 200000
 if kind.startswith('distinct'):
     A = random.sample(range(1, 10**9 + 1), N)

@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'balanced string', 'all (', 'long ranges']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = Q = 50000
 if kind == 'balanced string':
     S = '()' * (N // 2)

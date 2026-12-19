@@ -4,9 +4,8 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['all .', 'random 30% #', 'random 10% #', 'checkerboard #', 'stripes']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+EXTRA = [1, 2]  # 6 件目以降は、乱数で中身が変わる種類を繰り返す
+kind = CASES[seed if seed < len(CASES) else EXTRA[seed % len(EXTRA)]]
 H = W = 200
 rows = []
 for i in range(H):

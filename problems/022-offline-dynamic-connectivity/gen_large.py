@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'dense on 500 vertices', 'path add/remove', 'add only']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N, Q = 100000, 200000
 V = 500 if kind == 'dense on 500 vertices' else N
 E = set()

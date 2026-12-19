@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random sparse', 'dense on 632 vertices', 'star + random', 'complete bipartite-like']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N, M = 200000, 200000
 E = set()
 if kind == 'random sparse':

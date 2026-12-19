@@ -5,9 +5,7 @@ seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['x-monotone, big coordinates', 'x-monotone, small coordinates', 'rectangle with collinear points',
          'convex polygon']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = 100000
 X = 10**9
 if kind.startswith('x-monotone'):

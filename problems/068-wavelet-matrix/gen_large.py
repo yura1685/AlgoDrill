@@ -4,9 +4,7 @@ import sys
 seed = int(sys.argv[1])
 random.seed(seed)
 CASES = ['random', 'small values', 'all same', 'wide ranges']
-if seed >= len(CASES):
-    sys.exit()
-kind = CASES[seed]
+kind = CASES[seed % len(CASES)]
 N = Q = 50000
 X = {'small values': 10, 'all same': 0}.get(kind, 10**9)
 A = [random.randint(0, X) for _ in range(N)]
