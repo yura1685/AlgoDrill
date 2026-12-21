@@ -18,6 +18,8 @@ VS Code では、解答ファイルを開いた状態で Ctrl+Shift+B を押す�
 5. Small で落ちたケースを表示するときは、seed を変えて gen.py の入力をたくさん作り、同じ判定で落ちる入力のうち
    一番小さいもの（数などの個数 → 文字数の順で比べる）を探して表示する（反例の縮小）。
    入力そのものは書き換えないので、縮小した入力も必ず問題の制約を満たす。
+6. Small か Large で WA が出たら、WA になる入力を 1 個だけ（Small を優先し、縮小したもの）
+   mine/001-failed-input.txt のように解答と同じフォルダに保存する。TLE / MLE / RE では保存しない。
 
 解答は「制限時間 + 1 秒」で強制終了する。制限時間を超えたら TLE。
 解答のメモリ使用量の最大値も測り（problem.md の memory_limit と比べる）、超えたらその時点で強制終了して MLE。
@@ -28,7 +30,6 @@ VS Code では、解答ファイルを開いた状態で Ctrl+Shift+B を押す�
 """
 import argparse
 import contextlib
-import hashlib
 import io
 import itertools
 import os
@@ -438,13 +439,17 @@ def setup_gen():
 MARK = {'AC': '.', 'WA': 'W', 'RE': 'R', 'TLE': 'T', 'MLE': 'M'}
 results = []     # 各ケースの判定
 first_fail = {}  # 判定の種類 -> 最初に落ちたケースの詳細
+stress_wa = None  # Small か Large で最初に WA になったケース（この入力を 1 個だけ保存する）
 broken = False   # gen.py / naive.py / gen_large.py / solution.py のエラー（問題側の不具合）
 
 
 def record(v, detail):
+    global stress_wa
     results.append(v)
     if v != 'AC' and v not in first_fail:
         first_fail[v] = detail
+    if v == 'WA' and stress_wa is None and detail[0] != 'sample':
+        stress_wa = detail
 
 
 def decide(out, code, sec, exp, mem):
@@ -540,13 +545,6 @@ if args.samples_only or args.shrink or args.no_large:
 elif not glarge.exists():
     say(paint(f'{"Large":<11}not available for this problem yet', '2'))
 else:
-    # 想定解の出力は mine/.cache に保存して使い回す（gen_large.py か solution.py が変わったら作り直す）
-    cache = ROOT / 'mine' / '.cache'
-    key = hashlib.sha1(glarge.read_bytes() + b'\0' + model.read_bytes()).hexdigest()[:12]
-    for old in cache.glob(f'{prob.name}-large*.out'):
-        if not old.stem.endswith(key):
-            old.unlink()
-
     def prepare(seed):
         """gen_large.py で入力を作り、想定解の出力を用意する。(入力, 説明, 想定解の出力, エラー) を返す"""
         case, label, gcode, _ = run([sys.executable, str(glarge), str(seed)], '', 120)
@@ -555,14 +553,9 @@ else:
         if not case.strip():
             return None, None, None, f'gen_large.py printed nothing (seed {seed})\n' + label
         label = (label.strip().split('\n') or [''])[-1]
-        expf = cache / f'{prob.name}-large{seed}-{key}.out'
-        if expf.exists():
-            return case, label, expf.read_text(encoding='utf-8'), None
         exp, merr, mcode, _ = run([py, str(model)], case, 120)
         if mcode != 0:
             return None, None, None, f'error in solution.py (seed {seed})\n' + '\n'.join(merr.rstrip().split('\n')[-15:])
-        cache.mkdir(parents=True, exist_ok=True)
-        expf.write_text(exp, encoding='utf-8')
         return case, label, exp, None
 
     # 入力と想定解の出力は並列に用意し、自分の解答は時間を正しく測るため 1 ケースずつ実行する
@@ -583,8 +576,13 @@ else:
         record(v, ('large', seed, label, case, exp, out, err, code, sec, mem))
 
 # ---------- 4. 落ちたケースの詳細（判定の種類ごとに最初の 1 件） ----------
-saved_small = False
-for v, d in first_fail.items():
+# Small / Large で WA が出たら、その入力を 1 個だけ保存する（TLE / MLE / RE では保存しない）。
+# 最初の WA が Sample だったときは、保存する WA のケースもその後に表示する
+details = list(first_fail.items())
+if stress_wa is not None and first_fail['WA'] is not stress_wa:
+    k = [v for v, _ in details].index('WA')
+    details.insert(k + 1, ('WA', stress_wa))
+for v, d in details:
     say()
     where = {'sample': f'Sample {d[1]}', 'small': f'Small (seed {d[1]})', 'large': f'Large {d[1] + 1}  {d[2]}'}[d[0]]
     say(paint('==== ', '2') + verdict(v, 0) + f'  {where}' + paint(' ====', '2'))
@@ -619,8 +617,7 @@ for v, d in first_fail.items():
             show('your output', b)
         elif v == 'RE':
             show('error', '\n'.join(a.rstrip().split('\n')[-15:]))
-        if not saved_small:
-            saved_small = True
+        if d is stress_wa:
             save_input(f'{num}-failed-input.txt', case)
     else:
         _, seed, label, case, exp, out, err, code, sec, mem = d
@@ -638,9 +635,11 @@ for v, d in first_fail.items():
             say(f'  your output  {o[k] if k < len(o) else "(end of output)"}')
             if len(e) != len(o):
                 say(paint(f'  (expected {len(e)} tokens, your output has {len(o)})', '2'))
-        # 入力は大きいので保存しない。同じ入力は gen_large.py で作り直せる
-        gl = glarge.relative_to(ROOT)
-        say(paint(f'(to get this input: {Path(sys.executable).stem} {gl} {seed} > large.txt)', '2'))
+        if d is stress_wa:
+            save_input(f'{num}-failed-input.txt', case)
+        else:  # 保存しない入力も、gen_large.py で同じものを作り直せる
+            gl = glarge.relative_to(ROOT)
+            say(paint(f'(to get this input: {Path(sys.executable).stem} {gl} {seed} > large.txt)', '2'))
 
 # ---------- 5. 集計 ----------
 ac = results.count('AC')
