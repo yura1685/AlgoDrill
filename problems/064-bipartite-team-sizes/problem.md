@@ -1,6 +1,6 @@
 ---
 title: 仲の悪い二人は別のチームに
-difficulty: 1900
+difficulty: blue
 tags: [二部グラフ判定, 部分和問題, bitset, 二進分解]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 回文判定クエリ
-difficulty: 1800
+difficulty: blue
 tags: [Manacher のアルゴリズム, 回文, 文字列]
 time_limit: 2 sec
 memory_limit: 1024 MiB

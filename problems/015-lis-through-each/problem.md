@@ -1,6 +1,6 @@
 ---
 title: 最長増加部分列の通り道
-difficulty: 2100
+difficulty: yellow
 tags: [最長増加部分列, Binary Indexed Tree, 数え上げ, 前後からの DP]
 time_limit: 3 sec
 memory_limit: 1024 MiB

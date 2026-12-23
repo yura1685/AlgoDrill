@@ -1,6 +1,6 @@
 ---
 title: 街灯の点灯計画
-difficulty: 1800
+difficulty: blue
 tags: [スライド最小値, 両端キュー, DP の高速化]
 time_limit: 2 sec
 memory_limit: 1024 MiB

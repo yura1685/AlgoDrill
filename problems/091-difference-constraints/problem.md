@@ -1,6 +1,6 @@
 ---
 title: 杭の位置の制約
-difficulty: 1900
+difficulty: blue
 tags: [牛ゲー, 差分制約系, Bellman–Ford 法]
 time_limit: 2 sec
 memory_limit: 1024 MiB

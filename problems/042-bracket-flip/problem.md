@@ -1,6 +1,6 @@
 ---
 title: 括弧の反転と判定
-difficulty: 2000
+difficulty: yellow
 tags: [遅延評価セグメント木, 括弧列, モノイドの設計]
 time_limit: 3 sec
 memory_limit: 1024 MiB

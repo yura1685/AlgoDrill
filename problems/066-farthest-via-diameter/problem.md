@@ -1,6 +1,6 @@
 ---
 title: いちばん遠い村
-difficulty: 1800
+difficulty: blue
 tags: [木の直径, 木, BFS]
 time_limit: 2 sec
 memory_limit: 1024 MiB

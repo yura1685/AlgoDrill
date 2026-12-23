@@ -1,6 +1,6 @@
 ---
 title: 区間から選んで最大の XOR
-difficulty: 2300
+difficulty: yellow
 tags: [XOR 基底, オフラインクエリ, 位置つきの基底]
 time_limit: 2 sec
 memory_limit: 1024 MiB

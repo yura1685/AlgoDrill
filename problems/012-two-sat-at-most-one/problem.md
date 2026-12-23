@@ -1,6 +1,6 @@
 ---
 title: 旅行の予約
-difficulty: 2300
+difficulty: yellow
 tags: [2-SAT, 強連結成分分解, 「高々 1 つ」制約, 接頭辞変数]
 time_limit: 4 sec
 memory_limit: 1024 MiB

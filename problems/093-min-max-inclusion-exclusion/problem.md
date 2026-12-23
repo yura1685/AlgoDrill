@@ -1,6 +1,6 @@
 ---
 title: 全種類そろうまで
-difficulty: 2300
+difficulty: yellow
 tags: [期待値, min-max 包除, 部分和 DP]
 time_limit: 2 sec
 memory_limit: 1024 MiB

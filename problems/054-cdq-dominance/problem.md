@@ -1,6 +1,6 @@
 ---
 title: 三つの指標で劣る商品
-difficulty: 2300
+difficulty: yellow
 tags: [CDQ 分割統治, Binary Indexed Tree, 3 次元の支配関係, オフライン]
 time_limit: 3 sec
 memory_limit: 1024 MiB

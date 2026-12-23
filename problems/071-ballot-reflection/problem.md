@@ -1,6 +1,6 @@
 ---
 title: 書きかけの括弧列
-difficulty: 2000
+difficulty: yellow
 tags: [鏡像原理, カタラン数, 二項係数, 数え上げ]
 time_limit: 2 sec
 memory_limit: 1024 MiB

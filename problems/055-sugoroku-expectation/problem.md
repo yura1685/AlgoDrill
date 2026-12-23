@@ -1,6 +1,6 @@
 ---
 title: ふりだしに戻るすごろく
-difficulty: 2000
+difficulty: yellow
 tags: [期待値, 確率 DP, 一次式で持つ DP, mod 逆元]
 time_limit: 2 sec
 memory_limit: 1024 MiB

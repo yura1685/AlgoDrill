@@ -1,6 +1,6 @@
 ---
 title: 三人組の友人
-difficulty: 2000
+difficulty: yellow
 tags: [三角形の列挙, 次数による向き付け, 平方分割, グラフ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

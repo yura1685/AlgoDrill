@@ -1,6 +1,6 @@
 ---
 title: 動けなくなったら負け
-difficulty: 2000
+difficulty: yellow
 tags: [ゲーム, 後退解析, 閉路のあるグラフ]
 time_limit: 2 sec
 memory_limit: 1024 MiB

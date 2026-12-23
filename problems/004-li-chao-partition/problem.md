@@ -1,6 +1,6 @@
 ---
 title: 正負混じりの区間分割
-difficulty: 2200
+difficulty: yellow
 tags: [Convex Hull Trick, Li Chao Tree, DP高速化]
 time_limit: 3 sec
 memory_limit: 1024 MiB

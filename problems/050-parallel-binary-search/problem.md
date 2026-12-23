@@ -1,6 +1,6 @@
 ---
 title: 収穫の目標達成日
-difficulty: 2300
+difficulty: yellow
 tags: [並列二分探索, Binary Indexed Tree, オフラインクエリ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: すべての区間の値幅
-difficulty: 1800
+difficulty: blue
 tags: [単調スタック, 寄与の数え上げ, 主客転倒]
 time_limit: 2 sec
 memory_limit: 1024 MiB

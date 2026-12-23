@@ -1,6 +1,6 @@
 ---
 title: 制限付きの到達範囲
-difficulty: 2300
+difficulty: yellow
 tags: [クラスカル再構築木, Union-Find, ダブリング, オンラインクエリ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: ビーズの腕輪
-difficulty: 2000
+difficulty: yellow
 tags: [Burnside の補題, 群の作用, オイラーの φ 関数, 約数列挙]
 time_limit: 2 sec
 memory_limit: 1024 MiB

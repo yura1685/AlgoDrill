@@ -1,6 +1,6 @@
 ---
 title: 隣どうしの合体
-difficulty: 2300
+difficulty: yellow
 tags: [区間 DP, Knuth-Yao の高速化, Monge 性]
 time_limit: 3 sec
 memory_limit: 1024 MiB

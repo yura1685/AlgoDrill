@@ -1,6 +1,6 @@
 ---
 title: 交わらない二つの道
-difficulty: 2300
+difficulty: yellow
 tags: [LGV 公式, 行列式, グリッド DP, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

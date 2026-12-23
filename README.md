@@ -8,112 +8,112 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 
 ## 問題一覧
 
-難易度は AtCoder / Codeforces のレーティング換算のおおよその目安です。「テーマ」の列は解法のネタバレになるので、解く前に見たくない場合は注意してください。
+難易度は青・黄・橙の 3 段階で、AtCoder / Codeforces のレーティング換算で青が 1600–1999、黄が 2000–2399、橙が 2400–2799 くらいというおおよその目安です。「テーマ」の列は解法のネタバレになるので、解く前に見たくない場合は注意してください。
 
-| # | 問題 | 難易度目安 | テーマ |
-|---|------|-----------|--------|
-| 001 | [重み付き単調化](problems/001-weighted-monotone/problem.md) | 2200 | Slope Trick |
-| 002 | [二乗距離の総和](problems/002-rerooting-squared-distance/problem.md) | 1900 | 全方位木DP |
-| 003 | [XOR の K 番目](problems/003-xor-kth/problem.md) | 2000 | XOR 基底 |
-| 004 | [正負混じりの区間分割](problems/004-li-chao-partition/problem.md) | 2200 | Li Chao Tree |
-| 005 | [ちょうど K 個の区間](problems/005-aliens-k-intervals/problem.md) | 2400 | Alien DP（ラグランジュ緩和） |
-| 006 | [二つの方式](problems/006-min-cut-technology/problem.md) | 2200 | 最小カット（燃やす埋める） |
-| 007 | [部分木の一点もの](problems/007-small-to-large-unique/problem.md) | 1900 | マージテク |
-| 008 | [全色を使う円環](problems/008-inclusion-exclusion-ring/problem.md) | 2100 | 包除原理 |
-| 009 | [共通ビットなし](problems/009-zeta-and-zero/problem.md) | 1900 | 高速ゼータ変換 |
-| 010 | [制限付きの到達範囲](problems/010-kruskal-tree-online/problem.md) | 2300 | クラスカル再構築木 |
-| 011 | [ちょうど K 歩の最短路](problems/011-min-plus-matrix/problem.md) | 1900 | (min, +) 行列累乗 |
-| 012 | [旅行の予約](problems/012-two-sat-at-most-one/problem.md) | 2300 | 2-SAT（「高々 1 つ」制約） |
-| 013 | [区間の中の予定](problems/013-interval-doubling/problem.md) | 2200 | 区間スケジューリング + ダブリング |
-| 014 | [選ばれた頂点の距離の和](problems/014-virtual-tree-distance/problem.md) | 2300 | 仮想木 |
-| 015 | [最長増加部分列の通り道](problems/015-lis-through-each/problem.md) | 2100 | LIS の数え上げ |
-| 016 | [近い頂点の組](problems/016-centroid-close-pairs/problem.md) | 2200 | 重心分解 |
-| 017 | [同じ底の離散対数](problems/017-bsgs-many-queries/problem.md) | 2100 | Baby-step Giant-step |
-| 018 | [赤い辺の本数ごとの全域木](problems/018-matrix-tree-interpolation/problem.md) | 2400 | 行列木定理 + 多項式補間 |
-| 019 | [縦横に重ならない選び方](problems/019-min-cost-flow-all-k/problem.md) | 2100 | 最小費用流 |
-| 020 | [長方形の和集合](problems/020-rectangle-union/problem.md) | 2100 | 平面走査 + セグメント木 |
-| 021 | [接頭辞の出現回数](problems/021-prefix-occurrences/problem.md) | 2000 | KMP の失敗関数の木 |
-| 022 | [開通と通行止め](problems/022-offline-dynamic-connectivity/problem.md) | 2500 | オフライン動的連結性 |
-| 023 | [木の上の酔歩](problems/023-tree-random-walk/problem.md) | 2200 | ランダムウォークの到達時間 |
-| 024 | [欠かせない道](problems/024-essential-edges/problem.md) | 2100 | 最短路 DAG |
-| 025 | [隣どうしの合体](problems/025-knuth-merge/problem.md) | 2300 | Knuth-Yao の高速化 |
-| 026 | [部分木に足してパスで数える](problems/026-subtree-add-path-sum/problem.md) | 2200 | オイラーツアー + BIT |
-| 027 | [隣り合わない配置](problems/027-grid-independent-set/problem.md) | 2000 | König の定理 |
-| 028 | [最大公約数がちょうど K](problems/028-mobius-coprime-pairs/problem.md) | 2200 | メビウス反転 + 商の列挙 |
-| 029 | [最長の共通部分文字列](problems/029-rolling-hash-lcs/problem.md) | 1800 | ローリングハッシュ + 二分探索 |
-| 030 | [最も遠い 2 点](problems/030-convex-hull-diameter/problem.md) | 2000 | 凸包 + 回転キャリパー法 |
-| 031 | [二つの和が三つ目](problems/031-convolution-triples/problem.md) | 2100 | 畳み込み |
-| 032 | [班分けの相性](problems/032-subset-partition/problem.md) | 1800 | O(3^N) の bit DP |
-| 033 | [区間の同色ペア](problems/033-mo-equal-pairs/problem.md) | 1900 | Mo's algorithm |
-| 034 | [駅の閉鎖](problems/034-articulation-pairs/problem.md) | 2000 | lowlink（関節点） |
-| 035 | [一方通行の宝集め](problems/035-scc-collect/problem.md) | 1800 | 強連結成分分解 + DAG DP |
-| 036 | [となりは違う数字](problems/036-digit-dp-zigzag/problem.md) | 1900 | 桁 DP |
-| 037 | [一枚抜けたら](problems/037-knapsack-undo/problem.md) | 1800 | 戻す DP |
-| 038 | [枝切りゲームの必勝手](problems/038-hackenbush-winning-moves/problem.md) | 2300 | Green Hackenbush（Grundy 数） |
-| 039 | [等差数列の余りの和](problems/039-floor-sum-mod/problem.md) | 2100 | floor sum |
-| 040 | [歯車のそろう時刻](problems/040-linear-congruences/problem.md) | 2000 | 中国剰余定理（法が互いに素でない場合） |
-| 041 | [区間の k 番目](problems/041-persistent-kth/problem.md) | 2100 | 永続セグメント木 |
-| 042 | [括弧の反転と判定](problems/042-bracket-flip/problem.md) | 2000 | 遅延評価セグメント木 |
-| 043 | [山道の最高地点](problems/043-hld-path-max/problem.md) | 2100 | HL 分解 |
-| 044 | [コスパ最強の K 品](problems/044-dinkelbach-ratio/problem.md) | 2200 | 分数計画（Dinkelbach 法） |
-| 045 | [気まずくない班分け](problems/045-divide-conquer-dp/problem.md) | 2400 | 分割統治 DP（Monotone Minima） |
-| 046 | [辞書順 K 番目の部分文字列](problems/046-suffix-array-kth/problem.md) | 2300 | 接尾辞配列 + LCP 配列 |
-| 047 | [回転した文字列との比較](problems/047-z-rotations/problem.md) | 1800 | Z アルゴリズム |
-| 048 | [回文判定クエリ](problems/048-manacher-queries/problem.md) | 1800 | Manacher のアルゴリズム |
-| 049 | [キーワードの出現回数](problems/049-aho-corasick-count/problem.md) | 2100 | Aho-Corasick 法 |
-| 050 | [収穫の目標達成日](problems/050-parallel-binary-search/problem.md) | 2300 | 並列二分探索 |
-| 051 | [ビーズの腕輪](problems/051-burnside-bracelets/problem.md) | 2000 | Burnside の補題 |
-| 052 | [交わらない二つの道](problems/052-lgv-two-paths/problem.md) | 2300 | LGV 公式 |
-| 053 | [一本だけ道を増やす](problems/053-bridge-tree-diameter/problem.md) | 2000 | 橋木の直径 |
-| 054 | [三つの指標で劣る商品](problems/054-cdq-dominance/problem.md) | 2300 | CDQ 分割統治 |
-| 055 | [ふりだしに戻るすごろく](problems/055-sugoroku-expectation/problem.md) | 2000 | 期待値 DP（一次式で持つ） |
-| 056 | [二つずつ足して XOR](problems/056-xor-of-pair-sums/problem.md) | 2200 | ビットごとの数え上げ |
-| 057 | [重すぎるナップサック](problems/057-meet-in-the-middle/problem.md) | 1800 | 半分全列挙 |
-| 058 | [街灯の点灯計画](problems/058-sliding-window-dp/problem.md) | 1800 | スライド最小値 |
-| 059 | [三人組の友人](problems/059-triangle-counting/problem.md) | 2000 | 三角形の列挙（次数による向き付け） |
-| 060 | [標高差の記録](problems/060-weighted-union-find/problem.md) | 1800 | 重み付き Union-Find |
-| 061 | [背番号の割り当て](problems/061-reverse-topological-labeling/problem.md) | 2200 | 逆向きのトポロジカルソート |
-| 062 | [半額クーポンの旅](problems/062-dijkstra-coupons/problem.md) | 1800 | 拡張グラフ上のダイクストラ法 |
-| 063 | [札をつなげて一列に](problems/063-euler-dominoes/problem.md) | 2200 | オイラー路（Hierholzer） |
-| 064 | [仲の悪い二人は別のチームに](problems/064-bipartite-team-sizes/problem.md) | 1900 | 二部グラフ + 部分和（二進分解） |
-| 065 | [この道を必ず使う送電網](problems/065-mst-with-edge/problem.md) | 2100 | 最小全域木 + ダブリング |
-| 066 | [いちばん遠い村](problems/066-farthest-via-diameter/problem.md) | 1800 | 木の直径 |
-| 067 | [停留所のグループ分け](problems/067-convex-hull-trick/problem.md) | 2100 | Convex Hull Trick（単調な deque） |
-| 068 | [区間の中の値の範囲](problems/068-wavelet-matrix/problem.md) | 2200 | ウェーブレット行列 |
-| 069 | [スタンプラリー](problems/069-bitdp-tsp-grid/problem.md) | 1900 | bit DP（巡回セールスマン） |
-| 070 | [よく通る交差点](problems/070-tree-imos/problem.md) | 1900 | 木上のいもす法 + LCA |
-| 071 | [書きかけの括弧列](problems/071-ballot-reflection/problem.md) | 2000 | 鏡像原理 |
-| 072 | [巨大な二項係数を小さな素数で](problems/072-lucas-binomial/problem.md) | 1900 | Lucas の定理 |
-| 073 | [すべての電球をつける](problems/073-gf2-elimination/problem.md) | 2000 | mod 2 のガウスの消去法 |
-| 074 | [どの色も偶数個](problems/074-xor-hashing-even/problem.md) | 1900 | XOR ハッシュ |
-| 075 | [新しい道路ができるたびに](problems/075-floyd-incremental/problem.md) | 1900 | ワーシャル–フロイド法の差分更新 |
-| 076 | [約数に置き換えるゲーム](problems/076-divisor-game-grundy/problem.md) | 2100 | Grundy 数の規則性 |
-| 077 | [つながった町の選び方](problems/077-tree-knapsack/problem.md) | 2100 | 二乗の木 DP |
-| 078 | [となり同士の入れ替えで並べ直す](problems/078-adjacent-swaps/problem.md) | 1900 | 転倒数（重複あり） |
-| 079 | [ちょうど K 回の移動](problems/079-matrix-power-walks/problem.md) | 1900 | 行列累乗 |
-| 080 | [リンドン分解と最小回転](problems/080-lyndon-min-rotation/problem.md) | 2000 | Lyndon 分解（Duval） |
-| 081 | [囲まれた格子点](problems/081-pick-theorem/problem.md) | 1900 | ピックの定理 |
-| 082 | [すべての区間の値幅](problems/082-monotone-stack-sum/problem.md) | 1800 | 単調スタックで寄与を数える |
-| 083 | [はるか先の項](problems/083-bostan-mori/problem.md) | 2100 | 線形漸化式（Bostan–Mori 法） |
-| 084 | [この駅が止まったら](problems/084-dominator-tree/problem.md) | 2400 | 支配木（Lengauer–Tarjan 法） |
-| 085 | [同じ形の木](problems/085-tree-isomorphism/problem.md) | 2000 | 木の同型性判定（中心 + AHU） |
-| 086 | [区間の中の種類数](problems/086-offline-distinct/problem.md) | 1800 | オフラインクエリ + BIT |
-| 087 | [仕事の順番](problems/087-forest-linear-extensions/problem.md) | 1800 | 木のフック長公式 |
-| 088 | [森をつないで一本の木に](problems/088-cayley-forest/problem.md) | 2100 | Prüfer 列（Cayley の公式の一般化） |
-| 089 | [上限つきの配り方](problems/089-bounded-stars-and-bars/problem.md) | 1800 | 包除原理 + 重複組合せ |
-| 090 | [色の違う道路で森を作る](problems/090-matroid-intersection/problem.md) | 2600 | マトロイド交差 |
-| 091 | [杭の位置の制約](problems/091-difference-constraints/problem.md) | 1900 | 牛ゲー（差分制約系） |
-| 092 | [ドミノを敷き詰める](problems/092-domino-profile-dp/problem.md) | 1900 | 輪郭線 DP |
-| 093 | [全種類そろうまで](problems/093-min-max-inclusion-exclusion/problem.md) | 2300 | min-max 包除 |
-| 094 | [余りの総和](problems/094-sum-of-remainders/problem.md) | 1900 | 商の列挙 |
-| 095 | [区間から選んで最大の XOR](problems/095-range-xor-basis/problem.md) | 2300 | 位置つき XOR 基底 |
-| 096 | [大きな数の約数の個数](problems/096-pollard-rho/problem.md) | 2000 | Pollard の rho 法 + Miller–Rabin 素数判定 |
-| 097 | [平方根を mod で](problems/097-tonelli-shanks/problem.md) | 2000 | Tonelli–Shanks 法 |
-| 098 | [動けなくなったら負け](problems/098-retrograde-analysis/problem.md) | 2000 | 後退解析 |
-| 099 | [増えていく文字列の部分文字列](problems/099-suffix-automaton/problem.md) | 2100 | 接尾辞オートマトン |
-| 100 | [回文の種類数](problems/100-palindromic-tree/problem.md) | 2200 | 回文木（Eertree） |
-| 101 | [仕事の割り当て](problems/101-hungarian/problem.md) | 2200 | ハンガリアン法 |
-| 102 | [右と上にしか進めないロボット](problems/102-dilworth-chains/problem.md) | 1900 | Dilworth の定理 + LIS |
+| # | 問題 | 難易度 | テーマ |
+|---|------|--------|--------|
+| 001 | [重み付き単調化](problems/001-weighted-monotone/problem.md) | 黄 | Slope Trick |
+| 002 | [二乗距離の総和](problems/002-rerooting-squared-distance/problem.md) | 青 | 全方位木DP |
+| 003 | [XOR の K 番目](problems/003-xor-kth/problem.md) | 黄 | XOR 基底 |
+| 004 | [正負混じりの区間分割](problems/004-li-chao-partition/problem.md) | 黄 | Li Chao Tree |
+| 005 | [ちょうど K 個の区間](problems/005-aliens-k-intervals/problem.md) | 橙 | Alien DP（ラグランジュ緩和） |
+| 006 | [二つの方式](problems/006-min-cut-technology/problem.md) | 黄 | 最小カット（燃やす埋める） |
+| 007 | [部分木の一点もの](problems/007-small-to-large-unique/problem.md) | 青 | マージテク |
+| 008 | [全色を使う円環](problems/008-inclusion-exclusion-ring/problem.md) | 黄 | 包除原理 |
+| 009 | [共通ビットなし](problems/009-zeta-and-zero/problem.md) | 青 | 高速ゼータ変換 |
+| 010 | [制限付きの到達範囲](problems/010-kruskal-tree-online/problem.md) | 黄 | クラスカル再構築木 |
+| 011 | [ちょうど K 歩の最短路](problems/011-min-plus-matrix/problem.md) | 青 | (min, +) 行列累乗 |
+| 012 | [旅行の予約](problems/012-two-sat-at-most-one/problem.md) | 黄 | 2-SAT（「高々 1 つ」制約） |
+| 013 | [区間の中の予定](problems/013-interval-doubling/problem.md) | 黄 | 区間スケジューリング + ダブリング |
+| 014 | [選ばれた頂点の距離の和](problems/014-virtual-tree-distance/problem.md) | 黄 | 仮想木 |
+| 015 | [最長増加部分列の通り道](problems/015-lis-through-each/problem.md) | 黄 | LIS の数え上げ |
+| 016 | [近い頂点の組](problems/016-centroid-close-pairs/problem.md) | 黄 | 重心分解 |
+| 017 | [同じ底の離散対数](problems/017-bsgs-many-queries/problem.md) | 黄 | Baby-step Giant-step |
+| 018 | [赤い辺の本数ごとの全域木](problems/018-matrix-tree-interpolation/problem.md) | 橙 | 行列木定理 + 多項式補間 |
+| 019 | [縦横に重ならない選び方](problems/019-min-cost-flow-all-k/problem.md) | 黄 | 最小費用流 |
+| 020 | [長方形の和集合](problems/020-rectangle-union/problem.md) | 黄 | 平面走査 + セグメント木 |
+| 021 | [接頭辞の出現回数](problems/021-prefix-occurrences/problem.md) | 黄 | KMP の失敗関数の木 |
+| 022 | [開通と通行止め](problems/022-offline-dynamic-connectivity/problem.md) | 橙 | オフライン動的連結性 |
+| 023 | [木の上の酔歩](problems/023-tree-random-walk/problem.md) | 黄 | ランダムウォークの到達時間 |
+| 024 | [欠かせない道](problems/024-essential-edges/problem.md) | 黄 | 最短路 DAG |
+| 025 | [隣どうしの合体](problems/025-knuth-merge/problem.md) | 黄 | Knuth-Yao の高速化 |
+| 026 | [部分木に足してパスで数える](problems/026-subtree-add-path-sum/problem.md) | 黄 | オイラーツアー + BIT |
+| 027 | [隣り合わない配置](problems/027-grid-independent-set/problem.md) | 黄 | König の定理 |
+| 028 | [最大公約数がちょうど K](problems/028-mobius-coprime-pairs/problem.md) | 黄 | メビウス反転 + 商の列挙 |
+| 029 | [最長の共通部分文字列](problems/029-rolling-hash-lcs/problem.md) | 青 | ローリングハッシュ + 二分探索 |
+| 030 | [最も遠い 2 点](problems/030-convex-hull-diameter/problem.md) | 黄 | 凸包 + 回転キャリパー法 |
+| 031 | [二つの和が三つ目](problems/031-convolution-triples/problem.md) | 黄 | 畳み込み |
+| 032 | [班分けの相性](problems/032-subset-partition/problem.md) | 青 | O(3^N) の bit DP |
+| 033 | [区間の同色ペア](problems/033-mo-equal-pairs/problem.md) | 青 | Mo's algorithm |
+| 034 | [駅の閉鎖](problems/034-articulation-pairs/problem.md) | 黄 | lowlink（関節点） |
+| 035 | [一方通行の宝集め](problems/035-scc-collect/problem.md) | 青 | 強連結成分分解 + DAG DP |
+| 036 | [となりは違う数字](problems/036-digit-dp-zigzag/problem.md) | 青 | 桁 DP |
+| 037 | [一枚抜けたら](problems/037-knapsack-undo/problem.md) | 青 | 戻す DP |
+| 038 | [枝切りゲームの必勝手](problems/038-hackenbush-winning-moves/problem.md) | 黄 | Green Hackenbush（Grundy 数） |
+| 039 | [等差数列の余りの和](problems/039-floor-sum-mod/problem.md) | 黄 | floor sum |
+| 040 | [歯車のそろう時刻](problems/040-linear-congruences/problem.md) | 黄 | 中国剰余定理（法が互いに素でない場合） |
+| 041 | [区間の k 番目](problems/041-persistent-kth/problem.md) | 黄 | 永続セグメント木 |
+| 042 | [括弧の反転と判定](problems/042-bracket-flip/problem.md) | 黄 | 遅延評価セグメント木 |
+| 043 | [山道の最高地点](problems/043-hld-path-max/problem.md) | 黄 | HL 分解 |
+| 044 | [コスパ最強の K 品](problems/044-dinkelbach-ratio/problem.md) | 黄 | 分数計画（Dinkelbach 法） |
+| 045 | [気まずくない班分け](problems/045-divide-conquer-dp/problem.md) | 橙 | 分割統治 DP（Monotone Minima） |
+| 046 | [辞書順 K 番目の部分文字列](problems/046-suffix-array-kth/problem.md) | 黄 | 接尾辞配列 + LCP 配列 |
+| 047 | [回転した文字列との比較](problems/047-z-rotations/problem.md) | 青 | Z アルゴリズム |
+| 048 | [回文判定クエリ](problems/048-manacher-queries/problem.md) | 青 | Manacher のアルゴリズム |
+| 049 | [キーワードの出現回数](problems/049-aho-corasick-count/problem.md) | 黄 | Aho-Corasick 法 |
+| 050 | [収穫の目標達成日](problems/050-parallel-binary-search/problem.md) | 黄 | 並列二分探索 |
+| 051 | [ビーズの腕輪](problems/051-burnside-bracelets/problem.md) | 黄 | Burnside の補題 |
+| 052 | [交わらない二つの道](problems/052-lgv-two-paths/problem.md) | 黄 | LGV 公式 |
+| 053 | [一本だけ道を増やす](problems/053-bridge-tree-diameter/problem.md) | 黄 | 橋木の直径 |
+| 054 | [三つの指標で劣る商品](problems/054-cdq-dominance/problem.md) | 黄 | CDQ 分割統治 |
+| 055 | [ふりだしに戻るすごろく](problems/055-sugoroku-expectation/problem.md) | 黄 | 期待値 DP（一次式で持つ） |
+| 056 | [二つずつ足して XOR](problems/056-xor-of-pair-sums/problem.md) | 黄 | ビットごとの数え上げ |
+| 057 | [重すぎるナップサック](problems/057-meet-in-the-middle/problem.md) | 青 | 半分全列挙 |
+| 058 | [街灯の点灯計画](problems/058-sliding-window-dp/problem.md) | 青 | スライド最小値 |
+| 059 | [三人組の友人](problems/059-triangle-counting/problem.md) | 黄 | 三角形の列挙（次数による向き付け） |
+| 060 | [標高差の記録](problems/060-weighted-union-find/problem.md) | 青 | 重み付き Union-Find |
+| 061 | [背番号の割り当て](problems/061-reverse-topological-labeling/problem.md) | 黄 | 逆向きのトポロジカルソート |
+| 062 | [半額クーポンの旅](problems/062-dijkstra-coupons/problem.md) | 青 | 拡張グラフ上のダイクストラ法 |
+| 063 | [札をつなげて一列に](problems/063-euler-dominoes/problem.md) | 黄 | オイラー路（Hierholzer） |
+| 064 | [仲の悪い二人は別のチームに](problems/064-bipartite-team-sizes/problem.md) | 青 | 二部グラフ + 部分和（二進分解） |
+| 065 | [この道を必ず使う送電網](problems/065-mst-with-edge/problem.md) | 黄 | 最小全域木 + ダブリング |
+| 066 | [いちばん遠い村](problems/066-farthest-via-diameter/problem.md) | 青 | 木の直径 |
+| 067 | [停留所のグループ分け](problems/067-convex-hull-trick/problem.md) | 黄 | Convex Hull Trick（単調な deque） |
+| 068 | [区間の中の値の範囲](problems/068-wavelet-matrix/problem.md) | 黄 | ウェーブレット行列 |
+| 069 | [スタンプラリー](problems/069-bitdp-tsp-grid/problem.md) | 青 | bit DP（巡回セールスマン） |
+| 070 | [よく通る交差点](problems/070-tree-imos/problem.md) | 青 | 木上のいもす法 + LCA |
+| 071 | [書きかけの括弧列](problems/071-ballot-reflection/problem.md) | 黄 | 鏡像原理 |
+| 072 | [巨大な二項係数を小さな素数で](problems/072-lucas-binomial/problem.md) | 青 | Lucas の定理 |
+| 073 | [すべての電球をつける](problems/073-gf2-elimination/problem.md) | 黄 | mod 2 のガウスの消去法 |
+| 074 | [どの色も偶数個](problems/074-xor-hashing-even/problem.md) | 青 | XOR ハッシュ |
+| 075 | [新しい道路ができるたびに](problems/075-floyd-incremental/problem.md) | 青 | ワーシャル–フロイド法の差分更新 |
+| 076 | [約数に置き換えるゲーム](problems/076-divisor-game-grundy/problem.md) | 黄 | Grundy 数の規則性 |
+| 077 | [つながった町の選び方](problems/077-tree-knapsack/problem.md) | 黄 | 二乗の木 DP |
+| 078 | [となり同士の入れ替えで並べ直す](problems/078-adjacent-swaps/problem.md) | 青 | 転倒数（重複あり） |
+| 079 | [ちょうど K 回の移動](problems/079-matrix-power-walks/problem.md) | 青 | 行列累乗 |
+| 080 | [リンドン分解と最小回転](problems/080-lyndon-min-rotation/problem.md) | 黄 | Lyndon 分解（Duval） |
+| 081 | [囲まれた格子点](problems/081-pick-theorem/problem.md) | 青 | ピックの定理 |
+| 082 | [すべての区間の値幅](problems/082-monotone-stack-sum/problem.md) | 青 | 単調スタックで寄与を数える |
+| 083 | [はるか先の項](problems/083-bostan-mori/problem.md) | 黄 | 線形漸化式（Bostan–Mori 法） |
+| 084 | [この駅が止まったら](problems/084-dominator-tree/problem.md) | 橙 | 支配木（Lengauer–Tarjan 法） |
+| 085 | [同じ形の木](problems/085-tree-isomorphism/problem.md) | 黄 | 木の同型性判定（中心 + AHU） |
+| 086 | [区間の中の種類数](problems/086-offline-distinct/problem.md) | 青 | オフラインクエリ + BIT |
+| 087 | [仕事の順番](problems/087-forest-linear-extensions/problem.md) | 青 | 木のフック長公式 |
+| 088 | [森をつないで一本の木に](problems/088-cayley-forest/problem.md) | 黄 | Prüfer 列（Cayley の公式の一般化） |
+| 089 | [上限つきの配り方](problems/089-bounded-stars-and-bars/problem.md) | 青 | 包除原理 + 重複組合せ |
+| 090 | [色の違う道路で森を作る](problems/090-matroid-intersection/problem.md) | 橙 | マトロイド交差 |
+| 091 | [杭の位置の制約](problems/091-difference-constraints/problem.md) | 青 | 牛ゲー（差分制約系） |
+| 092 | [ドミノを敷き詰める](problems/092-domino-profile-dp/problem.md) | 青 | 輪郭線 DP |
+| 093 | [全種類そろうまで](problems/093-min-max-inclusion-exclusion/problem.md) | 黄 | min-max 包除 |
+| 094 | [余りの総和](problems/094-sum-of-remainders/problem.md) | 青 | 商の列挙 |
+| 095 | [区間から選んで最大の XOR](problems/095-range-xor-basis/problem.md) | 黄 | 位置つき XOR 基底 |
+| 096 | [大きな数の約数の個数](problems/096-pollard-rho/problem.md) | 黄 | Pollard の rho 法 + Miller–Rabin 素数判定 |
+| 097 | [平方根を mod で](problems/097-tonelli-shanks/problem.md) | 黄 | Tonelli–Shanks 法 |
+| 098 | [動けなくなったら負け](problems/098-retrograde-analysis/problem.md) | 黄 | 後退解析 |
+| 099 | [増えていく文字列の部分文字列](problems/099-suffix-automaton/problem.md) | 黄 | 接尾辞オートマトン |
+| 100 | [回文の種類数](problems/100-palindromic-tree/problem.md) | 黄 | 回文木（Eertree） |
+| 101 | [仕事の割り当て](problems/101-hungarian/problem.md) | 黄 | ハンガリアン法 |
+| 102 | [右と上にしか進めないロボット](problems/102-dilworth-chains/problem.md) | 青 | Dilworth の定理 + LIS |
 
 各問題の想定解（Python）は、入出力例との一致と、愚直解とのランダム比較で検証しています。
 

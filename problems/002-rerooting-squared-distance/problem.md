@@ -1,6 +1,6 @@
 ---
 title: 二乗距離の総和
-difficulty: 1900
+difficulty: blue
 tags: [全方位木DP, 木DP, モーメント]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 赤い辺の本数ごとの全域木
-difficulty: 2400
+difficulty: orange
 tags: [行列木定理, 行列式, 多項式補間, ラグランジュ補間]
 time_limit: 3 sec
 memory_limit: 1024 MiB

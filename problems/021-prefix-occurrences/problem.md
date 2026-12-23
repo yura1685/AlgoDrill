@@ -1,6 +1,6 @@
 ---
 title: 接頭辞の出現回数
-difficulty: 2000
+difficulty: yellow
 tags: [KMP 法, 失敗関数, 失敗関数の木, 文字列]
 time_limit: 2 sec
 memory_limit: 1024 MiB

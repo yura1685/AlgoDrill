@@ -1,6 +1,6 @@
 ---
 title: 選ばれた頂点の距離の和
-difficulty: 2300
+difficulty: yellow
 tags: [仮想木（Auxiliary Tree）, LCA, オイラーツアー, 寄与の計算]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 班分けの相性
-difficulty: 1800
+difficulty: blue
 tags: [bit DP, 部分集合の部分集合の列挙, O(3^N)]
 time_limit: 3 sec
 memory_limit: 1024 MiB

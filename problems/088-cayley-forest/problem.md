@@ -1,6 +1,6 @@
 ---
 title: 森をつないで一本の木に
-difficulty: 2100
+difficulty: yellow
 tags: [Prüfer 列, Cayley の公式, 数え上げ]
 time_limit: 2 sec
 memory_limit: 1024 MiB

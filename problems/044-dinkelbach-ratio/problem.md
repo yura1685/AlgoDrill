@@ -1,6 +1,6 @@
 ---
 title: コスパ最強の K 品
-difficulty: 2200
+difficulty: yellow
 tags: [分数計画, Dinkelbach 法, 二分探索, 貪欲法]
 time_limit: 3 sec
 memory_limit: 1024 MiB

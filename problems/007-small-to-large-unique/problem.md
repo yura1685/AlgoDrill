@@ -1,6 +1,6 @@
 ---
 title: 部分木の一点もの
-difficulty: 1900
+difficulty: blue
 tags: [マージテク, 部分木, 連想配列]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 区間の同色ペア
-difficulty: 1900
+difficulty: blue
 tags: [Mo's algorithm, 平方分割, クエリの先読み]
 time_limit: 3 sec
 memory_limit: 1024 MiB

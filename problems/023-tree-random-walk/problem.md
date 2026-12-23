@@ -1,6 +1,6 @@
 ---
 title: 木の上の酔歩
-difficulty: 2200
+difficulty: yellow
 tags: [期待値, ランダムウォーク, 木, LCA, 累積和]
 time_limit: 3 sec
 memory_limit: 1024 MiB

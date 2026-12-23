@@ -1,6 +1,6 @@
 ---
 title: 全色を使う円環
-difficulty: 2100
+difficulty: yellow
 tags: [包除原理, 数え上げ, 彩色多項式]
 time_limit: 2 sec
 memory_limit: 1024 MiB

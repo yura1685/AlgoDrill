@@ -1,6 +1,6 @@
 ---
 title: すべての電球をつける
-difficulty: 2000
+difficulty: yellow
 tags: [ガウスの消去法, mod 2 の連立一次方程式, 階数, bitset]
 time_limit: 3 sec
 memory_limit: 1024 MiB

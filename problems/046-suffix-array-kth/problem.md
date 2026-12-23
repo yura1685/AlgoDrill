@@ -1,6 +1,6 @@
 ---
 title: 辞書順 K 番目の部分文字列
-difficulty: 2300
+difficulty: yellow
 tags: [接尾辞配列, LCP 配列, ダブリング, 文字列]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 重すぎるナップサック
-difficulty: 1800
+difficulty: blue
 tags: [半分全列挙, ナップサック問題, 二分探索, 累積最大値]
 time_limit: 2 sec
 memory_limit: 1024 MiB

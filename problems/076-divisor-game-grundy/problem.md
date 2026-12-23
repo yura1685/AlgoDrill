@@ -1,6 +1,6 @@
 ---
 title: 約数に置き換えるゲーム
-difficulty: 2100
+difficulty: yellow
 tags: [Grundy 数, Sprague-Grundy の定理, 素因数分解, 規則性の発見]
 time_limit: 2 sec
 memory_limit: 1024 MiB

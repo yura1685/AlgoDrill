@@ -1,6 +1,6 @@
 ---
 title: どの色も偶数個
-difficulty: 1900
+difficulty: blue
 tags: [乱択, XOR ハッシュ, Zobrist hashing, 累積和]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -17,15 +17,13 @@
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --outer: #fff; --paper: #fff; --text: #333; --muted: #7a7a7a; --rule: #dcdcdc;
   --link: #2b4f8f; --hover: #f4f5f7; --code-bg: #f4f4f4; --ok: #2e8b57;
-  --gray: #808080; --brown: #804000; --green: #008000; --cyan: #00a8a8; --blue: #2244ee;
-  --yellow: #b8a400; --orange: #ff8000; --red: #e00000;
+  --blue: #2244ee; --yellow: #b8a400; --orange: #ff8000;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --outer: #1a1a1a; --paper: #1a1a1a; --text: #d8d8d8; --muted: #8c8c8c; --rule: #333;
   --link: #8db0e6; --hover: #23252a; --code-bg: #242424; --ok: #5cc18a;
-  --gray: #a0a0a0; --brown: #c0884f; --green: #3fb950; --cyan: #39c5cf; --blue: #6b8cff;
-  --yellow: #d9c400; --orange: #ff9a3c; --red: #ff5c5c;
+  --blue: #6b8cff; --yellow: #d9c400; --orange: #ff9a3c;
   color-scheme: dark;
 }
 
@@ -96,6 +94,7 @@ details.hint { border: 1px solid var(--rule); border-radius: 6px; margin: .6em 0
 details.hint summary { cursor: pointer; padding: .45em 0; color: var(--link); }
 details.hint[open] summary { border-bottom: 1px solid var(--rule); margin-bottom: .2em; }
 details.hint .md > :last-child { margin-bottom: .7em; }
+.to-editorial { margin: 1.2em 0 0; }
 
 /* ---------- 問題・解説ページ ---------- */
 .problem-head { text-align: center; margin-bottom: 2.2em; }
@@ -112,9 +111,7 @@ details.hint .md > :last-child { margin-bottom: .7em; }
 /* ---------- 難易度の色 ---------- */
 .diff { display: inline-flex; align-items: center; gap: .35em; font-variant-numeric: tabular-nums; }
 .diff .dot { width: .6em; height: .6em; border-radius: 50%; background: currentColor; display: inline-block; }
-.diff-gray { color: var(--gray); } .diff-brown { color: var(--brown); } .diff-green { color: var(--green); }
-.diff-cyan { color: var(--cyan); } .diff-blue { color: var(--blue); } .diff-yellow { color: var(--yellow); }
-.diff-orange { color: var(--orange); } .diff-red { color: var(--red); }
+.diff-blue { color: var(--blue); } .diff-yellow { color: var(--yellow); } .diff-orange { color: var(--orange); }
 
 /* ---------- 解いたボタン ---------- */
 .solved-toggle { display: inline-flex; align-items: center; gap: .3em; border: 1px solid var(--rule); background: none; color: var(--muted);

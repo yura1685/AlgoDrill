@@ -1,6 +1,6 @@
 ---
 title: 札をつなげて一列に
-difficulty: 2200
+difficulty: yellow
 tags: [オイラー路, Hierholzer のアルゴリズム, 辞書順最小, 有向グラフ]
 time_limit: 2 sec
 memory_limit: 1024 MiB

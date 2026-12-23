@@ -1,6 +1,6 @@
 ---
 title: 区間の中の値の範囲
-difficulty: 2200
+difficulty: yellow
 tags: [ウェーブレット行列, 完備辞書, 座標圧縮, オンラインクエリ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

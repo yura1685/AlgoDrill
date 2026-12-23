@@ -1,6 +1,6 @@
 ---
 title: 回文の種類数
-difficulty: 2200
+difficulty: yellow
 tags: [回文木, Eertree, 文字列]
 time_limit: 2 sec
 memory_limit: 1024 MiB

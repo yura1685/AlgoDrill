@@ -1,6 +1,6 @@
 ---
 title: 長方形の和集合
-difficulty: 2100
+difficulty: yellow
 tags: [平面走査, セグメント木, 座標圧縮]
 time_limit: 3 sec
 memory_limit: 1024 MiB

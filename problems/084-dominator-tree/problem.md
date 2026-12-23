@@ -1,6 +1,6 @@
 ---
 title: この駅が止まったら
-difficulty: 2400
+difficulty: orange
 tags: [支配木, Lengauer–Tarjan 法, DFS]
 time_limit: 2 sec
 memory_limit: 1024 MiB

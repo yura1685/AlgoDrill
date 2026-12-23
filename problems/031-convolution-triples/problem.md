@@ -1,6 +1,6 @@
 ---
 title: 二つの和が三つ目
-difficulty: 2100
+difficulty: yellow
 tags: [畳み込み, FFT, 数え上げ, 多倍長整数]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: ドミノを敷き詰める
-difficulty: 1900
+difficulty: blue
 tags: [bit DP, 輪郭線 DP, 数え上げ]
 time_limit: 2 sec
 memory_limit: 1024 MiB
