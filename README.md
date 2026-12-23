@@ -2,7 +2,7 @@
 
 Claudeに作らせた競技プログラミングの問題集です。各問題にはアルゴリズムやデータ構造の学習テーマが一つずつ設定されています。問題文・解説・難易度には誤りが含まれている可能性があります。
 
-問題文と解説はこちらのサイトで読めます。
+問題文・ヒント・解説はこちらのサイトで読めます。
 
 **https://yura1685.github.io/AlgoDrill/**
 
@@ -203,6 +203,7 @@ problems/
   001-weighted-monotone/
     problem.md        問題文（先頭に title / difficulty / tags / time_limit / memory_limit）
     editorial.md      解説
+    hints.md          段階的なヒント（「## ヒント 1」「## ヒント 2」。問題ページの下に折りたたんで表示）
     solution.py       解答例（想定解）
     naive.py          愚直解（ランダムテストの答え合わせ用）
     gen.py            小さいランダムケースの生成器（`python gen.py <seed>`）
