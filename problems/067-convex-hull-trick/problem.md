@@ -1,6 +1,6 @@
 ---
 title: 停留所のグループ分け
-difficulty: 2100
+difficulty: yellow
 tags: [Convex Hull Trick, 両端キュー, DP の高速化, 単調性]
 time_limit: 3 sec
 memory_limit: 1024 MiB

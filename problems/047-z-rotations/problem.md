@@ -1,6 +1,6 @@
 ---
 title: 回転した文字列との比較
-difficulty: 1800
+difficulty: blue
 tags: [Z アルゴリズム, 文字列, 最長共通接頭辞]
 time_limit: 2 sec
 memory_limit: 1024 MiB

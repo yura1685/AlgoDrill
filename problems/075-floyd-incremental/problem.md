@@ -1,6 +1,6 @@
 ---
 title: 新しい道路ができるたびに
-difficulty: 1900
+difficulty: blue
 tags: [ワーシャル-フロイド法, 全点対最短経路, 差分更新]
 time_limit: 3 sec
 memory_limit: 1024 MiB

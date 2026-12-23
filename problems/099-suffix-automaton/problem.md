@@ -1,6 +1,6 @@
 ---
 title: 増えていく文字列の部分文字列
-difficulty: 2100
+difficulty: yellow
 tags: [接尾辞オートマトン, 文字列, オンライン構築]
 time_limit: 2 sec
 memory_limit: 1024 MiB

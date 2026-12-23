@@ -1,6 +1,6 @@
 ---
 title: 仕事の割り当て
-difficulty: 2200
+difficulty: yellow
 tags: [割当問題, ハンガリアン法, ポテンシャル]
 time_limit: 2 sec
 memory_limit: 1024 MiB

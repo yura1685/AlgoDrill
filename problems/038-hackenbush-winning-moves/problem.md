@@ -1,6 +1,6 @@
 ---
 title: 枝切りゲームの必勝手
-difficulty: 2300
+difficulty: yellow
 tags: [ゲーム理論, Grundy 数, Green Hackenbush, 木 DP, 全方位的な伝播]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: キーワードの出現回数
-difficulty: 2100
+difficulty: yellow
 tags: [Aho-Corasick 法, トライ木, 失敗リンク, 文字列]
 time_limit: 3 sec
 memory_limit: 1024 MiB

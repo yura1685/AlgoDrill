@@ -1,6 +1,6 @@
 ---
 title: となりは違う数字
-difficulty: 1900
+difficulty: blue
 tags: [桁 DP, 数え上げ, 累積和の差]
 time_limit: 2 sec
 memory_limit: 1024 MiB

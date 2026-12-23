@@ -1,6 +1,6 @@
 ---
 title: 一方通行の宝集め
-difficulty: 1800
+difficulty: blue
 tags: [強連結成分分解, DAG 上の DP, トポロジカル順序]
 time_limit: 3 sec
 memory_limit: 1024 MiB

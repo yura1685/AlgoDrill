@@ -1,6 +1,6 @@
 ---
 title: 区間の中の予定
-difficulty: 2200
+difficulty: yellow
 tags: [区間スケジューリング, 貪欲法, ダブリング, 座標圧縮]
 time_limit: 3 sec
 memory_limit: 1024 MiB

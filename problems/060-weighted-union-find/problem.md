@@ -1,6 +1,6 @@
 ---
 title: 標高差の記録
-difficulty: 1800
+difficulty: blue
 tags: [重み付き Union-Find, ポテンシャル, 経路圧縮]
 time_limit: 2 sec
 memory_limit: 1024 MiB

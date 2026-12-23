@@ -1,6 +1,6 @@
 ---
 title: 色の違う道路で森を作る
-difficulty: 2600
+difficulty: orange
 tags: [マトロイド交差, グラフ的マトロイド, 分割マトロイド]
 time_limit: 2 sec
 memory_limit: 1024 MiB

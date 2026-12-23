@@ -1,6 +1,6 @@
 ---
 title: 区間の中の種類数
-difficulty: 1800
+difficulty: blue
 tags: [オフラインクエリ, BIT, 右端でソート]
 time_limit: 2 sec
 memory_limit: 1024 MiB

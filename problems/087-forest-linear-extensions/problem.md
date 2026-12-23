@@ -1,6 +1,6 @@
 ---
 title: 仕事の順番
-difficulty: 1800
+difficulty: blue
 tags: [数え上げ, 木, フック長公式]
 time_limit: 2 sec
 memory_limit: 1024 MiB

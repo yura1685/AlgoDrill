@@ -1,6 +1,6 @@
 ---
 title: 最大公約数がちょうど K
-difficulty: 2200
+difficulty: yellow
 tags: [メビウス関数, メビウス反転, 商の列挙, エラトステネスの篩]
 time_limit: 3 sec
 memory_limit: 1024 MiB

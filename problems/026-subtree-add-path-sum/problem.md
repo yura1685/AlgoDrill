@@ -1,6 +1,6 @@
 ---
 title: 部分木に足してパスで数える
-difficulty: 2200
+difficulty: yellow
 tags: [オイラーツアー, Binary Indexed Tree, LCA, 区間加算]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 区間の k 番目
-difficulty: 2100
+difficulty: yellow
 tags: [永続セグメント木, 座標圧縮, セグメント木上の二分探索]
 time_limit: 3 sec
 memory_limit: 1024 MiB

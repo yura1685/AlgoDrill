@@ -65,9 +65,9 @@ MD_SCRIPTS = '''<script src="https://cdn.jsdelivr.net/npm/marked@14.1.3/marked.m
 <script src="{root}render.js"></script>
 '''
 
-# (上限, 色名, 表示名)
-BANDS = [(400, 'gray', '灰'), (800, 'brown', '茶'), (1200, 'green', '緑'), (1600, 'cyan', '水'),
-         (2000, 'blue', '青'), (2400, 'yellow', '黄'), (2800, 'orange', '橙'), (10 ** 9, 'red', '赤')]
+# 難易度（problem.md の difficulty に書く色名, 目安のレーティング）。易しい順
+DIFFICULTIES = [('blue', '1600–1999'), ('yellow', '2000–2399'), ('orange', '2400–2799')]
+DIFFICULTY_RANK = {name: k for k, (name, _) in enumerate(DIFFICULTIES)}
 
 
 def split_list(s):
@@ -142,26 +142,14 @@ def info_line(meta):
     parts = []
     for key, label in [('time_limit', 'Time Limit'), ('memory_limit', 'Memory Limit'), ('difficulty', 'Difficulty')]:
         if key in meta:
-            parts.append(f'{label}: {html.escape(meta[key])}')
+            value = meta[key].capitalize() if key == 'difficulty' else meta[key]
+            parts.append(f'{label}: {html.escape(value)}')
     return '<p class="info">' + ' / '.join(parts) + '</p>\n'
 
 
-def band_of(diff):
-    try:
-        r = int(diff)
-    except (TypeError, ValueError):
-        return None
-    for limit, name, _ in BANDS:
-        if r < limit:
-            return name
-
-
-def difficulty_html(diff):
-    """レーティング帯ごとに色付けした難易度表示"""
-    band = band_of(diff)
-    if band is None:
-        return html.escape(str(diff))
-    return f'<span class="diff diff-{band}"><span class="dot"></span>{int(diff)}</span>'
+def difficulty_dot(diff):
+    """難易度の色の丸"""
+    return f'<span class="diff diff-{diff}" role="img" aria-label="{diff.capitalize()}"><span class="dot"></span></span>'
 
 
 def sample_block(f, raw_html):
@@ -204,6 +192,8 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md
     tags = meta.get('tags', [])
     if isinstance(tags, str):
         tags = [tags] if tags else []
+    if meta.get('difficulty') not in DIFFICULTY_RANK:
+        sys.exit(f'{d.name}/problem.md: difficulty は {" / ".join(DIFFICULTY_RANK)} のどれかにしてください')
     problems.append({'dir': d, 'id': d.name, 'num': d.name.split('-')[0], 'meta': meta,
                      'statement': statement, 'title': meta.get('title', d.name), 'tags': tags,
                      'has_editorial': (d / 'editorial.md').exists()})
@@ -272,6 +262,8 @@ for i, pr in enumerate(problems):
             f'<script>window.PROBLEM_TEXT = {copy_data};</script>\n')
     body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples_md(d, raw_html=True))
     body += hints_html(parse_hints(d))
+    if pr['has_editorial']:
+        body += '<p class="to-editorial"><a href="editorial.html">Editorial</a></p>\n'
     body += pager(i, 'index.html')
     (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
                                         scripts=MD_SCRIPTS.format(root='../') + '<script src="../copy.js"></script>\n',
@@ -301,29 +293,26 @@ def esc(x):
 
 
 cards = []
-band_count = {name: 0 for _, name, _ in BANDS}
+diff_count = {name: 0 for name in DIFFICULTY_RANK}
 for pr in problems:
-    meta = pr['meta']
-    diff = meta.get('difficulty', '')
-    band = band_of(diff)
-    if band:
-        band_count[band] += 1
+    diff = pr['meta']['difficulty']
+    diff_count[diff] += 1
     tag_html = ''.join(f'<button type="button" class="tag" data-tag="{esc(t)}">{esc(t)}</button>' for t in pr['tags'])
     editorial = (f'<a class="ed" href="{pr["id"]}/editorial.html">解説</a>' if pr['has_editorial'] else '')
     cards.append(
-        f'<li class="card" data-id="{esc(pr["id"])}" data-num="{esc(pr["num"])}" data-diff="{esc(diff)}" '
-        f'data-band="{band or ""}" data-title="{esc(pr["title"])}" data-tags="{esc(json.dumps(pr["tags"], ensure_ascii=False))}">'
+        f'<li class="card" data-id="{esc(pr["id"])}" data-num="{esc(pr["num"])}" data-diff="{DIFFICULTY_RANK[diff]}" '
+        f'data-band="{diff}" data-title="{esc(pr["title"])}" data-tags="{esc(json.dumps(pr["tags"], ensure_ascii=False))}">'
         f'<span class="num">{pr["num"]}</span>'
         f'<a class="title" href="{pr["id"]}/index.html">{esc(pr["title"])}</a>'
-        f'<span class="leader" aria-hidden="true"></span>{difficulty_html(diff)}'
+        f'<span class="leader" aria-hidden="true"></span>{difficulty_dot(diff)}'
         f'<span class="actions">{editorial}{solved_button(pr["id"])}</span>'
         f'<div class="tags">{tag_html}</div></li>')
 
 total = len(problems)
 legend = ''.join(
-    f'<button type="button" class="band-chip" data-band="{name}"><span class="diff diff-{name}"><span class="dot"></span></span>'
-    f'{lo}–{hi - 1 if hi < 10 ** 8 else ""}<span class="count">({band_count[name]})</span></button>'
-    for (lo, (hi, name, label)) in zip([0] + [b[0] for b in BANDS], BANDS) if band_count[name])
+    f'<button type="button" class="band-chip" data-band="{name}">{difficulty_dot(name)}'
+    f'{rating}<span class="count">({diff_count[name]})</span></button>'
+    for name, rating in DIFFICULTIES if diff_count[name])
 
 index = f"""<h1 class="site-title">{SITE_TITLE}</h1>
 <p class="subtitle">Problems for learning algorithms</p>

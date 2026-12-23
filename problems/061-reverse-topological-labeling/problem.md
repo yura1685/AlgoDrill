@@ -1,6 +1,6 @@
 ---
 title: 背番号の割り当て
-difficulty: 2200
+difficulty: yellow
 tags: [トポロジカルソート, 優先度付きキュー, 逆向きの貪欲法]
 time_limit: 2 sec
 memory_limit: 1024 MiB

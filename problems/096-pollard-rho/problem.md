@@ -1,6 +1,6 @@
 ---
 title: 大きな数の約数の個数
-difficulty: 2000
+difficulty: yellow
 tags: [素因数分解, Pollard の rho 法, Miller–Rabin 素数判定]
 time_limit: 2 sec
 memory_limit: 1024 MiB

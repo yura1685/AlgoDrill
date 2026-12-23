@@ -1,6 +1,6 @@
 ---
 title: 等差数列の余りの和
-difficulty: 2100
+difficulty: yellow
 tags: [floor sum, ユークリッドの互除法, 格子点の数え上げ, 数学]
 time_limit: 3 sec
 memory_limit: 1024 MiB

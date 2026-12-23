@@ -1,6 +1,6 @@
 ---
 title: 半額クーポンの旅
-difficulty: 1800
+difficulty: blue
 tags: [ダイクストラ法, 拡張グラフ, 状態を増やす]
 time_limit: 3 sec
 memory_limit: 1024 MiB

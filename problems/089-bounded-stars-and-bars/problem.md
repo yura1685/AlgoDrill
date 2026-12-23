@@ -1,6 +1,6 @@
 ---
 title: 上限つきの配り方
-difficulty: 1800
+difficulty: blue
 tags: [包除原理, 重複組合せ, 二項係数]
 time_limit: 2 sec
 memory_limit: 1024 MiB

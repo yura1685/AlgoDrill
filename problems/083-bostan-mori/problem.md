@@ -1,6 +1,6 @@
 ---
 title: はるか先の項
-difficulty: 2100
+difficulty: yellow
 tags: [線形漸化式, Bostan–Mori 法, 形式的冪級数]
 time_limit: 2 sec
 memory_limit: 1024 MiB

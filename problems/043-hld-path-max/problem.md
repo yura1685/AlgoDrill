@@ -1,6 +1,6 @@
 ---
 title: 山道の最高地点
-difficulty: 2100
+difficulty: yellow
 tags: [HL 分解, セグメント木, 木のパスクエリ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

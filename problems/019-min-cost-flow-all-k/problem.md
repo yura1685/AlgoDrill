@@ -1,6 +1,6 @@
 ---
 title: 縦横に重ならない選び方
-difficulty: 2100
+difficulty: yellow
 tags: [最小費用流, 割当問題, ポテンシャル, 凸性]
 time_limit: 3 sec
 memory_limit: 1024 MiB

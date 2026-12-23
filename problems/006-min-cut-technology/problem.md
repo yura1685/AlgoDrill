@@ -1,6 +1,6 @@
 ---
 title: 二つの方式
-difficulty: 2200
+difficulty: yellow
 tags: [最小カット, 燃やす埋める, 最大流]
 time_limit: 2 sec
 memory_limit: 1024 MiB

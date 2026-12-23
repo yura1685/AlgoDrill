@@ -1,6 +1,6 @@
 ---
 title: となり同士の入れ替えで並べ直す
-difficulty: 1900
+difficulty: blue
 tags: [転倒数, Binary Indexed Tree, 貪欲法, 交換論法]
 time_limit: 2 sec
 memory_limit: 1024 MiB

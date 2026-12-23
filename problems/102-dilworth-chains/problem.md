@@ -1,6 +1,6 @@
 ---
 title: 右と上にしか進めないロボット
-difficulty: 1900
+difficulty: blue
 tags: [Dilworth の定理, 最長減少部分列, 半順序]
 time_limit: 2 sec
 memory_limit: 1024 MiB

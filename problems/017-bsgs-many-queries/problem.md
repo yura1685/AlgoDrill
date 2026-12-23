@@ -1,6 +1,6 @@
 ---
 title: 同じ底の離散対数
-difficulty: 2100
+difficulty: yellow
 tags: [離散対数, Baby-step Giant-step, 平方分割, 計算量のバランス]
 time_limit: 3 sec
 memory_limit: 1024 MiB

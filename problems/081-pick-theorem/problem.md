@@ -1,6 +1,6 @@
 ---
 title: 囲まれた格子点
-difficulty: 1900
+difficulty: blue
 tags: [ピックの定理, 靴紐公式, 最大公約数, 計算幾何]
 time_limit: 2 sec
 memory_limit: 1024 MiB

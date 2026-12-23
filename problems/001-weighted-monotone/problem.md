@@ -1,6 +1,6 @@
 ---
 title: 重み付き単調化
-difficulty: 2200
+difficulty: yellow
 tags: [Slope Trick, 優先度付きキュー, 凸関数DP]
 time_limit: 2 sec
 memory_limit: 1024 MiB

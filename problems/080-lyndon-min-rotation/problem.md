@@ -1,6 +1,6 @@
 ---
 title: リンドン分解と最小回転
-difficulty: 2000
+difficulty: yellow
 tags: [Lyndon 分解, Duval のアルゴリズム, 最小回転, 文字列]
 time_limit: 2 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: 開通と通行止め
-difficulty: 2500
+difficulty: orange
 tags: [オフラインクエリ, セグメント木, ロールバック付き Union-Find, 分割統治]
 time_limit: 3 sec
 memory_limit: 1024 MiB

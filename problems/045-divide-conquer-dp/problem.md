@@ -1,6 +1,6 @@
 ---
 title: 気まずくない班分け
-difficulty: 2400
+difficulty: orange
 tags: [分割統治 DP, Monotone Minima, Monge 性, 区間の端の移動]
 time_limit: 3 sec
 memory_limit: 1024 MiB

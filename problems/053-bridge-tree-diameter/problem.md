@@ -1,6 +1,6 @@
 ---
 title: 一本だけ道を増やす
-difficulty: 2000
+difficulty: yellow
 tags: [橋, 二重辺連結成分分解, lowlink, 木の直径]
 time_limit: 3 sec
 memory_limit: 1024 MiB

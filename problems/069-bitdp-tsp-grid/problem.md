@@ -1,6 +1,6 @@
 ---
 title: スタンプラリー
-difficulty: 1900
+difficulty: blue
 tags: [bit DP, 巡回セールスマン問題, BFS]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: この道を必ず使う送電網
-difficulty: 2100
+difficulty: yellow
 tags: [最小全域木, ダブリング, LCA, パス上の最大値]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: ちょうど K 回の移動
-difficulty: 1900
+difficulty: blue
 tags: [行列累乗, 繰り返し二乗法, 数え上げ, 有向グラフ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

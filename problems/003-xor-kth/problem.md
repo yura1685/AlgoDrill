@@ -1,6 +1,6 @@
 ---
 title: XOR の K 番目
-difficulty: 2000
+difficulty: yellow
 tags: [XOR基底, 線形代数, 掃き出し法]
 time_limit: 2 sec
 memory_limit: 1024 MiB

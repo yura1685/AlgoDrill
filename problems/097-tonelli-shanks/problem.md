@@ -1,6 +1,6 @@
 ---
 title: 平方根を mod で
-difficulty: 2000
+difficulty: yellow
 tags: [平方剰余, Tonelli–Shanks 法, オイラーの規準]
 time_limit: 2 sec
 memory_limit: 1024 MiB

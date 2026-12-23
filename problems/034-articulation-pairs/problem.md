@@ -1,6 +1,6 @@
 ---
 title: 駅の閉鎖
-difficulty: 2000
+difficulty: yellow
 tags: [lowlink, 関節点, DFS 木, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

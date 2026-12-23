@@ -1,6 +1,6 @@
 ---
 title: よく通る交差点
-difficulty: 1900
+difficulty: blue
 tags: [木上のいもす法, LCA, オイラーツアー, スパーステーブル]
 time_limit: 3 sec
 memory_limit: 1024 MiB

@@ -1,6 +1,6 @@
 ---
 title: つながった町の選び方
-difficulty: 2100
+difficulty: yellow
 tags: [木 DP, 二乗の木 DP, 部分木のサイズ, 数え上げ]
 time_limit: 3 sec
 memory_limit: 1024 MiB

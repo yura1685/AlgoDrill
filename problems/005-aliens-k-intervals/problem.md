@@ -1,6 +1,6 @@
 ---
 title: ちょうど K 個の区間
-difficulty: 2400
+difficulty: orange
 tags: [Alien DP, ラグランジュ緩和, 凸性, 二分探索]
 time_limit: 3 sec
 memory_limit: 1024 MiB

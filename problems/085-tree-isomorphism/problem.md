@@ -1,6 +1,6 @@
 ---
 title: 同じ形の木
-difficulty: 2000
+difficulty: yellow
 tags: [木の同型性判定, 木の中心, AHU アルゴリズム]
 time_limit: 2 sec
 memory_limit: 1024 MiB

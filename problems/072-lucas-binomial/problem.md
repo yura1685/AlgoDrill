@@ -1,6 +1,6 @@
 ---
 title: 巨大な二項係数を小さな素数で
-difficulty: 1900
+difficulty: blue
 tags: [Lucas の定理, 二項係数, p 進展開, 整数論]
 time_limit: 2 sec
 memory_limit: 1024 MiB

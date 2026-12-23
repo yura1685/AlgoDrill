@@ -1,6 +1,6 @@
 ---
 title: 余りの総和
-difficulty: 1900
+difficulty: blue
 tags: [商の列挙, 数論, 区間ごとにまとめる]
 time_limit: 2 sec
 memory_limit: 1024 MiB
