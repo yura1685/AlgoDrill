@@ -114,6 +114,30 @@ Claudeに作らせた競技プログラミングの問題集です。各問題�
 | 100 | [回文の種類数](problems/100-palindromic-tree/problem.md) | 黄 | 回文木（Eertree） |
 | 101 | [仕事の割り当て](problems/101-hungarian/problem.md) | 黄 | ハンガリアン法 |
 | 102 | [右と上にしか進めないロボット](problems/102-dilworth-chains/problem.md) | 青 | Dilworth の定理 + LIS |
+| 103 | [はがしてもよい貼り紙](problems/103-removable-posters/problem.md) | 青 | 二次元いもす法 + 二次元累積和 |
+| 104 | [アルバイトの最大報酬](problems/104-weighted-intervals/problem.md) | 青 | 重み付き区間スケジューリング（DP + 二分探索） |
+| 105 | [等間隔の水やり](problems/105-sqrt-watering/problem.md) | 青 | 平方分割（間隔の大小で使い分け） |
+| 106 | [ちょうど S 円になる最短の区間](problems/106-window-subset-sum/problem.md) | 黄 | 二つのスタックによる窓の管理 + bitset |
+| 107 | [連勤しないシフト](problems/107-no-adjacent-updates/problem.md) | 青 | DP をのせるセグメント木 |
+| 108 | [区間の過半数](problems/108-range-majority/problem.md) | 青 | Boyer–Moore の多数決 + セグメント木 |
+| 109 | [K 番目に短い道のり](problems/109-kth-shortest-walk/problem.md) | 青 | K 最短路 |
+| 110 | [研究室の配属](problems/110-stable-matching/problem.md) | 青 | 安定マッチング（Gale–Shapley） |
+| 111 | [ちょうど K 回の隣り合う入れ替え](problems/111-exactly-k-swaps/problem.md) | 青 | 転倒数ごとの順列の数え上げ |
+| 112 | [焚き火を囲む三人](problems/112-triangles-around-origin/problem.md) | 青 | 偏角ソート + 尺取り法 |
+| 113 | [番号の近い人は別の班に](problems/113-distant-groups/problem.md) | 黄 | 第 2 種スターリング数 |
+| 114 | [すべての数列の最大値の和](problems/114-sum-of-maximums/problem.md) | 黄 | べき乗和（ラグランジュ補間） |
+| 115 | [後手が勝つニム](problems/115-nim-losing-positions/problem.md) | 黄 | 高速アダマール変換（XOR 畳み込み） |
+| 116 | [必ず通る町](problems/116-must-pass-towns/problem.md) | 黄 | Block-Cut Tree（二重頂点連結成分分解） |
+| 117 | [拠点を光ファイバーで結ぶ](problems/117-steiner-tree/problem.md) | 黄 | シュタイナー木 |
+| 118 | [あいだの分数](problems/118-fraction-between/problem.md) | 黄 | Stern–Brocot 木（連分数） |
+| 119 | [ロボットがぶつかる範囲](problems/119-minkowski-collision/problem.md) | 黄 | ミンコフスキー和 |
+| 120 | [貸し出し用のシャツ](problems/120-shirt-rental/problem.md) | 黄 | Hall の結婚定理 + セグメント木 |
+| 121 | [一斉値下げ](problems/121-segment-tree-beats/problem.md) | 橙 | Segment Tree Beats |
+| 122 | [できるだけ多くのペア](problems/122-tutte-matrix/problem.md) | 橙 | Tutte 行列（一般グラフの最大マッチング） |
+| 123 | [すべての町の間の通信量](problems/123-gomory-hu/problem.md) | 橙 | Gomory–Hu 木 |
+| 124 | [隣り合わない屋台](problems/124-regret-greedy/problem.md) | 黄 | 後悔できる貪欲法 |
+| 125 | [いちばん力のある階層](problems/125-long-path-decomposition/problem.md) | 黄 | 長いパス分解 |
+| 126 | [ちょうど L だけ歩く旅](problems/126-components-dp/problem.md) | 橙 | 連結成分 DP |
 
 各問題の想定解（Python）は、入出力例との一致と、愚直解とのランダム比較で検証しています。
 
