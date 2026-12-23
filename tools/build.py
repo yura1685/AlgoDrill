@@ -209,6 +209,24 @@ for d in sorted(p for p in PROBLEMS.iterdir() if p.is_dir() and (p / 'problem.md
                      'has_editorial': (d / 'editorial.md').exists()})
 
 
+def parse_hints(d):
+    """hints.md を「## ヒント 1」のような見出しごとに分け、(見出し, 本文) の列を返す"""
+    f = d / 'hints.md'
+    if not f.exists():
+        return []
+    parts = re.split(r'(?m)^## +(.+?)\s*$', f.read_text(encoding='utf-8'))
+    return [(parts[k], parts[k + 1].strip()) for k in range(1, len(parts), 2)]
+
+
+def hints_html(hints):
+    """ヒントは折りたたんでおき、詰まったら 1 つずつ開けるようにする"""
+    if not hints:
+        return ''
+    items = ''.join(f'<details class="hint"><summary>{html.escape(h)}</summary>\n{md_block(t)}</details>\n'
+                    for h, t in hints)
+    return f'<h2>ヒント</h2>\n<div class="hints">\n{items}</div>\n'
+
+
 def solved_button(pid):
     return (f'<button type="button" class="solved-toggle" data-id="{html.escape(pid)}" aria-pressed="false">'
             '<span class="check">✓</span><span class="label">Solved</span></button>')
@@ -253,6 +271,7 @@ for i, pr in enumerate(problems):
             f'<p class="links">{links}{solved_button(pr["id"])}{copy_button()}</p></header>\n'
             f'<script>window.PROBLEM_TEXT = {copy_data};</script>\n')
     body += md_block(mark_input_format(pr['statement']) + '\n\n## 入出力例\n\n' + samples_md(d, raw_html=True))
+    body += hints_html(parse_hints(d))
     body += pager(i, 'index.html')
     (pd / 'index.html').write_text(page(f'{pr["num"]} {title} - {SITE_TITLE}', '../', body,
                                         scripts=MD_SCRIPTS.format(root='../') + '<script src="../copy.js"></script>\n',
@@ -283,14 +302,12 @@ def esc(x):
 
 cards = []
 band_count = {name: 0 for _, name, _ in BANDS}
-diffs = []
 for pr in problems:
     meta = pr['meta']
     diff = meta.get('difficulty', '')
     band = band_of(diff)
     if band:
         band_count[band] += 1
-        diffs.append(int(diff))
     tag_html = ''.join(f'<button type="button" class="tag" data-tag="{esc(t)}">{esc(t)}</button>' for t in pr['tags'])
     editorial = (f'<a class="ed" href="{pr["id"]}/editorial.html">解説</a>' if pr['has_editorial'] else '')
     cards.append(
@@ -307,13 +324,12 @@ legend = ''.join(
     f'<button type="button" class="band-chip" data-band="{name}"><span class="diff diff-{name}"><span class="dot"></span></span>'
     f'{lo}–{hi - 1 if hi < 10 ** 8 else ""}<span class="count">({band_count[name]})</span></button>'
     for (lo, (hi, name, label)) in zip([0] + [b[0] for b in BANDS], BANDS) if band_count[name])
-lo_hi = f'{min(diffs)}–{max(diffs)}' if diffs else '-'
 
 index = f"""<h1 class="site-title">{SITE_TITLE}</h1>
 <p class="subtitle">Problems for learning algorithms</p>
 <p class="abstract"><span class="label">Abstract.</span>
 Claudeに作成させたアルゴリズム学習用の問題集です。各問題には学習のテーマが一つずつ設定されています。問題文や解説には誤りが含まれている可能性があります。</p>
-<p class="stats">{total} problems<span class="dot-sep">·</span>Difficulty {lo_hi}<span class="dot-sep">·</span>Solved <span id="solved-count">0</span> / {total}</p>
+<p class="stats">Solved <span id="solved-count">0</span> / {total}</p>
 
 <h2 class="contents-head">Contents</h2>
 <section class="toolbar" aria-label="絞り込み">
